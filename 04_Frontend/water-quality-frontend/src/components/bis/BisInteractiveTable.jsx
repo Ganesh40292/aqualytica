@@ -151,7 +151,7 @@ const BisInteractiveTable = ({ latestRecord = null }) => {
                 SECOND REVISION
               </span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight mt-1">
+            <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight mt-1">
               BIS IS 10500:2012 — 5 Key Monitored Parameters
             </h2>
           </div>
@@ -183,19 +183,19 @@ const BisInteractiveTable = ({ latestRecord = null }) => {
                 className="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5 cursor-pointer select-none"
               >
                 {/* Column 1: Parameter Name and Hardware Pin */}
-                <div className="flex items-center gap-4 min-w-[260px]">
-                  <div className="p-3 rounded-2xl bg-slate-900 border border-slate-800 text-cyan-400 shrink-0">
-                    <Cpu className="w-6 h-6" />
+                <div className="flex items-center gap-3.5 min-w-[240px]">
+                  <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-cyan-400 shrink-0">
+                    <Cpu className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-lg sm:text-xl font-black text-white">
+                    <h3 className="text-sm sm:text-base font-bold text-white">
                       {param.name}
                     </h3>
-                    <div className="flex items-center gap-2 mt-1">
-                      <span className="font-mono text-xs font-bold bg-cyan-950/60 text-cyan-300 px-2.5 py-0.5 rounded-md border border-cyan-900/60">
+                    <div className="flex items-center gap-2 mt-0.5">
+                      <span className="font-mono text-[11px] font-bold bg-cyan-950/60 text-cyan-300 px-2 py-0.5 rounded border border-cyan-900/60">
                         {param.pin}
                       </span>
-                      <span className="text-xs sm:text-sm font-mono text-slate-400 font-medium">
+                      <span className="text-xs font-mono text-slate-400">
                         Unit: {param.unit}
                       </span>
                     </div>
@@ -203,21 +203,21 @@ const BisInteractiveTable = ({ latestRecord = null }) => {
                 </div>
 
                 {/* Column 2: Acceptable vs Permissible Limits */}
-                <div className="grid grid-cols-2 gap-5 sm:gap-10 flex-1 lg:max-w-md">
+                <div className="grid grid-cols-2 gap-4 sm:gap-8 flex-1 lg:max-w-md">
                   <div>
-                    <span className="text-xs font-black uppercase tracking-wider text-slate-400 block">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
                       Acceptable Limit
                     </span>
-                    <span className="text-base sm:text-lg font-black text-emerald-400 font-mono mt-0.5 block">
+                    <span className="text-sm sm:text-base font-bold text-emerald-400 font-mono mt-0.5 block">
                       {param.acceptable}
                     </span>
                   </div>
 
                   <div>
-                    <span className="text-xs font-black uppercase tracking-wider text-slate-400 block">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
                       Permissible Limit
                     </span>
-                    <span className={`text-base sm:text-lg font-black font-mono mt-0.5 block ${
+                    <span className={`text-sm sm:text-base font-bold font-mono mt-0.5 block ${
                       param.permissible === "No relaxation" ? "text-red-400" : "text-amber-400"
                     }`}>
                       {param.permissible}
@@ -226,22 +226,22 @@ const BisInteractiveTable = ({ latestRecord = null }) => {
                 </div>
 
                 {/* Column 3: Live Hardware Value (if available) */}
-                <div className="flex items-center justify-between lg:justify-end gap-5 min-w-[220px]">
+                <div className="flex items-center justify-between lg:justify-end gap-4 min-w-[200px]">
                   {param.currentVal !== null ? (
                     <div className="text-right">
-                      <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+                      <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
                         Live ESP32 Reading
                       </span>
-                      <span className="text-base sm:text-lg font-black text-cyan-300 font-mono">
+                      <span className="text-sm sm:text-base font-bold text-cyan-300 font-mono">
                         {param.currentVal} <span className="text-xs text-slate-400 font-sans">{param.unit}</span>
                       </span>
                     </div>
                   ) : (
                     <div className="text-left lg:text-right">
-                      <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                      <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
                         Live Reading
                       </span>
-                      <span className="text-xs sm:text-sm text-slate-400 font-mono font-medium">Standby</span>
+                      <span className="text-xs text-slate-400 font-mono font-medium">Standby</span>
                     </div>
                   )}
 

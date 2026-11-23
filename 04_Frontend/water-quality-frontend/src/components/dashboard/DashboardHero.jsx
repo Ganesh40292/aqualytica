@@ -6,7 +6,7 @@ function DashboardHero() {
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
-      className="rounded-2xl p-4 sm:p-5 bg-slate-900/30 border border-slate-800/50 shadow-xl backdrop-blur-2xl relative overflow-hidden"
+      className="rounded-2xl p-4 sm:p-5 bg-slate-900/45 border border-white/10 shadow-2xl backdrop-blur-2xl relative overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent"
     >
       <div className="absolute top-0 right-0 w-80 h-80 bg-cyan-500/5 rounded-full blur-2xl pointer-events-none" />
 

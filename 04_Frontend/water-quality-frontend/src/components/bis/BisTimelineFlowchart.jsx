@@ -57,13 +57,13 @@ const BisTimelineFlowchart = () => {
           <span className="text-xs sm:text-sm font-black uppercase tracking-widest text-cyan-400 block">
             HISTORICAL EVOLUTION
           </span>
-          <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+          <h2 className="text-lg sm:text-xl font-black text-white tracking-tight">
             Evolution of BIS Drinking Water Standards (1983 – Present)
           </h2>
         </div>
       </div>
 
-      <p className="text-base sm:text-lg text-slate-200 max-w-3xl leading-relaxed">
+      <p className="text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed">
         The Indian Drinking Water Standard has evolved over four decades to reflect advancing water science, 
         improved sensor technology, and public health requirements:
       </p>
@@ -85,12 +85,12 @@ const BisTimelineFlowchart = () => {
               >
                 {/* Card Header: Year Badge & Phase */}
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 border border-slate-700/80 text-cyan-300 font-mono text-xs sm:text-sm font-black">
-                    <Calendar className="w-4 h-4 text-cyan-400" />
+                  <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-900 border border-slate-700/80 text-cyan-300 font-mono text-xs font-bold">
+                    <Calendar className="w-3.5 h-3.5 text-cyan-400" />
                     <span>{step.year}</span>
                   </div>
 
-                  <span className={`text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-md ${
+                  <span className={`text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${
                     step.highlight
                       ? "bg-cyan-950 text-cyan-300 border border-cyan-800"
                       : "bg-slate-900 text-slate-400 border border-slate-800"
@@ -101,16 +101,16 @@ const BisTimelineFlowchart = () => {
 
                 {/* Title & Subtitle */}
                 <div>
-                  <h3 className="text-base sm:text-lg font-black text-white leading-snug">
+                  <h3 className="text-sm sm:text-base font-bold text-white leading-snug">
                     {step.title}
                   </h3>
-                  <div className="text-xs sm:text-sm font-mono font-bold text-cyan-400 mt-1">
+                  <div className="text-xs font-mono font-bold text-cyan-400 mt-0.5">
                     {step.subtitle}
                   </div>
                 </div>
 
                 {/* Description */}
-                <p className="text-xs sm:text-sm text-slate-300 font-medium leading-relaxed">
+                <p className="text-xs text-slate-300 leading-relaxed font-normal">
                   {step.description}
                 </p>
 

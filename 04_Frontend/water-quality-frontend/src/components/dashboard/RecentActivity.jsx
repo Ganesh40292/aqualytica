@@ -5,7 +5,7 @@ const RecentActivity = ({ history = [] }) => {
   const items = history.slice(0, 5);
 
   return (
-    <div className="bg-slate-900/40 backdrop-blur-3xl border border-slate-800/40 rounded-3xl p-6 sm:p-7 shadow-xl flex flex-col justify-between h-full hover:shadow-[0_0_30px_rgba(6,182,212,0.08)] transition-all duration-300">
+    <div className="bg-slate-900/45 backdrop-blur-2xl border border-white/10 rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col justify-between h-full hover:shadow-[0_0_30px_rgba(6,182,212,0.12)] transition-all duration-300 relative overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent">
       <div>
         <div className="flex items-center justify-between mb-5">
           <h3 className="text-lg font-bold text-slate-100 flex items-center gap-2.5">
@@ -33,10 +33,10 @@ const RecentActivity = ({ history = [] }) => {
               const isPotable = item.prediction?.toLowerCase() === "potable" || item.prediction?.toLowerCase() === "within bis limit";
               const timeString = item.predictedAt
                 ? new Date(item.predictedAt).toLocaleTimeString("en-US", {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                    second: "2-digit"
-                  })
+                  hour: "2-digit",
+                  minute: "2-digit",
+                  second: "2-digit"
+                })
                 : "Just now";
 
               return (

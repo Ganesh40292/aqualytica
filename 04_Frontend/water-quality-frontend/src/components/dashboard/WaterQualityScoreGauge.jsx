@@ -38,7 +38,7 @@ const WaterQualityScoreGauge = ({ ph = 7.2, turbidity = 0.8, tds = 180, temp = 2
   const strokeDashoffset = circumference - (wqs / 100) * circumference;
 
   return (
-    <div className="bg-slate-900/30 backdrop-blur-3xl border border-slate-800/40 rounded-3xl p-6 shadow-2xl flex flex-col items-center justify-between min-h-[354px] hover:border-cyan-500/20 transition-all duration-300 relative group overflow-hidden">
+    <div className="bg-slate-900/45 backdrop-blur-2xl border border-white/10 rounded-3xl p-6 shadow-2xl flex flex-col items-center justify-between min-h-[354px] hover:border-cyan-400/30 transition-all duration-300 relative group overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent">
       {/* Design accents */}
       <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-cyan-500/10 to-transparent" />
       

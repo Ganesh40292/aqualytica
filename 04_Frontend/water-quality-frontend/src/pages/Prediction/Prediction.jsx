@@ -33,10 +33,10 @@ const Prediction = () => {
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight pt-1">
+          <h1 className="text-xl sm:text-2xl lg:text-3xl font-black text-white tracking-tight pt-1">
             WATER QUALITY ANALYSIS & ML PREDICTION
           </h1>
-          <p className="text-sm sm:text-base lg:text-lg text-slate-200 font-medium max-w-4xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-300 font-medium max-w-4xl leading-relaxed">
             Enter sample parameters for real-time Random Forest potability inference, or trigger on-demand physical sensor acquisition from the ESP32 hardware cluster.
           </p>
         </div>

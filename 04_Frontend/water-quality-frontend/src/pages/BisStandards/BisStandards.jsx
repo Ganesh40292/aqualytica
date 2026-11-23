@@ -90,11 +90,11 @@ const BisStandards = () => {
           National Drinking Water Specification
         </div>
 
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
+        <h1 className="text-xl sm:text-2xl lg:text-3xl font-black text-white tracking-tight">
           BIS WATER QUALITY STANDARDS
         </h1>
 
-        <p className="text-base sm:text-xl text-slate-200 font-medium max-w-3xl mx-auto leading-relaxed">
+        <p className="text-xs sm:text-sm text-slate-300 font-medium max-w-3xl mx-auto leading-relaxed">
           Indian Standard IS 10500 specifications, historical evolution, and real-time threshold limits for physical water parameters.
         </p>
 

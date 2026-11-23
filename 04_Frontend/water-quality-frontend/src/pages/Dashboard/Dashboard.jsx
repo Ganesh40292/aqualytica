@@ -12,6 +12,7 @@ import ExportButton from "../../components/common/ExportButton";
 import { exportToCSV, exportExactPageToPDF } from "../../utils/exportUtils";
 import LiquidWaveCard from "../../components/dashboard/LiquidWaveCard";
 import WaterQualityScoreGauge from "../../components/dashboard/WaterQualityScoreGauge";
+import BisRadarChart from "../../components/dashboard/BisRadarChart";
 
 import {
   Database,
@@ -263,63 +264,78 @@ function Dashboard() {
               </button>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
-              {/* Left Wave Cards Grid (5-parameters) */}
-              <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
-                <LiquidWaveCard
-                  title="pH Level"
-                  value={recentHistory.length > 0 ? recentHistory[0].ph : 7.20}
-                  unit="pH"
-                  minVal={0}
-                  maxVal={14}
-                  safeMin={6.5}
-                  safeMax={8.5}
-                  themeColor="cyan"
-                />
-                <LiquidWaveCard
-                  title="Turbidity"
-                  value={recentHistory.length > 0 ? recentHistory[0].turbidity : 0.80}
-                  unit="NTU"
-                  minVal={0}
-                  maxVal={10}
-                  safeMin={0}
-                  safeMax={5.0}
-                  themeColor="teal"
-                />
-                <LiquidWaveCard
-                  title="Total Dissolved Solids"
-                  value={recentHistory.length > 0 ? recentHistory[0].totalDissolvedSolids : 180}
-                  unit="mg/L"
-                  minVal={0}
-                  maxVal={1000}
-                  safeMin={0}
-                  safeMax={500}
-                  themeColor="green"
-                />
-                <LiquidWaveCard
-                  title="Water Temperature"
-                  value={recentHistory.length > 0 ? (recentHistory[0].temperature || recentHistory[0].temp || 25.0) : 25.0}
-                  unit="°C"
-                  minVal={0}
-                  maxVal={50}
-                  safeMin={20}
-                  safeMax={30}
-                  themeColor="orange"
-                />
-                <LiquidWaveCard
-                  title="Est. Conductivity"
-                  value={recentHistory.length > 0 ? (recentHistory[0].conductivity || (recentHistory[0].totalDissolvedSolids * 2.0) || 360) : 360}
-                  unit="µS/cm"
-                  minVal={0}
-                  maxVal={2000}
-                  safeMin={0}
-                  safeMax={1000}
-                  themeColor="cyan"
+            {/* 5-parameter Telemetry Panoramic Deck */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+              <LiquidWaveCard
+                title="pH Level"
+                value={recentHistory.length > 0 ? recentHistory[0].ph : 7.20}
+                unit="pH"
+                minVal={0}
+                maxVal={14}
+                safeMin={6.5}
+                safeMax={8.5}
+                themeColor="cyan"
+                history={recentHistory.map((h) => Number(h.ph) || 7.0)}
+              />
+              <LiquidWaveCard
+                title="Turbidity"
+                value={recentHistory.length > 0 ? recentHistory[0].turbidity : 0.80}
+                unit="NTU"
+                minVal={0}
+                maxVal={10}
+                safeMin={0}
+                safeMax={5.0}
+                themeColor="teal"
+                history={recentHistory.map((h) => Number(h.turbidity) || 0)}
+              />
+              <LiquidWaveCard
+                title="Total Dissolved Solids"
+                value={recentHistory.length > 0 ? recentHistory[0].totalDissolvedSolids : 180}
+                unit="mg/L"
+                minVal={0}
+                maxVal={1000}
+                safeMin={0}
+                safeMax={500}
+                themeColor="green"
+                history={recentHistory.map((h) => Number(h.totalDissolvedSolids) || 0)}
+              />
+              <LiquidWaveCard
+                title="Water Temperature"
+                value={recentHistory.length > 0 ? (recentHistory[0].temperature || recentHistory[0].temp || 25.0) : 25.0}
+                unit="°C"
+                minVal={0}
+                maxVal={50}
+                safeMin={20}
+                safeMax={30}
+                themeColor="orange"
+                history={recentHistory.map((h) => Number(h.temperature || h.temp) || 25.0)}
+              />
+              <LiquidWaveCard
+                title="Est. Conductivity"
+                value={recentHistory.length > 0 ? (recentHistory[0].conductivity || (recentHistory[0].totalDissolvedSolids * 2.0) || 360) : 360}
+                unit="µS/cm"
+                minVal={0}
+                maxVal={2000}
+                safeMin={0}
+                safeMax={1000}
+                themeColor="cyan"
+                history={recentHistory.map((h) => Number(h.conductivity || (h.totalDissolvedSolids * 2.0)) || 0)}
+              />
+            </div>
+
+            {/* Environmental & BIS Compliance Command Deck */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch pt-2">
+              <div className="lg:col-span-7">
+                <BisRadarChart
+                  ph={recentHistory.length > 0 ? recentHistory[0].ph : 7.20}
+                  turbidity={recentHistory.length > 0 ? recentHistory[0].turbidity : 0.80}
+                  tds={recentHistory.length > 0 ? recentHistory[0].totalDissolvedSolids : 180}
+                  temperature={recentHistory.length > 0 ? (recentHistory[0].temperature || recentHistory[0].temp || 25.0) : 25.0}
+                  conductivity={recentHistory.length > 0 ? (recentHistory[0].conductivity || (recentHistory[0].totalDissolvedSolids * 2.0) || 360) : 360}
+                  prediction={recentHistory.length > 0 ? recentHistory[0].prediction : "Within BIS Limit"}
                 />
               </div>
-
-              {/* Right WQS Progress Gauge */}
-              <div className="lg:col-span-1">
+              <div className="lg:col-span-5">
                 <WaterQualityScoreGauge
                   ph={recentHistory.length > 0 ? recentHistory[0].ph : 7.20}
                   turbidity={recentHistory.length > 0 ? recentHistory[0].turbidity : 0.80}

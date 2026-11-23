@@ -18,14 +18,14 @@ const BisIntroSection = () => {
           <span className="text-xs sm:text-sm font-black uppercase tracking-widest text-cyan-400 block">
             REGULATORY FOUNDATION
           </span>
-          <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+          <h2 className="text-lg sm:text-xl font-black text-white tracking-tight">
             Introduction to BIS Standards
           </h2>
         </div>
       </div>
 
       {/* Plain Language Explanatory Content */}
-      <div className="space-y-4 text-slate-200 text-base sm:text-lg leading-relaxed">
+      <div className="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
         <p>
           The <strong className="text-white font-bold">Bureau of Indian Standards (BIS)</strong> is 
           the National Standards Body of India working under the Government of India. 
@@ -41,28 +41,28 @@ const BisIntroSection = () => {
       {/* Two Threshold Limits Explanation Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
         {/* Acceptable Limit Card */}
-        <div className="p-6 sm:p-7 rounded-2xl bg-slate-950/60 border border-emerald-900/40 border-l-4 border-l-emerald-500 shadow-lg space-y-3.5">
-          <div className="flex items-center gap-2.5">
-            <CheckCircle2 className="w-6 h-6 text-emerald-400 shrink-0" />
-            <h3 className="text-base sm:text-lg font-black text-emerald-300 uppercase tracking-wide">
+        <div className="p-5 sm:p-6 rounded-2xl bg-slate-950/60 border border-emerald-900/40 border-l-4 border-l-emerald-500 shadow-lg space-y-2.5">
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+            <h3 className="text-sm sm:text-base font-bold text-emerald-300 uppercase tracking-wide">
               1. Acceptable Limit (Target Benchmark)
             </h3>
           </div>
-          <p className="text-sm sm:text-base text-slate-200 leading-relaxed font-medium">
+          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
             This is the standard recommended limit. Water that stays within this threshold is completely safe, 
             palatable, and suitable for regular, long-term drinking without any negative health effects.
           </p>
         </div>
 
         {/* Permissible Limit Card */}
-        <div className="p-6 sm:p-7 rounded-2xl bg-slate-950/60 border border-amber-900/40 border-l-4 border-l-amber-500 shadow-lg space-y-3.5">
-          <div className="flex items-center gap-2.5">
-            <AlertTriangle className="w-6 h-6 text-amber-400 shrink-0" />
-            <h3 className="text-base sm:text-lg font-black text-amber-300 uppercase tracking-wide">
+        <div className="p-5 sm:p-6 rounded-2xl bg-slate-950/60 border border-amber-900/40 border-l-4 border-l-amber-500 shadow-lg space-y-2.5">
+          <div className="flex items-center gap-2">
+            <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0" />
+            <h3 className="text-sm sm:text-base font-bold text-amber-300 uppercase tracking-wide">
               2. Permissible Limit (No Alternative Source)
             </h3>
           </div>
-          <p className="text-sm sm:text-base text-slate-200 leading-relaxed font-medium">
+          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
             This is a temporary relaxed limit allowed <em>only</em> if no alternative potable water source is available. 
             If any parameter exceeds this permissible limit, the water is legally considered unsafe for direct drinking.
           </p>

@@ -20,7 +20,7 @@ function PredictionTimeline({ history = [] }) {
   };
 
   return (
-    <div className="bg-slate-900/30 backdrop-blur-3xl border border-slate-800/40 rounded-3xl p-6 shadow-2xl space-y-6 hover:border-cyan-500/20 transition-all duration-300">
+    <div className="bg-slate-900/45 backdrop-blur-2xl border border-white/10 rounded-3xl p-6 shadow-2xl space-y-6 hover:border-cyan-400/30 transition-all duration-300 relative overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent">
       <div>
         <h3 className="text-base font-bold text-slate-100 flex items-center gap-2">
           <Clock className="w-5 h-5 text-cyan-400" />

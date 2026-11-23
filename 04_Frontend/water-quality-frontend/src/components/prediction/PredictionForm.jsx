@@ -253,10 +253,10 @@ function PredictionForm({ onPredictionSuccess }) {
               <SlidersHorizontal className="w-7 h-7 sm:w-8 sm:h-8 animate-pulse" />
             </div>
             <div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight">
+              <h2 className="text-lg sm:text-xl lg:text-2xl font-black text-white tracking-tight">
                 Water Sample Analysis
               </h2>
-              <p className="text-xs sm:text-sm lg:text-base font-bold text-slate-300 uppercase tracking-wider mt-1">
+              <p className="text-[11px] sm:text-xs lg:text-sm font-bold text-slate-400 uppercase tracking-wider mt-1">
                 Manual Laboratory Simulation & Live ESP32 Hardware Acquisition
               </p>
             </div>
@@ -316,11 +316,11 @@ function PredictionForm({ onPredictionSuccess }) {
         {/* Manual Parameter Input Form (METHOD 1) */}
         <form onSubmit={handleSubmit} className="space-y-8 sm:space-y-10">
           {/* Model Guidance Notice */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-slate-950/70 border border-slate-800 text-slate-200 text-sm sm:text-base flex items-start gap-4">
-            <Info className="w-6 h-6 text-cyan-400 shrink-0 mt-0.5" />
+          <div className="p-4 sm:p-5 rounded-2xl bg-slate-950/70 border border-slate-800 text-slate-300 text-xs sm:text-sm flex items-start gap-3.5">
+            <Info className="w-5 h-5 text-cyan-400 shrink-0 mt-0.5" />
             <div>
-              <span className="font-black text-cyan-300 text-base sm:text-lg">Dual Analysis Modalities:</span>
-              <p className="text-slate-200 mt-1 leading-relaxed text-sm sm:text-base font-normal">
+              <span className="font-bold text-cyan-300 text-sm sm:text-base">Dual Analysis Modalities:</span>
+              <p className="text-slate-300 mt-1 leading-relaxed text-xs sm:text-sm font-normal">
                 Enter physical-chemical parameters manually to test potability classification, or click <b className="text-emerald-400 font-bold">Start Hardware Test</b> to acquire live readings directly from the ESP32 sensor cluster.
               </p>
             </div>
@@ -345,12 +345,12 @@ function PredictionForm({ onPredictionSuccess }) {
                     isSpanFull ? "md:col-span-2 lg:col-span-2" : ""
                   }`}
                 >
-                  <label className="text-sm sm:text-base font-black text-white flex items-center justify-between">
-                    <span className="flex items-center gap-2.5">
-                      <Icon className="w-5 h-5 text-cyan-400" />
+                  <label className="text-xs sm:text-sm font-bold text-white flex items-center justify-between">
+                    <span className="flex items-center gap-2">
+                      <Icon className="w-4 h-4 text-cyan-400" />
                       {field.label}
                     </span>
-                    <span className="text-xs sm:text-sm text-cyan-300 font-mono bg-slate-900 border border-slate-700/80 rounded-lg px-3 py-1 font-bold">
+                    <span className="text-[11px] sm:text-xs text-cyan-300 font-mono bg-slate-900 border border-slate-700/80 rounded-md px-2.5 py-0.5 font-bold">
                       {field.unit}
                     </span>
                   </label>
@@ -364,7 +364,7 @@ function PredictionForm({ onPredictionSuccess }) {
                       value={formData[field.name]}
                       onChange={handleChange}
                       required
-                      className={`w-full bg-slate-900/90 border rounded-2xl px-5 py-4 text-white placeholder-slate-500 focus:outline-none focus:ring-2 transition-all text-base sm:text-lg font-bold font-mono tracking-wider ${
+                      className={`w-full bg-slate-900/90 border rounded-2xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 transition-all text-sm sm:text-base font-bold font-mono tracking-wider ${
                         hasError
                           ? "border-red-500/60 focus:ring-red-500/30"
                           : "border-slate-700/80 focus:border-cyan-500 focus:ring-cyan-500/30"
@@ -428,16 +428,16 @@ function PredictionForm({ onPredictionSuccess }) {
               disabled={loading || hardwareLoading}
               whileHover={{ scale: 1.02, boxShadow: "0 0 35px rgba(6, 182, 212, 0.45)" }}
               whileTap={{ scale: 0.98 }}
-              className="w-full sm:w-auto px-8 py-4 sm:px-12 sm:py-5 bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 border border-cyan-400/50 disabled:bg-slate-800 disabled:text-slate-500 disabled:border-slate-700/40 text-white font-black text-sm sm:text-base lg:text-lg uppercase tracking-wider rounded-2xl transition-all duration-300 cursor-pointer shadow-[0_4px_30px_rgba(6,182,212,0.3)] flex items-center justify-center gap-3"
+              className="w-full sm:w-auto px-6 py-3.5 sm:px-8 sm:py-4 bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 border border-cyan-400/50 disabled:bg-slate-800 disabled:text-slate-500 disabled:border-slate-700/40 text-white font-bold text-xs sm:text-sm uppercase tracking-wider rounded-2xl transition-all duration-300 cursor-pointer shadow-[0_4px_30px_rgba(6,182,212,0.3)] flex items-center justify-center gap-2.5"
             >
               {loading ? (
                 <>
-                  <LoadingSpinner size="w-6 h-6" />
+                  <LoadingSpinner size="w-5 h-5" />
                   <span>Analyzing Water Sample...</span>
                 </>
               ) : (
                 <>
-                  <Sparkles className="w-6 h-6 animate-pulse text-cyan-200" />
+                  <Sparkles className="w-5 h-5 animate-pulse text-cyan-200" />
                   <span>Analyze Sample Potability</span>
                 </>
               )}
@@ -450,16 +450,16 @@ function PredictionForm({ onPredictionSuccess }) {
               disabled={hardwareLoading || loading}
               whileHover={{ scale: 1.02, boxShadow: "0 0 35px rgba(16, 185, 129, 0.45)" }}
               whileTap={{ scale: 0.98 }}
-              className="w-full sm:w-auto px-8 py-4 sm:px-12 sm:py-5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 border border-emerald-400/50 disabled:bg-slate-800 disabled:text-slate-500 disabled:border-slate-700/40 text-white font-black text-sm sm:text-base lg:text-lg uppercase tracking-wider rounded-2xl transition-all duration-300 cursor-pointer shadow-[0_4px_30px_rgba(16,185,129,0.3)] flex items-center justify-center gap-3"
+              className="w-full sm:w-auto px-6 py-3.5 sm:px-8 sm:py-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 border border-emerald-400/50 disabled:bg-slate-800 disabled:text-slate-500 disabled:border-slate-700/40 text-white font-bold text-xs sm:text-sm uppercase tracking-wider rounded-2xl transition-all duration-300 cursor-pointer shadow-[0_4px_30px_rgba(16,185,129,0.3)] flex items-center justify-center gap-2.5"
             >
               {hardwareLoading ? (
                 <>
-                  <LoadingSpinner size="w-6 h-6" />
+                  <LoadingSpinner size="w-5 h-5" />
                   <span>{hardwareStatus || "Acquiring Sensor Readings..."}</span>
                 </>
               ) : (
                 <>
-                  <Cpu className="w-6 h-6 text-emerald-200 animate-pulse" />
+                  <Cpu className="w-5 h-5 text-emerald-200 animate-pulse" />
                   <span>Start Hardware Test</span>
                 </>
               )}

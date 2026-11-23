@@ -5,7 +5,7 @@ const HistoryStats = ({ history = [] }) => {
   const total = history.length;
   
   const potableCount = history.filter(
-    (h) => h.prediction?.toLowerCase() === "potable"
+    (h) => h.prediction?.toLowerCase() === "potable" || h.prediction?.toLowerCase() === "within bis limit"
   ).length;
   
   const notPotableCount = total - potableCount;
@@ -24,14 +24,14 @@ const HistoryStats = ({ history = [] }) => {
       />
 
       <DashboardCard
-        title="Potable Reports"
+        title="Within BIS Limit"
         value={potableCount}
         color="text-green-400"
         icon={<Droplets size={22} />}
       />
 
       <DashboardCard
-        title="Contaminated"
+        title="Above BIS Limit"
         value={notPotableCount}
         color="text-red-400"
         icon={<AlertTriangle size={22} />}

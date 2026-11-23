@@ -162,8 +162,8 @@ export const exportToPDF = (reportTitle, subtitle, tableHeaders, tableRows, summ
         <div class="meta-info">
           <div>Report Generated: <span>${dateStr}</span></div>
           <div>Total Samples: <span>${summaryData?.total || tableRows.length}</span></div>
-          ${summaryData?.potable !== undefined ? `<div>Potable: <span style="color:#16a34a">${summaryData.potable}</span></div>` : ""}
-          ${summaryData?.notPotable !== undefined ? `<div>Non-Potable: <span style="color:#dc2626">${summaryData.notPotable}</span></div>` : ""}
+          ${(summaryData?.withinBis !== undefined || summaryData?.potable !== undefined) ? `<div>Within BIS Limit: <span style="color:#16a34a">${summaryData.withinBis ?? summaryData.potable}</span></div>` : ""}
+          ${(summaryData?.aboveBis !== undefined || summaryData?.notPotable !== undefined) ? `<div>Above BIS Limit: <span style="color:#dc2626">${summaryData.aboveBis ?? summaryData.notPotable}</span></div>` : ""}
           ${summaryData?.anomalies !== undefined ? `<div>Outliers/Anomalies: <span style="color:#d97706">${summaryData.anomalies}</span></div>` : ""}
           ${summaryData?.avgConfidence !== undefined ? `<div>Mean Confidence: <span>${summaryData.avgConfidence}%</span></div>` : ""}
         </div>

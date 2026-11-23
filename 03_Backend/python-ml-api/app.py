@@ -123,12 +123,12 @@ def predict():
         probabilities = model.predict_proba(scaled_features)[0]
 
         if is_critical_hazard:
-            result = "Not Potable"
+            result = "Above BIS Limit"
             # Ensure high confidence when fundamental safety thresholds are breached
             p_not_potable = float(probabilities[0])
             confidence = round(max(p_not_potable, 0.96) * 100.0, 2)
         else:
-            result = "Potable" if int(prediction) == 1 else "Not Potable"
+            result = "Within BIS Limit" if int(prediction) == 1 else "Above BIS Limit"
             confidence = round(float(np.max(probabilities) * 100.0), 2)
 
         return jsonify({

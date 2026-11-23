@@ -109,7 +109,7 @@ const char* WIFI_SSID = "test";
 
 const char* WIFI_PASSWORD = "1234567890";
 
-const char* MQTT_SERVER = "10.39.71.112";
+const char* MQTT_SERVER = "10.46.212.112";
 
 const uint16_t MQTT_PORT = 1883;
 

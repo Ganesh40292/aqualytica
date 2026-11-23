@@ -1,5 +1,7 @@
 package com.waterquality.backend.serviceImpl;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import com.waterquality.backend.dto.DashboardResponse;
@@ -22,8 +24,8 @@ public class DashboardServiceImpl implements DashboardService {
     @Override
     public DashboardResponse getDashboardStatistics() {
         Long totalPredictions = predictionHistoryRepository.count();
-        Long potableCount = predictionHistoryRepository.countByPrediction("Potable");
-        Long notPotableCount = predictionHistoryRepository.countByPrediction("Not Potable");
+        Long potableCount = predictionHistoryRepository.countByPredictionIn(List.of("Within BIS Limit", "Potable"));
+        Long notPotableCount = predictionHistoryRepository.countByPredictionIn(List.of("Above BIS Limit", "Not Potable"));
         Double averageConfidence = predictionHistoryRepository.getAverageConfidence();
 
         if (averageConfidence == null) {

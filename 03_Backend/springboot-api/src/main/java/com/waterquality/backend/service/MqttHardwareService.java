@@ -63,7 +63,7 @@ public class MqttHardwareService implements MqttCallbackExtended {
     private final ConcurrentHashMap<String, CompletableFuture<MqttTelemetryDto>> pendingRequests = new ConcurrentHashMap<>();
 
     public MqttHardwareService(
-            @Value("${mqtt.broker.url:tcp://10.39.71.112:1883}") String brokerUrl,
+            @Value("${mqtt.broker.url:tcp://10.46.212.112:1883}") String brokerUrl,
             @Value("${mqtt.client.id:aqualytica-backend}") String clientId,
             @Value("${mqtt.topic.command:aqualytica/device/command}") String commandTopic,
             @Value("${mqtt.topic.sensors:aqualytica/sensors}") String sensorTopic,
@@ -85,14 +85,14 @@ public class MqttHardwareService implements MqttCallbackExtended {
         this.connectOptions.setConnectionTimeout(5);
         this.connectOptions.setKeepAliveInterval(30);
 
-        // Binds strictly to the Aqualytica active broker on LAN (10.39.71.112)
+        // Binds strictly to the Aqualytica active broker on LAN (10.46.212.112)
         // avoiding conflict with default background Windows Mosquitto service on 127.0.0.1
         List<String> uris = new ArrayList<>();
         if (brokerUrl != null && !brokerUrl.isBlank()) {
             uris.add(brokerUrl);
         }
-        if (!uris.contains("tcp://10.39.71.112:1883")) {
-            uris.add("tcp://10.39.71.112:1883");
+        if (!uris.contains("tcp://10.46.212.112:1883")) {
+            uris.add("tcp://10.46.212.112:1883");
         }
         this.connectOptions.setServerURIs(uris.toArray(new String[0]));
     }

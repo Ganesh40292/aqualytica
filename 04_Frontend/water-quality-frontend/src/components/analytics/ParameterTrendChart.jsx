@@ -137,7 +137,7 @@ const ParameterTrendChart = ({
                           )}
                         </div>
                         <div className="text-[11px] text-slate-500">
-                          Verdict: <span className={data.prediction?.toLowerCase() === "potable" ? "text-green-400" : "text-red-400"}>{data.prediction}</span>
+                          Verdict: <span className={(data.prediction?.toLowerCase() === "potable" || data.prediction?.toLowerCase() === "within bis limit") ? "text-green-400" : "text-red-400"}>{data.prediction}</span>
                         </div>
                       </div>
                     );

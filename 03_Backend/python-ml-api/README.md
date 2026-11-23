@@ -56,7 +56,7 @@ This directory houses the machine learning prediction microservice for **Aqualyt
 - **Response Payload**:
   ```json
   {
-    "prediction": "Potable",
+    "prediction": "Within BIS Limit",
     "confidence": 79.29
   }
   ```

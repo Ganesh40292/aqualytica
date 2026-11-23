@@ -9,7 +9,7 @@ import { exportToCSV, exportExactPageToPDF } from "../../utils/exportUtils";
 // Helper to generate explanatory reasons matching the ones in PredictionResult.jsx
 function getRowExplanation(item) {
   const reasons = [];
-  const isPotable = item.prediction?.toLowerCase() === "potable";
+  const isPotable = item.prediction?.toLowerCase() === "potable" || item.prediction?.toLowerCase() === "within bis limit";
 
   const ph = Number(item.ph);
   if (ph < 6.5) {
@@ -40,8 +40,8 @@ function getRowExplanation(item) {
   }
 
   const recommendation = isPotable
-    ? "This water sample meets WHO safety guidelines across all measured parameters. It is classified as suitable for direct consumption."
-    : "This water sample should undergo appropriate treatment (Reverse Osmosis, UV disinfection, or chemical neutralization) before consumption.";
+    ? "This water sample complies with BIS IS 10500:2012 guidelines across all measured parameters."
+    : "One or more parameters exceed BIS IS 10500:2012 acceptable limits. Appropriate treatment is recommended.";
 
   return { reasons, recommendation };
 }
@@ -99,11 +99,12 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
 
       // 2. Verdict filter
       let passVerdict = true;
-      if (verdictFilter === "potable") {
-        passVerdict = item.prediction?.toLowerCase() === "potable";
-      } else if (verdictFilter === "not_potable" || verdictFilter === "contaminated") {
+      if (verdictFilter === "potable" || verdictFilter === "within_bis") {
         const pred = (item.prediction || "").toLowerCase();
-        passVerdict = pred.includes("not") || pred.includes("contam");
+        passVerdict = pred.includes("potable") || pred.includes("within");
+      } else if (verdictFilter === "not_potable" || verdictFilter === "above_bis" || verdictFilter === "contaminated") {
+        const pred = (item.prediction || "").toLowerCase();
+        passVerdict = pred.includes("not") || pred.includes("above") || pred.includes("contam");
       }
 
       // 3. Min Confidence filter
@@ -202,7 +203,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
 
   // Local print certificate utility
   const handlePrintReport = (item) => {
-    const isPotable = item.prediction?.toLowerCase() === "potable";
+    const isPotable = item.prediction?.toLowerCase() === "potable" || item.prediction?.toLowerCase() === "within bis limit";
     const reportDate = item.predictedAt ? new Date(item.predictedAt).toLocaleString() : new Date().toLocaleString();
     const { reasons, recommendation } = getRowExplanation(item);
     
@@ -641,8 +642,8 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                   className="w-full bg-slate-950/60 border border-slate-850 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-cyan-500/40"
                 >
                   <option value="all">All Verdicts</option>
-                  <option value="potable">Potable Only</option>
-                  <option value="not_potable">Not Potable / Contaminated</option>
+                  <option value="potable">Within BIS Limit</option>
+                  <option value="not_potable">Above BIS Limit</option>
                 </select>
               </div>
 
@@ -886,16 +887,16 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                                     <ul className="space-y-2 text-xs text-slate-400 leading-relaxed font-semibold">
                                       {reasons.map((r, i) => (
                                         <li key={i} className="flex gap-2.5 items-start">
-                                          <span className={`w-1.5 h-1.5 rounded-full shrink-0 mt-1.5 ${item.prediction?.toLowerCase() === "potable" ? "bg-green-500" : "bg-red-500"}`} />
+                                          <span className={`w-1.5 h-1.5 rounded-full shrink-0 mt-1.5 ${(item.prediction?.toLowerCase() === "potable" || item.prediction?.toLowerCase() === "within bis limit") ? "bg-green-500" : "bg-red-500"}`} />
                                           <span>{r}</span>
                                         </li>
                                       ))}
                                     </ul>
                                   </div>
 
-                                  <div className={`p-5 rounded-2xl border flex flex-col justify-between ${item.prediction?.toLowerCase() === "potable" ? "bg-green-950/10 border-green-900/30" : "bg-red-950/10 border-red-900/30"}`}>
+                                  <div className={`p-5 rounded-2xl border flex flex-col justify-between ${(item.prediction?.toLowerCase() === "potable" || item.prediction?.toLowerCase() === "within bis limit") ? "bg-green-950/10 border-green-900/30" : "bg-red-950/10 border-red-900/30"}`}>
                                     <div className="space-y-1.5">
-                                      <span className={`text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 ${item.prediction?.toLowerCase() === "potable" ? "text-green-400" : "text-red-400"}`}>
+                                      <span className={`text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 ${(item.prediction?.toLowerCase() === "potable" || item.prediction?.toLowerCase() === "within bis limit") ? "text-green-400" : "text-red-400"}`}>
                                         <Shield size={11} /> Corrective Recommendation
                                       </span>
                                       <p className="text-xs text-slate-300 leading-relaxed font-semibold">

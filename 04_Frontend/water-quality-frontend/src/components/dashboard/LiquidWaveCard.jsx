@@ -138,7 +138,7 @@ const LiquidWaveCard = ({
       {/* Centered Value */}
       <div className="z-10 relative flex flex-col items-center my-auto py-2">
         <h2 className="text-3xl font-black text-slate-100 tracking-tight leading-none">
-          {val.toFixed(2)} <span className="text-xs font-bold text-slate-400 uppercase ml-0.5">{unit}</span>
+          {val.toFixed(2)} <span className="text-xs font-bold text-slate-400 normal-case ml-1">{unit}</span>
         </h2>
       </div>
 

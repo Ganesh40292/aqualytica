@@ -62,14 +62,14 @@ function generateExplanation(parameters, isPotable) {
     reasons.push(`Water temperature (${temp}°C) is above the optimal range. Warm water promotes microbial growth and reduces dissolved oxygen levels, increasing the risk of bacterial contamination.`);
   }
 
-  // If potable and no issues found
+  // If safe and no issues found
   if (reasons.length === 0 && isPotable) {
-    reasons.push("All measured parameters fall within WHO-recommended safe ranges. The Random Forest model found no anomalous patterns across the 5 input features.");
+    reasons.push("All measured parameters fall within BIS IS 10500:2012 acceptable limits. The Random Forest model found no anomalous patterns across the 5 input features.");
   }
 
   const recommendation = isPotable
-    ? "This water sample meets WHO safety guidelines across all measured parameters. It is suitable for direct consumption, storage, and municipal distribution. Routine monitoring is recommended."
-    : "This water sample should undergo appropriate treatment (Reverse Osmosis, UV disinfection, or chemical neutralization) before consumption. Re-test all parameters after treatment to verify compliance with safety thresholds.";
+    ? "This water sample complies with BIS IS 10500:2012 guidelines across all measured parameters. It is within permissible limits for tested metrics. Routine monitoring is recommended."
+    : "One or more parameters exceed BIS IS 10500:2012 limits. Water should undergo appropriate treatment (Reverse Osmosis, filtration, or neutralization) before use. Re-test all parameters after treatment to verify compliance.";
 
   return { reasons, recommendation };
 }
@@ -77,7 +77,7 @@ function generateExplanation(parameters, isPotable) {
 function PredictionResult({ result, parameters, processingTime }) {
   const [showAdvisor, setShowAdvisor] = useState(false);
 
-  const isPotable = result?.prediction?.toLowerCase() === "potable";
+  const isPotable = result?.prediction?.toLowerCase() === "potable" || result?.prediction?.toLowerCase() === "within bis limit";
 
   const predictionTimestamp = useMemo(() => {
     if (!result) return "";
@@ -245,7 +245,7 @@ function PredictionResult({ result, parameters, processingTime }) {
             </span>
           </div>
           <span className="text-[10px] text-slate-400 block font-semibold">
-            {isPotable ? "Safe for drinking" : "Requires treatment"}
+            {isPotable ? "Within BIS Limit" : "Above BIS Limit"}
           </span>
         </div>
 

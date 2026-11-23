@@ -15,7 +15,7 @@ const LatestPredictionCard = ({ latest }) => {
     );
   }
 
-  const isPotable = latest.prediction?.toLowerCase() === "potable";
+  const isPotable = latest.prediction?.toLowerCase() === "potable" || latest.prediction?.toLowerCase() === "within bis limit";
   const relativeDate = latest.predictedAt
     ? new Date(latest.predictedAt).toLocaleString("en-US", {
         month: "short",
@@ -30,7 +30,7 @@ const LatestPredictionCard = ({ latest }) => {
     { label: "pH Level", val: latest.ph?.toFixed(2), unit: "pH", isSafe: latest.ph >= 6.5 && latest.ph <= 8.5 },
     { label: "Turbidity", val: latest.turbidity?.toFixed(2), unit: "NTU", isSafe: latest.turbidity < 5.0 },
     { label: "TDS", val: latest.totalDissolvedSolids?.toLocaleString(), unit: "mg/L", isSafe: latest.totalDissolvedSolids < 500 },
-    { label: "Conductivity", val: latest.conductivity?.toLocaleString(), unit: "µS", isSafe: latest.conductivity < 1000 }
+    { label: "Conductivity", val: latest.conductivity?.toLocaleString(), unit: "µS/cm", isSafe: latest.conductivity < 1000 }
   ];
 
   return (
@@ -49,10 +49,10 @@ const LatestPredictionCard = ({ latest }) => {
           isPotable ? "bg-green-950/20 border-green-500/25" : "bg-red-950/20 border-red-500/25"
         }`}>
           <span className="text-6xl mb-3 block select-none">{isPotable ? "💧" : "⚠️"}</span>
-          <h4 className={`text-4xl font-black tracking-wider uppercase ${isPotable ? "text-green-400" : "text-red-400"}`}>
+          <h4 className={`text-3xl font-black tracking-wider uppercase ${isPotable ? "text-green-400" : "text-red-400"}`}>
             {latest.prediction}
           </h4>
-          <p className="text-xs text-slate-500 font-bold uppercase tracking-widest mt-1">Classification Status</p>
+          <p className="text-xs text-slate-500 font-bold uppercase tracking-widest mt-1">BIS Compliance Status</p>
         </div>
 
         {/* Parameter values check panel inside the card */}

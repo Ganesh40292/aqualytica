@@ -25,7 +25,7 @@ import {
 function HardwareTestResult({ result, onClear, onRetest, isRetesting }) {
   if (!result) return null;
 
-  const isPotable = result.prediction?.toLowerCase() === "potable";
+  const isPotable = result.prediction?.toLowerCase() === "potable" || result.prediction?.toLowerCase() === "within bis limit";
   const hasHardwareFault = !!result.isHardwareFault || result.temperatureValid === false;
   const hasAnomaly = !!result.isAnomaly;
 
@@ -51,15 +51,15 @@ function HardwareTestResult({ result, onClear, onRetest, isRetesting }) {
         border: "border-emerald-500/30",
         shadow: "shadow-[0_0_35px_rgba(16,185,129,0.15)]",
         badgeBg: "bg-emerald-950/40 border-emerald-600/50 text-emerald-300",
-        label: "POTABLE DRINKING WATER",
-        sublabel: "Physical readings meet WHO standards and Random Forest classification",
+        label: "WITHIN BIS LIMIT",
+        sublabel: "Physical readings comply with BIS IS 10500:2012 acceptable thresholds",
       }
     : {
         border: "border-rose-500/30",
         shadow: "shadow-[0_0_35px_rgba(239,68,68,0.15)]",
         badgeBg: "bg-rose-950/40 border-rose-600/50 text-rose-300",
-        label: "NOT POTABLE / CONTAMINATED",
-        sublabel: "Water sample requires purification before safe consumption",
+        label: "ABOVE BIS LIMIT",
+        sublabel: "One or more parameters exceed BIS IS 10500:2012 permissible limits",
       };
 
   const formattedTimestamp = result.timestamp
@@ -165,7 +165,7 @@ function HardwareTestResult({ result, onClear, onRetest, isRetesting }) {
       <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6 items-center bg-slate-950/40 border border-slate-800/60 rounded-2xl p-5">
         <div className="md:col-span-2 space-y-2">
           <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">
-            Random Forest Water Potability Assessment
+            Random Forest BIS Compliance Assessment
           </span>
           <div className="flex items-center gap-3">
             {hasHardwareFault ? (
@@ -179,14 +179,14 @@ function HardwareTestResult({ result, onClear, onRetest, isRetesting }) {
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-7 h-7 text-emerald-400" />
                 <span className="text-2xl md:text-3xl font-black text-emerald-400">
-                  POTABLE WATER
+                  WITHIN BIS LIMIT
                 </span>
               </div>
             ) : (
               <div className="flex items-center gap-2">
                 <XCircle className="w-7 h-7 text-rose-400" />
                 <span className="text-2xl md:text-3xl font-black text-rose-400">
-                  NOT POTABLE
+                  ABOVE BIS LIMIT
                 </span>
               </div>
             )}

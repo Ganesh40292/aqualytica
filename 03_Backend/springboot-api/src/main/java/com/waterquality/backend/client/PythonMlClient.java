@@ -82,7 +82,7 @@ public class PythonMlClient {
                 && req.getTotalDissolvedSolids() <= 600.0;
 
         return PythonPredictionResponse.builder()
-                .prediction(isSafe ? "Potable" : "Not Potable")
+                .prediction(isSafe ? "Within BIS Limit" : "Above BIS Limit")
                 .confidence(72.5)
                 .build();
     }

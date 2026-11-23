@@ -20,7 +20,7 @@ const PredictionTrendLineChart = ({ history = [] }) => {
         acc[dateKey] = { date: dateKey, total: 0, potable: 0 };
       }
       acc[dateKey].total += 1;
-      if (curr.prediction?.toLowerCase() === "potable") {
+      if (curr.prediction?.toLowerCase() === "potable" || curr.prediction?.toLowerCase() === "within bis limit") {
         acc[dateKey].potable += 1;
       }
       return acc;
@@ -65,7 +65,7 @@ const PredictionTrendLineChart = ({ history = [] }) => {
               <Line
                 type="monotone"
                 dataKey="potable"
-                name="Potable Output"
+                name="Within BIS Limit"
                 stroke={colors.secondary}
                 strokeWidth={2.5}
                 dot={{ r: 4 }}

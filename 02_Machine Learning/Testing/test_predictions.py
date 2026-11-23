@@ -12,6 +12,7 @@ This script tests predictions end-to-end across:
 
 import urllib.request
 import json
+import time
 
 test_cases = [
     {
@@ -23,7 +24,7 @@ test_cases = [
             "totalDissolvedSolids": 180.0,
             "conductivity": 350.0
         },
-        "expected": "Potable"
+        "expected": "Within BIS Limit"
     },
     {
         "name": "Sample 2: Highly Acidic & Turbid Contaminated Water",
@@ -34,7 +35,7 @@ test_cases = [
             "totalDissolvedSolids": 1200.0,
             "conductivity": 1800.0
         },
-        "expected": "Not Potable"
+        "expected": "Above BIS Limit"
     },
     {
         "name": "Sample 3: Elevated Turbidity & Solids Contaminated Water",
@@ -45,7 +46,7 @@ test_cases = [
             "totalDissolvedSolids": 850.0,
             "conductivity": 1400.0
         },
-        "expected": "Not Potable"
+        "expected": "Above BIS Limit"
     },
     {
         "name": "Sample 4: Ideal Pure Mineral Water",
@@ -56,7 +57,7 @@ test_cases = [
             "totalDissolvedSolids": 150.0,
             "conductivity": 300.0
         },
-        "expected": "Potable"
+        "expected": "Within BIS Limit"
     }
 ]
 
@@ -64,7 +65,9 @@ def test_flask():
     print("=" * 70)
     print("  TEST 1: PYTHON FLASK ML API (http://localhost:5000/predict)")
     print("=" * 70)
-    for tc in test_cases:
+    for i, tc in enumerate(test_cases):
+        if i > 0:
+            time.sleep(2.1)
         req = urllib.request.Request(
             "http://localhost:5000/predict",
             data=json.dumps(tc["data"]).encode("utf-8"),
@@ -82,7 +85,9 @@ def test_springboot():
     print("=" * 70)
     print("  TEST 2: SPRING BOOT REST API (http://localhost:8080/api/predict)")
     print("=" * 70)
-    for tc in test_cases:
+    for i, tc in enumerate(test_cases):
+        if i > 0:
+            time.sleep(2.1)
         req = urllib.request.Request(
             "http://localhost:8080/api/predict",
             data=json.dumps(tc["data"]).encode("utf-8"),

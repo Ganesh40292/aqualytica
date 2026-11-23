@@ -30,7 +30,7 @@ const RecentActivity = ({ history = [] }) => {
         ) : (
           <div className="space-y-3">
             {items.map((item) => {
-              const isPotable = item.prediction?.toLowerCase() === "potable";
+              const isPotable = item.prediction?.toLowerCase() === "potable" || item.prediction?.toLowerCase() === "within bis limit";
               const timeString = item.predictedAt
                 ? new Date(item.predictedAt).toLocaleTimeString("en-US", {
                     hour: "2-digit",

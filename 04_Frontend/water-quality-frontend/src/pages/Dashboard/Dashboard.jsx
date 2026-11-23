@@ -122,8 +122,8 @@ function Dashboard() {
     const headers = ["Metric Parameter", "Current Value"];
     const rows = [
       ["Total Predictions", dashboard.totalPredictions],
-      ["Potable Water Count", dashboard.potableCount],
-      ["Not Potable Water Count", dashboard.notPotableCount],
+      ["Within BIS Limit Count", dashboard.potableCount],
+      ["Above BIS Limit Count", dashboard.notPotableCount],
       ["Average Confidence (%)", `${dashboard.averageConfidence}%`]
     ];
     exportToCSV(headers, rows, `Aqualytica_Dashboard_Metrics_${new Date().toISOString().split("T")[0]}.csv`);
@@ -169,7 +169,7 @@ function Dashboard() {
       ) : (
         <>
           {/* Real-time Hardware & Water Safety Alert Banners */}
-          {recentHistory.length > 0 && (recentHistory[0].isAnomaly || recentHistory[0].prediction?.toLowerCase() !== "potable" || recentHistory[0].temperatureValid === false || recentHistory[0].temperature < 0) && (
+          {recentHistory.length > 0 && (recentHistory[0].isAnomaly || (recentHistory[0].prediction?.toLowerCase() !== "potable" && recentHistory[0].prediction?.toLowerCase() !== "within bis limit") || recentHistory[0].temperatureValid === false || recentHistory[0].temperature < 0) && (
             <div className="space-y-3">
               {recentHistory[0].isAnomaly && (
                 <div className="p-4 rounded-2xl bg-amber-950/40 border border-amber-800/60 text-amber-200 text-xs flex items-center justify-between gap-3 shadow-lg">
@@ -186,17 +186,17 @@ function Dashboard() {
                 </div>
               )}
 
-              {recentHistory[0].prediction?.toLowerCase() !== "potable" && (
+              {(recentHistory[0].prediction?.toLowerCase() !== "potable" && recentHistory[0].prediction?.toLowerCase() !== "within bis limit") && (
                 <div className="p-4 rounded-2xl bg-red-950/40 border border-red-800/60 text-red-200 text-xs flex items-center justify-between gap-3 shadow-lg">
                   <div className="flex items-center gap-3">
                     <Droplets className="w-5 h-5 text-red-400 shrink-0 animate-pulse" />
                     <div>
-                      <span className="font-bold uppercase tracking-wider block text-red-300">Water Quality Hazard Warning</span>
-                      <span className="text-slate-300">Latest evaluated sample is classified as <strong>Not Potable</strong> ({recentHistory[0].confidence}% ML confidence). Water requires filtration before human consumption.</span>
+                      <span className="font-bold uppercase tracking-wider block text-red-300">BIS Limit Exceeded Warning</span>
+                      <span className="text-slate-300">Latest evaluated sample is classified as <strong>Above BIS Limit</strong> ({recentHistory[0].confidence}% ML confidence). Water parameters exceed BIS IS 10500:2012 acceptable thresholds.</span>
                     </div>
                   </div>
                   <span className="text-[10px] font-mono px-2 py-1 rounded bg-red-900/60 border border-red-700/60 text-red-300 shrink-0">
-                    NON-POTABLE
+                    ABOVE BIS LIMIT
                   </span>
                 </div>
               )}
@@ -223,14 +223,14 @@ function Dashboard() {
             />
 
             <DashboardCard
-              title="Potable Water"
+              title="Within BIS Limit"
               value={dashboard.potableCount}
               color="text-green-400"
               icon={<Droplets size={22} />}
             />
 
             <DashboardCard
-              title="Not Potable"
+              title="Above BIS Limit"
               value={dashboard.notPotableCount}
               color="text-red-400"
               icon={<AlertTriangle size={22} />}

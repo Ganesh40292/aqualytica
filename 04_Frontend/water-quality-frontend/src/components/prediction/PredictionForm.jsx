@@ -80,7 +80,7 @@ function PredictionForm({ onPredictionSuccess }) {
       setResult(pendingResult);
       
       // Trigger status audio verification chimes
-      const isPotable = pendingResult.prediction?.toLowerCase() === "potable";
+      const isPotable = pendingResult.prediction?.toLowerCase() === "potable" || pendingResult.prediction?.toLowerCase() === "within bis limit";
       if (isPotable) {
         playSplashChime();
       } else {
@@ -171,7 +171,8 @@ function PredictionForm({ onPredictionSuccess }) {
           playWarningChime();
         } else {
           toast.showSuccess(response.message || "Hardware Reading Acquired and Classified Successfully");
-          if (response.data.prediction?.toLowerCase() === "potable") {
+          const isSafePred = response.data.prediction?.toLowerCase() === "potable" || response.data.prediction?.toLowerCase() === "within bis limit";
+          if (isSafePred) {
             playSplashChime();
           } else {
             playWarningChime();

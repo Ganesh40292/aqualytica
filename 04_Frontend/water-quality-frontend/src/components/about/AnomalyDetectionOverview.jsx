@@ -80,7 +80,7 @@ const AnomalyDetectionOverview = () => {
             <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
               <span className="text-green-400 font-bold text-[11px] block">Subtle Cross-Parameter Contamination</span>
               <p className="text-[11px]">
-                Water that passes single-parameter checks (e.g. pH 6.6, Turbidity 4.8 NTU, TDS 490 ppm) may still be classified as <strong>Not Potable</strong> because the ensemble recognizes that simultaneous near-limit values indicate chemical runoff.
+                Water that passes single-parameter checks (e.g. pH 6.6, Turbidity 4.8 NTU, TDS 490 ppm) may still be classified as <strong>Above BIS Limit</strong> because the ensemble recognizes that simultaneous near-limit values indicate chemical runoff.
               </p>
             </div>
 

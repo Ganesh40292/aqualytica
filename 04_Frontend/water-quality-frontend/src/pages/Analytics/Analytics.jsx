@@ -69,8 +69,12 @@ const Analytics = () => {
   const handleExportCSV = () => {
     if (historyData.length === 0) return;
     const total = historyData.length;
-    const potable = historyData.filter(h => h.prediction?.toLowerCase() === "potable").length;
-    const notPotable = total - potable;
+    const isSafePred = (p) => {
+      const l = p?.toLowerCase();
+      return l === "potable" || l === "within bis limit";
+    };
+    const withinBis = historyData.filter(h => isSafePred(h.prediction)).length;
+    const aboveBis = total - withinBis;
     const anomalies = historyData.filter(h => h.isAnomaly === true).length;
     const avgConfidence = total > 0 
       ? (historyData.reduce((acc, h) => acc + (h.confidence || 0), 0) / total).toFixed(1)
@@ -79,11 +83,11 @@ const Analytics = () => {
     const headers = ["Analytics Parameter", "Result Metric"];
     const rows = [
       ["Total Samples Logged", total],
-      ["Potable Sample Detections", potable],
-      ["Contaminated Sample Detections", notPotable],
+      ["Within BIS Limit Detections", withinBis],
+      ["Above BIS Limit Detections", aboveBis],
       ["Detected Hardware/Sensor Anomalies", anomalies],
       ["Average Classification Confidence", `${avgConfidence}%`],
-      ["Percent Potability Rate", `${total > 0 ? ((potable / total) * 100).toFixed(1) : 0}%`]
+      ["Percent BIS Compliance Rate", `${total > 0 ? ((withinBis / total) * 100).toFixed(1) : 0}%`]
     ];
     exportToCSV(headers, rows, `Aqualytica_Analytics_Summary_${new Date().toISOString().split("T")[0]}.csv`);
   };
@@ -92,7 +96,11 @@ const Analytics = () => {
   const handleExportPDF = () => {
     if (historyData.length === 0) return;
     const total = historyData.length;
-    const potable = historyData.filter(h => h.prediction?.toLowerCase() === "potable").length;
+    const isSafePred = (p) => {
+      const l = p?.toLowerCase();
+      return l === "potable" || l === "within bis limit";
+    };
+    const potable = historyData.filter(h => isSafePred(h.prediction)).length;
     const notPotable = total - potable;
     const anomalies = historyData.filter(h => h.isAnomaly === true).length;
     const avgConfidence = total > 0 
@@ -102,11 +110,11 @@ const Analytics = () => {
     const headers = ["Statistical Parameter", "Evaluation Value / Score"];
     const rows = [
       ["Total Data Samples Scanned", total],
-      ["Potable Safe Detections", potable],
-      ["Non-Potable Contaminated Samples", notPotable],
+      ["Within BIS Limit Detections", potable],
+      ["Above BIS Limit Samples", notPotable],
       ["Hardware & Telemetry Anomalies", anomalies],
       ["Mean Inference Confidence Score", `${avgConfidence}%`],
-      ["Percent Potability Success Rate", `${total > 0 ? ((potable / total) * 100).toFixed(1) : 0}%`]
+      ["Percent BIS Compliance Rate", `${total > 0 ? ((potable / total) * 100).toFixed(1) : 0}%`]
     ];
     exportToPDF(
       "Aqualytica Operations Analytics Certificate",

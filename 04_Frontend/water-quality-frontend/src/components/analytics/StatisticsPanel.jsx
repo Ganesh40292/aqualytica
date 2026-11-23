@@ -4,7 +4,7 @@ const StatisticsPanel = ({ history = [] }) => {
   const total = history.length;
   
   const potableCount = history.filter(
-    (h) => h.prediction?.toLowerCase() === "potable"
+    (h) => h.prediction?.toLowerCase() === "potable" || h.prediction?.toLowerCase() === "within bis limit"
   ).length;
   
   const notPotableCount = total - potableCount;
@@ -33,13 +33,13 @@ const StatisticsPanel = ({ history = [] }) => {
           <div className="space-y-3">
             <div className="flex justify-between items-center text-sm font-semibold">
               <span className="flex items-center gap-2 text-slate-400">
-                <CheckCircle2 className="w-4 h-4 text-green-500" /> Safe Water
+                <CheckCircle2 className="w-4 h-4 text-green-500" /> Within BIS Limit
               </span>
               <span className="text-green-400">{potableCount} Reports</span>
             </div>
             <div className="flex justify-between items-center text-sm font-semibold">
               <span className="flex items-center gap-2 text-slate-400">
-                <AlertTriangle className="w-4 h-4 text-red-500" /> Contaminated
+                <AlertTriangle className="w-4 h-4 text-red-500" /> Above BIS Limit
               </span>
               <span className="text-red-400">{notPotableCount} Reports</span>
             </div>
@@ -78,7 +78,7 @@ const StatisticsPanel = ({ history = [] }) => {
             <div className="space-y-2 text-xs font-semibold text-slate-400">
               <div className="flex justify-between">
                 <span>Result</span>
-                <span className={latest.prediction?.toLowerCase() === "potable" ? "text-green-400" : "text-red-400"}>
+                <span className={(latest.prediction?.toLowerCase() === "potable" || latest.prediction?.toLowerCase() === "within bis limit") ? "text-green-400" : "text-red-400"}>
                   {latest.prediction}
                 </span>
               </div>

@@ -16,6 +16,8 @@ public interface PredictionHistoryRepository
 
     Long countByPrediction(String prediction);
 
+    Long countByPredictionIn(List<String> predictions);
+
     @Query("SELECT AVG(p.confidence) FROM PredictionHistory p")
     Double getAverageConfidence();
 

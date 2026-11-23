@@ -43,7 +43,7 @@ function PredictionTimeline({ history = [] }) {
           className="relative pl-6 border-l-2 border-slate-800/80 ml-3 space-y-6"
         >
           {timelineData.map((item, index) => {
-            const isPotable = item.prediction?.toLowerCase() === "potable";
+            const isPotable = item.prediction?.toLowerCase() === "potable" || item.prediction?.toLowerCase() === "within bis limit";
             const formattedTime = item.predictedAt
               ? new Date(item.predictedAt).toLocaleString("en-US", {
                   month: "short",

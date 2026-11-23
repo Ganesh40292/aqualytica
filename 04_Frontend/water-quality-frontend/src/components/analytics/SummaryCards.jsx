@@ -6,7 +6,7 @@ const SummaryCards = ({ history = [] }) => {
   const total = history.length;
   
   const potableCount = history.filter(
-    (h) => h.prediction?.toLowerCase() === "potable"
+    (h) => h.prediction?.toLowerCase() === "potable" || h.prediction?.toLowerCase() === "within bis limit"
   ).length;
   
   const potablePercentage = total > 0 ? Math.round((potableCount / total) * 100) : 0;
@@ -27,7 +27,7 @@ const SummaryCards = ({ history = [] }) => {
       />
 
       <DashboardCard
-        title="Safety Rating"
+        title="BIS Compliance"
         value={potablePercentage}
         suffix="%"
         color="text-green-400"

@@ -346,7 +346,7 @@ const Errors = () => {
                         </span>
                       </td>
                       <td className="p-3.5">
-                        <span className={`font-bold ${item.prediction?.toLowerCase() === "potable" ? "text-green-400" : "text-red-400"}`}>
+                        <span className={`font-bold ${(item.prediction?.toLowerCase() === "potable" || item.prediction?.toLowerCase() === "within bis limit") ? "text-green-400" : "text-red-400"}`}>
                           {item.prediction} ({item.confidence}%)
                         </span>
                       </td>

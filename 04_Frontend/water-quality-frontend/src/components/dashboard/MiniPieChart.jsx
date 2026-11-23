@@ -3,8 +3,8 @@ import { BarChart3 } from "lucide-react";
 
 const MiniPieChart = ({ statistics }) => {
   const data = [
-    { name: "Potable", value: statistics.potableCount || 0, color: "#22c55e" },
-    { name: "Not Potable", value: statistics.notPotableCount || 0, color: "#ef4444" }
+    { name: "Within BIS Limit", value: statistics.potableCount || 0, color: "#22c55e" },
+    { name: "Above BIS Limit", value: statistics.notPotableCount || 0, color: "#ef4444" }
   ];
 
   const isEmpty = (statistics.potableCount || 0) === 0 && (statistics.notPotableCount || 0) === 0;
@@ -54,11 +54,11 @@ const MiniPieChart = ({ statistics }) => {
         <div className="flex justify-around text-xs font-semibold text-slate-400 mt-2 border-t border-slate-800/50 pt-3">
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-green-500" />
-            <span>Potable: {statistics.potableCount}</span>
+            <span>Within BIS: {statistics.potableCount}</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-red-500" />
-            <span>Not Potable: {statistics.notPotableCount}</span>
+            <span>Above BIS: {statistics.notPotableCount}</span>
           </div>
         </div>
       )}

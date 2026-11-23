@@ -35,7 +35,7 @@ const pipelineNodes = [
     name: "Prediction Decision",
     icon: CheckSquare,
     color: "text-emerald-400 border-emerald-500/20 bg-emerald-950/30",
-    description: "Generates output safety label (Potable / Not Potable) and confidence indices."
+    description: "Generates output safety label (Within BIS Limit / Above BIS Limit) and confidence indices."
   },
   {
     step: "06",

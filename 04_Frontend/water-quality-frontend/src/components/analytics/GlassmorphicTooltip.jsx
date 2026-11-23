@@ -22,7 +22,7 @@ const GlassmorphicTooltip = ({ active, payload, label, unit = "" }) => {
           </span>
           <span className="text-sm font-black text-slate-500 tracking-tight ml-0.5" style={{ color: colorHex }}>
             {isNaN(dataVal) ? payload[0].value : dataVal.toFixed(2)}
-            <span className="text-[10px] uppercase font-bold text-slate-450 ml-1">{unit}</span>
+            <span className="text-[10px] normal-case font-bold text-slate-450 ml-1">{unit}</span>
           </span>
         </div>
       </div>

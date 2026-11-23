@@ -18,7 +18,7 @@ function CalculatedParametersPanel({
   const ec = data?.conductivity ?? (tds * 2.0);
   const prediction = data?.prediction;
   const confidence = data?.confidence ?? 0;
-  const isPotable = prediction?.toLowerCase() === "potable";
+  const isPotable = prediction?.toLowerCase() === "potable" || prediction?.toLowerCase() === "within bis limit";
 
   // 1. Calculate Thermal Compensation Coefficient: f(T) = 1.0 + 0.02 * (T - 25.0)
   const tempCompensationFactor = Number(1.0 + 0.02 * (temp - 25.0)).toFixed(3);

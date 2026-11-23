@@ -116,7 +116,7 @@ const SensorSimulator = () => {
           ) : (
             simLogs.map((log, index) => {
               const isFail = log.includes("FAILED");
-              const isNotPotable = log.includes("Not Potable");
+              const isNotPotable = log.includes("Not Potable") || log.includes("Above BIS Limit");
               const colorClass = isFail 
                 ? "text-red-500 font-bold" 
                 : isNotPotable 

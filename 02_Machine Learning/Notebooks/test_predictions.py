@@ -24,7 +24,7 @@ test_cases = [
             "totalDissolvedSolids": 180.0,
             "conductivity": 350.0
         },
-        "expected": "Potable"
+        "expected": "Within BIS Limit"
     },
     {
         "name": "Sample 2: Highly Acidic & Turbid Contaminated Water",
@@ -35,7 +35,7 @@ test_cases = [
             "totalDissolvedSolids": 1200.0,
             "conductivity": 1800.0
         },
-        "expected": "Not Potable"
+        "expected": "Above BIS Limit"
     },
     {
         "name": "Sample 3: Elevated Turbidity & Solids Contaminated Water",
@@ -46,7 +46,7 @@ test_cases = [
             "totalDissolvedSolids": 850.0,
             "conductivity": 1400.0
         },
-        "expected": "Not Potable"
+        "expected": "Above BIS Limit"
     },
     {
         "name": "Sample 4: Ideal Pure Mineral Water",
@@ -57,7 +57,7 @@ test_cases = [
             "totalDissolvedSolids": 150.0,
             "conductivity": 300.0
         },
-        "expected": "Potable"
+        "expected": "Within BIS Limit"
     }
 ]
 

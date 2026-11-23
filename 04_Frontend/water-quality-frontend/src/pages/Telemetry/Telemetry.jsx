@@ -137,7 +137,7 @@ const Telemetry = () => {
     samplingInterval: "10 seconds",
     signalStrength: secondsAgo < 35 ? -52 : -92,
     firmwareVersion: "Aqualytica v3.2.1",
-    ipAddress: "10.39.71.112",
+    ipAddress: "10.46.212.112",
     macAddress: "AQUALYTICA_ESP32",
   } : null);
 
@@ -157,8 +157,8 @@ const Telemetry = () => {
                 <p className="text-[10px] font-mono text-slate-500 mt-0.5">{formula}</p>
               )}
             </div>
-            <span className={`text-xs font-black px-2.5 py-1 rounded-lg uppercase tracking-wider ${color.badge}`}>
-              {latestVal} {unit}
+            <span className={`text-xs font-black px-2.5 py-1 rounded-lg tracking-wider ${color.badge}`}>
+              {latestVal} <span className="normal-case font-semibold">{unit}</span>
             </span>
           </div>
         </div>

@@ -19,7 +19,7 @@ This directory contains the database schemas, seed datasets, migration scripts, 
 - **`prediction_history`**: Stores machine learning output logs matched with sensor data keys:
   - `id` (BIGSERIAL Primary Key)
   - `sensor_data_id` (Foreign Key referencing `sensor_data(id)`)
-  - `prediction` (VARCHAR(32): "Potable" or "Not Potable")
+  - `prediction` (VARCHAR(32): "Within BIS Limit" or "Above BIS Limit")
   - `confidence` (DOUBLE PRECISION: ML model confidence score)
   - `predicted_at` (TIMESTAMPTZ default NOW())
 - **`users`**: Stores authenticated analyst credentials:

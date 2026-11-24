@@ -76,7 +76,7 @@ function WorkflowDiagram() {
       className="space-y-6"
     >
       <div className="flex flex-col items-center justify-center text-center space-y-2 mb-8">
-        <span className="text-[10px] font-bold text-cyan-400 bg-cyan-950/40 border border-cyan-800/40 px-2.5 py-0.5 rounded uppercase tracking-wider">
+        <span className="text-[10px] font-bold text-cyan-400 bg-cyan-950/40 border border-cyan-800/40 px-2.5 py-0.5 rounded-none uppercase tracking-wider">
           Architecture Pipeline
         </span>
         <h4 className="text-lg font-bold text-slate-100 uppercase tracking-wide">
@@ -93,7 +93,7 @@ function WorkflowDiagram() {
             <div key={node.step} className="flex flex-col items-center w-full max-w-lg">
               <motion.div
                 variants={itemVariants}
-                className="w-full flex items-center gap-4 p-5 rounded-2xl bg-slate-950/40 border border-slate-900/60 hover:border-slate-800 transition-all duration-300 relative group"
+                className="w-full flex items-center gap-4 p-5 rounded-none bg-slate-950/40 border border-slate-900/60 hover:border-slate-800 transition-all duration-300 relative group"
               >
                 {/* Node Index */}
                 <div className="text-[10px] font-bold font-mono text-slate-500 shrink-0">
@@ -101,7 +101,7 @@ function WorkflowDiagram() {
                 </div>
 
                 {/* Node Icon Circle */}
-                <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${node.color} shadow-sm group-hover:scale-105 transition-transform duration-350`}>
+                <div className={`w-10 h-10 rounded-none border flex items-center justify-center shrink-0 ${node.color} shadow-sm group-hover:scale-105 transition-transform duration-350`}>
                   <NodeIcon className="w-5 h-5" />
                 </div>
 
@@ -135,3 +135,4 @@ function WorkflowDiagram() {
 }
 
 export default WorkflowDiagram;
+

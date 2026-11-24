@@ -63,7 +63,7 @@ const SensorSimulator = () => {
   }, [simLogs]);
 
   return (
-    <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-2xl p-6 shadow-xl space-y-6">
+    <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-none p-6 shadow-xl space-y-6">
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-base font-bold text-slate-100 flex items-center gap-2">
@@ -85,7 +85,7 @@ const SensorSimulator = () => {
               toast.showWarning("ESP32 simulation stream stopped");
             }
           }}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all cursor-pointer ${
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-none font-bold text-xs uppercase tracking-wider transition-all cursor-pointer ${
             isActive
               ? "bg-red-500/10 border border-red-500/30 text-red-400 hover:bg-red-500/20 shadow-[0_0_12px_rgba(239,68,68,0.15)]"
               : "bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/20 shadow-[0_0_12px_rgba(6,182,212,0.15)]"
@@ -110,7 +110,7 @@ const SensorSimulator = () => {
           <span>Packets sent: {packetCount}</span>
         </div>
         
-        <div className="h-44 bg-slate-950/70 border border-slate-900 rounded-xl p-4 overflow-y-auto font-mono text-[10px] text-slate-400 space-y-2 leading-relaxed shadow-inner">
+        <div className="h-44 bg-slate-950/70 border border-slate-900 rounded-none p-4 overflow-y-auto font-mono text-[10px] text-slate-400 space-y-2 leading-relaxed shadow-inner">
           {simLogs.length === 0 ? (
             <p className="text-slate-600 font-semibold italic text-center pt-16">Simulator offline. Toggle trigger to stream packet telemetry.</p>
           ) : (
@@ -138,3 +138,4 @@ const SensorSimulator = () => {
 };
 
 export default SensorSimulator;
+

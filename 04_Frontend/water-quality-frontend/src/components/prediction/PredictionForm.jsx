@@ -243,13 +243,13 @@ function PredictionForm({ onPredictionSuccess }) {
 
   return (
     <div className="w-full">
-      <div className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl relative overflow-hidden">
+      <div className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-none p-6 sm:p-10 lg:p-12 shadow-2xl relative overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent" />
 
         {/* Header Section with Presets & Quick Hardware Trigger */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-10">
           <div className="flex items-center gap-4">
-            <div className="p-3.5 sm:p-4 rounded-2xl bg-cyan-950/60 border border-cyan-800/60 text-cyan-400 shadow-lg">
+            <div className="p-3.5 sm:p-4 rounded-none bg-cyan-950/60 border border-cyan-800/60 text-cyan-400 shadow-lg">
               <SlidersHorizontal className="w-7 h-7 sm:w-8 sm:h-8 animate-pulse" />
             </div>
             <div>
@@ -268,7 +268,7 @@ function PredictionForm({ onPredictionSuccess }) {
               type="button"
               onClick={handleHardwareTest}
               disabled={hardwareLoading || loading}
-              className="px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-emerald-950/60 hover:bg-emerald-900/70 border border-emerald-700/60 text-emerald-400 text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 disabled:opacity-50 shadow-md"
+              className="px-4 sm:px-5 py-2.5 sm:py-3 rounded-none bg-emerald-950/60 hover:bg-emerald-900/70 border border-emerald-700/60 text-emerald-400 text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 disabled:opacity-50 shadow-md"
               title="Trigger real-time measurement from ESP32 node"
             >
               <Cpu className={`w-4 h-4 sm:w-5 sm:h-5 ${hardwareLoading ? "animate-spin text-emerald-300" : ""}`} />
@@ -288,7 +288,7 @@ function PredictionForm({ onPredictionSuccess }) {
                 setErrors({});
                 toast.showSuccess("Loaded Safe Drinking Water Preset");
               }}
-              className="px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-cyan-950/60 hover:bg-cyan-900/70 border border-cyan-700/60 text-cyan-400 text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 shadow-md"
+              className="px-4 sm:px-5 py-2.5 sm:py-3 rounded-none bg-cyan-950/60 hover:bg-cyan-900/70 border border-cyan-700/60 text-cyan-400 text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 shadow-md"
             >
               <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" /> Safe Preset
             </button>
@@ -306,7 +306,7 @@ function PredictionForm({ onPredictionSuccess }) {
                 setErrors({});
                 toast.showWarning("Loaded Contaminated Water Preset");
               }}
-              className="px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-rose-950/60 hover:bg-rose-900/70 border border-rose-700/60 text-rose-400 text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 shadow-md"
+              className="px-4 sm:px-5 py-2.5 sm:py-3 rounded-none bg-rose-950/60 hover:bg-rose-900/70 border border-rose-700/60 text-rose-400 text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 shadow-md"
             >
               <Info className="w-4 h-4 sm:w-5 sm:h-5" /> Unsafe Preset
             </button>
@@ -316,7 +316,7 @@ function PredictionForm({ onPredictionSuccess }) {
         {/* Manual Parameter Input Form (METHOD 1) */}
         <form onSubmit={handleSubmit} className="space-y-8 sm:space-y-10">
           {/* Model Guidance Notice */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-slate-950/70 border border-slate-800 text-slate-300 text-xs sm:text-sm flex items-start gap-3.5">
+          <div className="p-4 sm:p-5 rounded-none bg-slate-950/70 border border-slate-800 text-slate-300 text-xs sm:text-sm flex items-start gap-3.5">
             <Info className="w-5 h-5 text-cyan-400 shrink-0 mt-0.5" />
             <div>
               <span className="font-bold text-cyan-300 text-sm sm:text-base">Dual Analysis Modalities:</span>
@@ -341,7 +341,7 @@ function PredictionForm({ onPredictionSuccess }) {
                 <motion.div
                   key={field.name}
                   variants={itemVariants}
-                  className={`flex flex-col justify-between gap-4 p-6 sm:p-7 rounded-3xl bg-slate-950/70 border border-slate-800 hover:border-cyan-500/50 focus-within:border-cyan-500/80 transition-all duration-300 shadow-xl ${
+                  className={`flex flex-col justify-between gap-4 p-6 sm:p-7 rounded-none bg-slate-950/70 border border-slate-800 hover:border-cyan-500/50 focus-within:border-cyan-500/80 transition-all duration-300 shadow-xl ${
                     isSpanFull ? "md:col-span-2 lg:col-span-2" : ""
                   }`}
                 >
@@ -350,7 +350,7 @@ function PredictionForm({ onPredictionSuccess }) {
                       <Icon className="w-4 h-4 text-cyan-400" />
                       {field.label}
                     </span>
-                    <span className="text-[11px] sm:text-xs text-cyan-300 font-mono bg-slate-900 border border-slate-700/80 rounded-md px-2.5 py-0.5 font-bold">
+                    <span className="text-[11px] sm:text-xs text-cyan-300 font-mono bg-slate-900 border border-slate-700/80 rounded-none px-2.5 py-0.5 font-bold">
                       {field.unit}
                     </span>
                   </label>
@@ -364,7 +364,7 @@ function PredictionForm({ onPredictionSuccess }) {
                       value={formData[field.name]}
                       onChange={handleChange}
                       required
-                      className={`w-full bg-slate-900/90 border rounded-2xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 transition-all text-sm sm:text-base font-bold font-mono tracking-wider ${
+                      className={`w-full bg-slate-900/90 border rounded-none px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 transition-all text-sm sm:text-base font-bold font-mono tracking-wider ${
                         hasError
                           ? "border-red-500/60 focus:ring-red-500/30"
                           : "border-slate-700/80 focus:border-cyan-500 focus:ring-cyan-500/30"
@@ -390,7 +390,7 @@ function PredictionForm({ onPredictionSuccess }) {
 
           {/* Hardware Error Notice Banner with Retry Action */}
           {hardwareError && (
-            <div className="p-5 sm:p-6 rounded-2xl bg-red-950/50 border border-red-800/70 text-red-200 text-sm sm:text-base flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="p-5 sm:p-6 rounded-none bg-red-950/50 border border-red-800/70 text-red-200 text-sm sm:text-base flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3">
                 <AlertTriangle className="w-6 h-6 text-red-400 shrink-0 mt-0.5" />
                 <div>
@@ -403,7 +403,7 @@ function PredictionForm({ onPredictionSuccess }) {
                   type="button"
                   onClick={handleHardwareTest}
                   disabled={hardwareLoading}
-                  className="px-4 py-2.5 rounded-xl bg-red-900/50 hover:bg-red-800/70 border border-red-700/70 text-red-200 text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2"
+                  className="px-4 py-2.5 rounded-none bg-red-900/50 hover:bg-red-800/70 border border-red-700/70 text-red-200 text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2"
                 >
                   <RotateCcw className={`w-4 h-4 ${hardwareLoading ? "animate-spin" : ""}`} />
                   <span>Retry</span>
@@ -428,7 +428,7 @@ function PredictionForm({ onPredictionSuccess }) {
               disabled={loading || hardwareLoading}
               whileHover={{ scale: 1.02, boxShadow: "0 0 35px rgba(6, 182, 212, 0.45)" }}
               whileTap={{ scale: 0.98 }}
-              className="w-full sm:w-auto px-6 py-3.5 sm:px-8 sm:py-4 bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 border border-cyan-400/50 disabled:bg-slate-800 disabled:text-slate-500 disabled:border-slate-700/40 text-white font-bold text-xs sm:text-sm uppercase tracking-wider rounded-2xl transition-all duration-300 cursor-pointer shadow-[0_4px_30px_rgba(6,182,212,0.3)] flex items-center justify-center gap-2.5"
+              className="w-full sm:w-auto px-6 py-3.5 sm:px-8 sm:py-4 bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 border border-cyan-400/50 disabled:bg-slate-800 disabled:text-slate-500 disabled:border-slate-700/40 text-white font-bold text-xs sm:text-sm uppercase tracking-wider rounded-none transition-all duration-300 cursor-pointer shadow-[0_4px_30px_rgba(6,182,212,0.3)] flex items-center justify-center gap-2.5"
             >
               {loading ? (
                 <>
@@ -450,7 +450,7 @@ function PredictionForm({ onPredictionSuccess }) {
               disabled={hardwareLoading || loading}
               whileHover={{ scale: 1.02, boxShadow: "0 0 35px rgba(16, 185, 129, 0.45)" }}
               whileTap={{ scale: 0.98 }}
-              className="w-full sm:w-auto px-6 py-3.5 sm:px-8 sm:py-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 border border-emerald-400/50 disabled:bg-slate-800 disabled:text-slate-500 disabled:border-slate-700/40 text-white font-bold text-xs sm:text-sm uppercase tracking-wider rounded-2xl transition-all duration-300 cursor-pointer shadow-[0_4px_30px_rgba(16,185,129,0.3)] flex items-center justify-center gap-2.5"
+              className="w-full sm:w-auto px-6 py-3.5 sm:px-8 sm:py-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 border border-emerald-400/50 disabled:bg-slate-800 disabled:text-slate-500 disabled:border-slate-700/40 text-white font-bold text-xs sm:text-sm uppercase tracking-wider rounded-none transition-all duration-300 cursor-pointer shadow-[0_4px_30px_rgba(16,185,129,0.3)] flex items-center justify-center gap-2.5"
             >
               {hardwareLoading ? (
                 <>
@@ -494,3 +494,4 @@ function PredictionForm({ onPredictionSuccess }) {
 }
 
 export default PredictionForm;
+

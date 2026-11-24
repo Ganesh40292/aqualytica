@@ -102,7 +102,7 @@ const ParameterReferenceDrawer = () => {
                 </div>
                 <button
                   onClick={closeDrawer}
-                  className="p-2 rounded-xl bg-slate-950/60 border border-slate-850 text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+                  className="p-2 rounded-none bg-slate-950/60 border border-slate-850 text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
                 >
                   <X size={16} />
                 </button>
@@ -111,13 +111,13 @@ const ParameterReferenceDrawer = () => {
               {/* Title / Name */}
               <div className="space-y-1">
                 <h2 className="text-2xl font-black text-slate-200 tracking-tight leading-snug">{selectedParam.name}</h2>
-                <span className="text-[10px] font-black text-cyan-400 bg-cyan-950/40 border border-cyan-800/40 px-2 py-0.5 rounded uppercase tracking-wider inline-block">
+                <span className="text-[10px] font-black text-cyan-400 bg-cyan-950/40 border border-cyan-800/40 px-2 py-0.5 rounded-none uppercase tracking-wider inline-block">
                   EPA Guideline
                 </span>
               </div>
 
               {/* Safe Threshold Details */}
-              <div className="p-5 rounded-2xl bg-cyan-950/10 border border-cyan-900/20 space-y-2 flex items-start gap-4">
+              <div className="p-5 rounded-none bg-cyan-950/10 border border-cyan-900/20 space-y-2 flex items-start gap-4">
                 <ShieldCheck className="w-6 h-6 text-cyan-455 shrink-0 mt-0.5" />
                 <div>
                   <h4 className="text-xs font-black uppercase tracking-wider text-slate-350 leading-none">Safe Range Limit</h4>
@@ -126,7 +126,7 @@ const ParameterReferenceDrawer = () => {
               </div>
 
               {/* Common Causes */}
-              <div className="space-y-2 p-5 rounded-2xl bg-slate-955/20 border border-slate-850">
+              <div className="space-y-2 p-5 rounded-none bg-slate-955/20 border border-slate-850">
                 <h4 className="text-xs font-black uppercase tracking-wider text-slate-400 flex items-center gap-1.5 leading-none">
                   <HelpCircle size={13} className="text-purple-400" /> Typical Causes
                 </h4>
@@ -134,7 +134,7 @@ const ParameterReferenceDrawer = () => {
               </div>
 
               {/* Environmental/Health Impacts */}
-              <div className="space-y-2 p-5 rounded-2xl bg-slate-955/20 border border-slate-850">
+              <div className="space-y-2 p-5 rounded-none bg-slate-955/20 border border-slate-850">
                 <h4 className="text-xs font-black uppercase tracking-wider text-slate-400 flex items-center gap-1.5 leading-none">
                   <AlertTriangle size={13} className="text-red-400" /> Potential Health Risks
                 </h4>
@@ -156,3 +156,4 @@ const ParameterReferenceDrawer = () => {
 };
 
 export default ParameterReferenceDrawer;
+

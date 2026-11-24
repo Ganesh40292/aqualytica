@@ -9,3 +9,4 @@ const AuthPage = ({ onComplete }) => {
 };
 
 export default AuthPage;
+

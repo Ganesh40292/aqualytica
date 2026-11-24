@@ -132,13 +132,13 @@ const BisInteractiveTable = ({ latestRecord = null }) => {
   ];
 
   return (
-    <section className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-8 relative overflow-hidden">
+    <section className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-none p-6 sm:p-10 shadow-2xl space-y-8 relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent" />
 
       {/* ═══ TABLE TOP HEADER WITH YEAR PROMINENTLY SPECIFIED ═══ */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-slate-800/80">
         <div className="flex items-center gap-3.5">
-          <div className="p-3.5 rounded-2xl bg-cyan-950/60 border border-cyan-800/60 text-cyan-400 shadow-md">
+          <div className="p-3.5 rounded-none bg-cyan-950/60 border border-cyan-800/60 text-cyan-400 shadow-md">
             <Table className="w-6 h-6" />
           </div>
           <div>
@@ -157,7 +157,7 @@ const BisInteractiveTable = ({ latestRecord = null }) => {
           </div>
         </div>
 
-        <div className="flex items-center gap-2 self-start md:self-auto px-4 py-2.5 rounded-xl bg-slate-950/80 border border-slate-800 text-xs sm:text-sm text-slate-300 font-medium">
+        <div className="flex items-center gap-2 self-start md:self-auto px-4 py-2.5 rounded-none bg-slate-950/80 border border-slate-800 text-xs sm:text-sm text-slate-300 font-medium">
           <Info className="w-4 h-4 text-cyan-400 shrink-0" />
           <span>Click any row or dropdown toggle to view detailed parameter facts</span>
         </div>
@@ -171,7 +171,7 @@ const BisInteractiveTable = ({ latestRecord = null }) => {
           return (
             <div
               key={param.id}
-              className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
+              className={`rounded-none border transition-all duration-300 overflow-hidden ${
                 isExpanded
                   ? "bg-slate-950/80 border-cyan-500/50 shadow-xl"
                   : "bg-slate-950/50 border-slate-800/80 hover:border-slate-700"
@@ -184,7 +184,7 @@ const BisInteractiveTable = ({ latestRecord = null }) => {
               >
                 {/* Column 1: Parameter Name and Hardware Pin */}
                 <div className="flex items-center gap-3.5 min-w-[240px]">
-                  <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-cyan-400 shrink-0">
+                  <div className="p-2.5 rounded-none bg-slate-900 border border-slate-800 text-cyan-400 shrink-0">
                     <Cpu className="w-5 h-5" />
                   </div>
                   <div>
@@ -192,7 +192,7 @@ const BisInteractiveTable = ({ latestRecord = null }) => {
                       {param.name}
                     </h3>
                     <div className="flex items-center gap-2 mt-0.5">
-                      <span className="font-mono text-[11px] font-bold bg-cyan-950/60 text-cyan-300 px-2 py-0.5 rounded border border-cyan-900/60">
+                      <span className="font-mono text-[11px] font-bold bg-cyan-950/60 text-cyan-300 px-2 py-0.5 rounded-none border border-cyan-900/60">
                         {param.pin}
                       </span>
                       <span className="text-xs font-mono text-slate-400">
@@ -252,7 +252,7 @@ const BisInteractiveTable = ({ latestRecord = null }) => {
                       e.stopPropagation();
                       toggleRow(param.id);
                     }}
-                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
+                    className={`flex items-center gap-2 px-4 py-2.5 rounded-none text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
                       isExpanded
                         ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
                         : "bg-slate-900 text-slate-300 hover:text-white border border-slate-800"
@@ -273,7 +273,7 @@ const BisInteractiveTable = ({ latestRecord = null }) => {
                 <div className="px-6 pb-6 pt-3 border-t border-slate-800/80 bg-slate-900/30 space-y-5">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-3">
                     {/* What is it? */}
-                    <div className="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-2">
+                    <div className="p-5 rounded-none bg-slate-950/70 border border-slate-800 space-y-2">
                       <span className="text-xs sm:text-sm font-black uppercase tracking-wider text-cyan-400 block flex items-center gap-2">
                         <Info className="w-4 h-4" />
                         What is {param.name}?
@@ -284,7 +284,7 @@ const BisInteractiveTable = ({ latestRecord = null }) => {
                     </div>
 
                     {/* Why this limit matters */}
-                    <div className="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-2">
+                    <div className="p-5 rounded-none bg-slate-950/70 border border-slate-800 space-y-2">
                       <span className="text-xs sm:text-sm font-black uppercase tracking-wider text-amber-400 block flex items-center gap-2">
                         <AlertTriangle className="w-4 h-4" />
                         Why This BIS Limit Matters
@@ -296,7 +296,7 @@ const BisInteractiveTable = ({ latestRecord = null }) => {
                   </div>
 
                   {/* Hardware details and Live Status */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-slate-950/90 border border-slate-800 text-xs sm:text-sm">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-none bg-slate-950/90 border border-slate-800 text-xs sm:text-sm">
                     <div className="flex items-center gap-2.5 text-slate-200">
                       <Cpu className="w-5 h-5 text-cyan-400 shrink-0" />
                       <span>
@@ -307,7 +307,7 @@ const BisInteractiveTable = ({ latestRecord = null }) => {
                     <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">
                       <Activity className="w-4 h-4 text-cyan-400" />
                       <span className="text-slate-400">Current Status:</span>
-                      <span className={`font-black px-3 py-1 rounded-lg text-xs ${
+                      <span className={`font-black px-3 py-1 rounded-none text-xs ${
                         param.isBreached
                           ? "bg-red-950/70 text-red-300 border border-red-800"
                           : "bg-emerald-950/70 text-emerald-300 border border-emerald-800"
@@ -323,7 +323,7 @@ const BisInteractiveTable = ({ latestRecord = null }) => {
         })}
       </div>
 
-      <div className="p-4 sm:p-5 rounded-2xl bg-slate-950/40 border border-slate-800 flex items-center gap-3 text-xs sm:text-sm text-slate-300">
+      <div className="p-4 sm:p-5 rounded-none bg-slate-950/40 border border-slate-800 flex items-center gap-3 text-xs sm:text-sm text-slate-300">
         <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
         <span>
           <strong className="text-white">Official BIS Reference:</strong> Bureau of Indian Standards IS 10500:2012 (Second Revision) Table 1 (Organoleptic and Physical Parameters) and Table 2 (General Parameters Concerning Substances Undesirable in Excessive Amounts).

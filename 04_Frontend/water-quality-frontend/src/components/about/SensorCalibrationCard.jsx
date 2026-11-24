@@ -68,14 +68,14 @@ const SensorCalibrationCard = () => {
           return (
             <div
               key={sensor.name}
-              className={`p-6 rounded-3xl bg-slate-900/30 backdrop-blur-2xl border border-slate-800/60 hover:border-slate-700 transition-all flex flex-col justify-between ${
+              className={`p-6 rounded-none bg-slate-900/30 backdrop-blur-2xl border border-slate-800/60 hover:border-slate-700 transition-all flex flex-col justify-between ${
                 isWide ? "md:col-span-2" : ""
               }`}
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className={`p-2.5 rounded-2xl border ${sensor.color}`}>
+                    <div className={`p-2.5 rounded-none border ${sensor.color}`}>
                       <Icon size={18} />
                     </div>
                     <div>
@@ -89,17 +89,17 @@ const SensorCalibrationCard = () => {
                   {sensor.desc}
                 </p>
 
-                <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-900 font-mono text-[11px] text-slate-300 space-y-1">
+                <div className="p-3 rounded-none bg-slate-950/60 border border-slate-900 font-mono text-[11px] text-slate-300 space-y-1">
                   <div className="text-[9px] text-slate-500 uppercase tracking-wider font-bold">Calibration Formula / Equation:</div>
                   <div className="text-cyan-300 overflow-x-auto select-all">{sensor.formula}</div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] pt-1">
-                  <div className="p-2.5 rounded-xl bg-slate-950/40 border border-slate-900/80">
+                  <div className="p-2.5 rounded-none bg-slate-950/40 border border-slate-900/80">
                     <span className="text-[9px] text-slate-500 uppercase tracking-wider block font-bold mb-0.5">Sampling Protocol</span>
                     <span className="text-slate-300">{sensor.sampling}</span>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-slate-950/40 border border-slate-900/80">
+                  <div className="p-2.5 rounded-none bg-slate-950/40 border border-slate-900/80">
                     <span className="text-[9px] text-slate-500 uppercase tracking-wider block font-bold mb-0.5">Safe Standard</span>
                     <span className="text-emerald-400 font-semibold">{sensor.safeRange}</span>
                   </div>
@@ -114,3 +114,4 @@ const SensorCalibrationCard = () => {
 };
 
 export default SensorCalibrationCard;
+

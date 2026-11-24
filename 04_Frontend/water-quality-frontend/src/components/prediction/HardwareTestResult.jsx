@@ -74,15 +74,15 @@ function HardwareTestResult({ result, onClear, onRetest, isRetesting }) {
       animate={{ opacity: 1, scale: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.96, y: -10 }}
       transition={{ type: "spring", stiffness: 220, damping: 22 }}
-      className={`mt-8 rounded-3xl p-6 md:p-8 bg-slate-900/30 backdrop-blur-3xl border ${statusTheme.border} ${statusTheme.shadow} relative overflow-hidden`}
+      className={`mt-8 rounded-none p-6 md:p-8 bg-slate-900/30 backdrop-blur-3xl border ${statusTheme.border} ${statusTheme.shadow} relative overflow-hidden`}
     >
       {/* Background radial glow */}
-      <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-cyan-500/5 via-teal-500/5 to-transparent rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-cyan-500/5 via-teal-500/5 to-transparent rounded-none blur-3xl pointer-events-none" />
 
       {/* Header Bar: IoT Telemetry Indicator and Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800/60 relative z-10">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-950/40 border border-cyan-800/40 text-cyan-400">
+          <div className="p-2.5 rounded-none bg-cyan-950/40 border border-cyan-800/40 text-cyan-400">
             <Radio className="w-5 h-5 animate-pulse" />
           </div>
           <div>
@@ -90,7 +90,7 @@ function HardwareTestResult({ result, onClear, onRetest, isRetesting }) {
               <span className="text-xs font-black uppercase tracking-wider text-cyan-400">
                 IoT Physical Node Telemetry
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-950/60 border border-cyan-800/50 text-cyan-300">
+              <span className="px-2 py-0.5 rounded-none text-[10px] font-bold bg-cyan-950/60 border border-cyan-800/50 text-cyan-300">
                 ESP32 DevKit V1
               </span>
             </div>
@@ -107,7 +107,7 @@ function HardwareTestResult({ result, onClear, onRetest, isRetesting }) {
               type="button"
               onClick={onRetest}
               disabled={isRetesting}
-              className="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/60 text-slate-300 hover:text-cyan-400 text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+              className="px-3.5 py-1.5 rounded-none bg-slate-900 hover:bg-slate-800 border border-slate-700/60 text-slate-300 hover:text-cyan-400 text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
               title="Trigger a new hardware reading"
             >
               <RotateCcw className={`w-3.5 h-3.5 ${isRetesting ? "animate-spin text-cyan-400" : ""}`} />
@@ -118,7 +118,7 @@ function HardwareTestResult({ result, onClear, onRetest, isRetesting }) {
             <button
               type="button"
               onClick={onClear}
-              className="p-1.5 rounded-xl bg-slate-900/60 hover:bg-slate-800 border border-slate-700/40 text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+              className="p-1.5 rounded-none bg-slate-900/60 hover:bg-slate-800 border border-slate-700/40 text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
               title="Close hardware reading"
             >
               <X className="w-4 h-4" />
@@ -129,7 +129,7 @@ function HardwareTestResult({ result, onClear, onRetest, isRetesting }) {
 
       {/* Hardware Fault Warning Banner */}
       {hasHardwareFault && (
-        <div className="mt-6 p-4 rounded-2xl bg-amber-950/30 border border-amber-600/40 text-amber-200 flex items-start gap-3">
+        <div className="mt-6 p-4 rounded-none bg-amber-950/30 border border-amber-600/40 text-amber-200 flex items-start gap-3">
           <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
           <div className="space-y-1">
             <h4 className="text-xs font-black uppercase tracking-wider text-amber-300">
@@ -148,7 +148,7 @@ function HardwareTestResult({ result, onClear, onRetest, isRetesting }) {
 
       {/* Physical Sensor Anomaly Warning Banner */}
       {hasAnomaly && (
-        <div className="mt-6 p-4 rounded-2xl bg-rose-950/30 border border-rose-600/40 text-rose-200 flex items-start gap-3">
+        <div className="mt-6 p-4 rounded-none bg-rose-950/30 border border-rose-600/40 text-rose-200 flex items-start gap-3">
           <ShieldAlert className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
           <div className="space-y-1">
             <h4 className="text-xs font-black uppercase tracking-wider text-rose-300">
@@ -162,7 +162,7 @@ function HardwareTestResult({ result, onClear, onRetest, isRetesting }) {
       )}
 
       {/* Primary ML Verdict & Confidence Section */}
-      <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6 items-center bg-slate-950/40 border border-slate-800/60 rounded-2xl p-5">
+      <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6 items-center bg-slate-950/40 border border-slate-800/60 rounded-none p-5">
         <div className="md:col-span-2 space-y-2">
           <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">
             Random Forest BIS Compliance Assessment
@@ -197,16 +197,16 @@ function HardwareTestResult({ result, onClear, onRetest, isRetesting }) {
         </div>
 
         {/* Model Confidence Metric */}
-        <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80 flex flex-col justify-center items-center text-center">
+        <div className="p-4 rounded-none bg-slate-900/60 border border-slate-800/80 flex flex-col justify-center items-center text-center">
           <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1">
             <Gauge className="w-3 h-3 text-cyan-400" /> Prediction Confidence
           </span>
           <span className="text-2xl font-black text-slate-100 mt-1">
             {hasHardwareFault ? "0.0%" : `${Number(result.confidence || 0).toFixed(1)}%`}
           </span>
-          <div className="w-full bg-slate-800 rounded-full h-1.5 mt-2.5 overflow-hidden">
+          <div className="w-full bg-slate-800 rounded-none h-1.5 mt-2.5 overflow-hidden">
             <div
-              className={`h-full rounded-full transition-all duration-700 ${
+              className={`h-full rounded-none transition-all duration-700 ${
                 hasHardwareFault
                   ? "w-0 bg-slate-700"
                   : isPotable
@@ -230,7 +230,7 @@ function HardwareTestResult({ result, onClear, onRetest, isRetesting }) {
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           {/* pH */}
-          <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800/70 hover:border-cyan-500/30 transition-all space-y-1">
+          <div className="p-4 rounded-none bg-slate-950/60 border border-slate-800/70 hover:border-cyan-500/30 transition-all space-y-1">
             <div className="flex items-center justify-between text-slate-400">
               <span className="text-[11px] font-bold">pH Level</span>
               <Activity className="w-4 h-4 text-cyan-400" />
@@ -245,7 +245,7 @@ function HardwareTestResult({ result, onClear, onRetest, isRetesting }) {
 
           {/* Temperature */}
           <div
-            className={`p-4 rounded-xl bg-slate-950/60 border transition-all space-y-1 ${
+            className={`p-4 rounded-none bg-slate-950/60 border transition-all space-y-1 ${
               result.temperatureValid === false || result.temperature === null
                 ? "border-amber-500/50 bg-amber-950/20"
                 : "border-slate-800/70 hover:border-orange-500/30"
@@ -276,7 +276,7 @@ function HardwareTestResult({ result, onClear, onRetest, isRetesting }) {
           </div>
 
           {/* Turbidity */}
-          <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800/70 hover:border-teal-500/30 transition-all space-y-1">
+          <div className="p-4 rounded-none bg-slate-950/60 border border-slate-800/70 hover:border-teal-500/30 transition-all space-y-1">
             <div className="flex items-center justify-between text-slate-400">
               <span className="text-[11px] font-bold">Turbidity</span>
               <Droplets className="w-4 h-4 text-teal-400" />
@@ -292,7 +292,7 @@ function HardwareTestResult({ result, onClear, onRetest, isRetesting }) {
           </div>
 
           {/* Total Dissolved Solids */}
-          <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800/70 hover:border-green-500/30 transition-all space-y-1">
+          <div className="p-4 rounded-none bg-slate-950/60 border border-slate-800/70 hover:border-green-500/30 transition-all space-y-1">
             <div className="flex items-center justify-between text-slate-400">
               <span className="text-[11px] font-bold">TDS</span>
               <Layers className="w-4 h-4 text-green-400" />
@@ -308,7 +308,7 @@ function HardwareTestResult({ result, onClear, onRetest, isRetesting }) {
           </div>
 
           {/* Electrical Conductivity */}
-          <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800/70 hover:border-amber-500/30 transition-all space-y-1">
+          <div className="p-4 rounded-none bg-slate-950/60 border border-slate-800/70 hover:border-amber-500/30 transition-all space-y-1">
             <div className="flex items-center justify-between text-slate-400">
               <span className="text-[11px] font-bold">Conductivity</span>
               <Zap className="w-4 h-4 text-amber-400" />
@@ -333,10 +333,10 @@ function HardwareTestResult({ result, onClear, onRetest, isRetesting }) {
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-800/80 text-[10px] font-mono text-slate-400">
+          <span className="px-2.5 py-1 rounded-none bg-slate-950/80 border border-slate-800/80 text-[10px] font-mono text-slate-400">
             Node: AQUALYTICA_ESP32
           </span>
-          <span className="px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-800/80 text-[10px] font-mono text-slate-400">
+          <span className="px-2.5 py-1 rounded-none bg-slate-950/80 border border-slate-800/80 text-[10px] font-mono text-slate-400">
             Persisted: Supabase PostgreSQL
           </span>
         </div>
@@ -346,3 +346,4 @@ function HardwareTestResult({ result, onClear, onRetest, isRetesting }) {
 }
 
 export default HardwareTestResult;
+

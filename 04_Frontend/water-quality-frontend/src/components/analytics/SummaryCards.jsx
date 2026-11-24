@@ -43,9 +43,9 @@ const SummaryCards = ({ history = [] }) => {
       />
 
       {/* Latest Prediction Custom Card aligned with DashboardCards */}
-      <div className="bg-slate-900/40 backdrop-blur-3xl rounded-3xl p-5 sm:p-6 shadow-xl border border-slate-800/50 flex flex-col items-center justify-center text-center min-h-[165px] sm:min-h-[180px] hover:shadow-[0_0_30px_rgba(168,85,247,0.15)] hover:border-purple-500/40 transition-all duration-300">
+      <div className="bg-slate-900/40 backdrop-blur-3xl rounded-none p-5 sm:p-6 shadow-xl border border-slate-800/50 flex flex-col items-center justify-center text-center min-h-[165px] sm:min-h-[180px] hover:shadow-[0_0_30px_rgba(168,85,247,0.15)] hover:border-purple-500/40 transition-all duration-300">
         <div className="flex flex-col items-center justify-center space-y-3 relative z-10 w-full">
-          <div className="p-3 rounded-2xl bg-slate-950/70 border border-slate-800/60 text-purple-400 shadow-md shrink-0">
+          <div className="p-3 rounded-none bg-slate-950/70 border border-slate-800/60 text-purple-400 shadow-md shrink-0">
             <Calendar size={22} />
           </div>
           <div className="space-y-1.5 w-full flex flex-col items-center">
@@ -67,3 +67,4 @@ const SummaryCards = ({ history = [] }) => {
 };
 
 export default SummaryCards;
+

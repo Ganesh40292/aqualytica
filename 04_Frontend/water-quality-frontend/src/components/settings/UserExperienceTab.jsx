@@ -76,11 +76,11 @@ const UserExperienceTab = () => {
   return (
     <div className="space-y-6">
       {/* ═══ THEME SELECTION ═══ */}
-      <div className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5 relative overflow-hidden">
+      <div className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-none p-6 sm:p-8 shadow-2xl space-y-5 relative overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent" />
 
         <div className="flex items-center gap-2.5">
-          <span className="p-2 rounded-xl bg-cyan-950/50 text-cyan-400 border border-cyan-800/50">
+          <span className="p-2 rounded-none bg-cyan-950/50 text-cyan-400 border border-cyan-800/50">
             <Palette className="w-5 h-5" />
           </span>
           <div>
@@ -98,7 +98,7 @@ const UserExperienceTab = () => {
                 key={t.id}
                 type="button"
                 onClick={() => selectChartTheme(t.id)}
-                className={`p-5 rounded-2xl border text-left flex flex-col justify-between space-y-3.5 transition-all duration-300 cursor-pointer relative min-h-[140px] ${
+                className={`p-5 rounded-none border text-left flex flex-col justify-between space-y-3.5 transition-all duration-300 cursor-pointer relative min-h-[140px] ${
                   isActive
                     ? "bg-slate-950/80 border-cyan-400 shadow-[0_0_25px_rgba(6,182,212,0.2)] ring-1 ring-cyan-400/30"
                     : "bg-slate-950/40 border-slate-800/80 hover:border-slate-700 hover:bg-slate-900/60"
@@ -106,11 +106,11 @@ const UserExperienceTab = () => {
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className={`w-4 h-4 rounded-full bg-gradient-to-r ${t.accent} shadow-md`} />
+                    <div className={`w-4 h-4 rounded-none bg-gradient-to-r ${t.accent} shadow-md`} />
                     <span className="text-sm font-black text-white">{t.name}</span>
                   </div>
                   {isActive && (
-                    <span className="p-1 rounded-full bg-cyan-500 text-slate-950 shadow-[0_0_10px_#22d3ee]">
+                    <span className="p-1 rounded-none bg-cyan-500 text-slate-950 shadow-[0_0_10px_#22d3ee]">
                       <Check className="w-3.5 h-3.5 stroke-[3]" />
                     </span>
                   )}
@@ -127,7 +127,7 @@ const UserExperienceTab = () => {
       {/* ═══ SENSORY AUDIO & INTERACTIVITY (2 Equal Cards) ═══ */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Audio Synthesizer */}
-        <div className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5 flex flex-col justify-between min-h-[220px]">
+        <div className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-none p-6 sm:p-8 shadow-2xl space-y-5 flex flex-col justify-between min-h-[220px]">
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
@@ -137,11 +137,11 @@ const UserExperienceTab = () => {
               <button
                 type="button"
                 onClick={toggleAudio}
-                className={`w-12 h-6 rounded-full flex items-center p-0.5 transition-colors cursor-pointer shrink-0 ${
+                className={`w-12 h-6 rounded-none flex items-center p-0.5 transition-colors cursor-pointer shrink-0 ${
                   audioEnabled ? "bg-cyan-500 shadow-[0_0_12px_rgba(6,182,212,0.4)]" : "bg-slate-800"
                 }`}
               >
-                <div className={`w-5 h-5 rounded-full bg-white transition-transform shadow-md ${
+                <div className={`w-5 h-5 rounded-none bg-white transition-transform shadow-md ${
                   audioEnabled ? "translate-x-6" : "translate-x-0"
                 }`} />
               </button>
@@ -155,7 +155,7 @@ const UserExperienceTab = () => {
             <button
               type="button"
               onClick={playSplashChime}
-              className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-950/60 hover:bg-slate-900 border border-slate-750 text-slate-200 text-xs font-bold transition-all cursor-pointer hover:border-emerald-500/40 shadow-sm"
+              className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-none bg-slate-950/60 hover:bg-slate-900 border border-slate-750 text-slate-200 text-xs font-bold transition-all cursor-pointer hover:border-emerald-500/40 shadow-sm"
             >
               <Play className="w-3.5 h-3.5 text-emerald-400" />
               <span>Test Splash Tone</span>
@@ -163,7 +163,7 @@ const UserExperienceTab = () => {
             <button
               type="button"
               onClick={playWarningChime}
-              className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-950/60 hover:bg-slate-900 border border-slate-750 text-slate-200 text-xs font-bold transition-all cursor-pointer hover:border-amber-500/40 shadow-sm"
+              className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-none bg-slate-950/60 hover:bg-slate-900 border border-slate-750 text-slate-200 text-xs font-bold transition-all cursor-pointer hover:border-amber-500/40 shadow-sm"
             >
               <Play className="w-3.5 h-3.5 text-amber-400" />
               <span>Test Warning Tone</span>
@@ -172,7 +172,7 @@ const UserExperienceTab = () => {
         </div>
 
         {/* Cursor Trail & Polling */}
-        <div className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5 flex flex-col justify-between min-h-[220px]">
+        <div className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-none p-6 sm:p-8 shadow-2xl space-y-5 flex flex-col justify-between min-h-[220px]">
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
@@ -182,11 +182,11 @@ const UserExperienceTab = () => {
               <button
                 type="button"
                 onClick={toggleTrail}
-                className={`w-12 h-6 rounded-full flex items-center p-0.5 transition-colors cursor-pointer shrink-0 ${
+                className={`w-12 h-6 rounded-none flex items-center p-0.5 transition-colors cursor-pointer shrink-0 ${
                   trailEnabled ? "bg-cyan-500 shadow-[0_0_12px_rgba(6,182,212,0.4)]" : "bg-slate-800"
                 }`}
               >
-                <div className={`w-5 h-5 rounded-full bg-white transition-transform shadow-md ${
+                <div className={`w-5 h-5 rounded-none bg-white transition-transform shadow-md ${
                   trailEnabled ? "translate-x-6" : "translate-x-0"
                 }`} />
               </button>
@@ -202,7 +202,7 @@ const UserExperienceTab = () => {
                 <Clock className="w-4 h-4 text-cyan-400" />
                 Dashboard Polling Frequency
               </span>
-              <span className="font-mono font-black text-cyan-400 bg-cyan-950/60 px-2.5 py-0.5 rounded-lg border border-cyan-800/60">
+              <span className="font-mono font-black text-cyan-400 bg-cyan-950/60 px-2.5 py-0.5 rounded-none border border-cyan-800/60">
                 {pollingRate}s Interval
               </span>
             </div>
@@ -212,7 +212,7 @@ const UserExperienceTab = () => {
                   key={sec}
                   type="button"
                   onClick={() => handlePollingChange(sec)}
-                  className={`py-2 rounded-xl text-xs font-mono font-black border transition-all cursor-pointer ${
+                  className={`py-2 rounded-none text-xs font-mono font-black border transition-all cursor-pointer ${
                     pollingRate === sec
                       ? "bg-gradient-to-r from-cyan-600 to-teal-600 text-white border-cyan-400 shadow-[0_0_12px_rgba(6,182,212,0.3)]"
                       : "bg-slate-950/60 text-slate-400 border-slate-800 hover:bg-slate-900 hover:text-white"

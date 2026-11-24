@@ -65,12 +65,12 @@ const parameterData = [
 
 function ParameterReferencePanel() {
   return (
-    <div className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 sm:space-y-8 relative overflow-hidden w-full">
+    <div className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-none p-6 sm:p-8 shadow-2xl space-y-6 sm:space-y-8 relative overflow-hidden w-full">
       <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent" />
 
       {/* Section Header */}
       <div className="flex items-center gap-3.5">
-        <div className="p-3 rounded-2xl bg-cyan-950/60 border border-cyan-800/60 text-cyan-400 shadow-md">
+        <div className="p-3 rounded-none bg-cyan-950/60 border border-cyan-800/60 text-cyan-400 shadow-md">
           <BookOpen className="w-6 h-6" />
         </div>
         <div>
@@ -94,16 +94,16 @@ function ParameterReferencePanel() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.05 }}
-              className="p-5 rounded-2xl bg-slate-950/60 border border-slate-800/80 hover:border-cyan-500/40 transition-all duration-300 flex flex-col justify-between space-y-3.5 group shadow-lg hover:shadow-[0_0_20px_rgba(6,182,212,0.1)] min-h-[175px]"
+              className="p-5 rounded-none bg-slate-950/60 border border-slate-800/80 hover:border-cyan-500/40 transition-all duration-300 flex flex-col justify-between space-y-3.5 group shadow-lg hover:shadow-[0_0_20px_rgba(6,182,212,0.1)] min-h-[175px]"
             >
               {/* Card Top: Icon, Title & Badge */}
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-cyan-400 group-hover:text-cyan-300 transition-colors shrink-0">
+                  <div className="p-2 rounded-none bg-slate-900 border border-slate-800 text-cyan-400 group-hover:text-cyan-300 transition-colors shrink-0">
                     <Icon size={16} />
                   </div>
                   <span
-                    className={`text-[11px] font-mono font-black px-2.5 py-1 rounded-lg border ${param.badgeCls}`}
+                    className={`text-[11px] font-mono font-black px-2.5 py-1 rounded-none border ${param.badgeCls}`}
                   >
                     {param.safeRange}
                   </span>
@@ -120,9 +120,9 @@ function ParameterReferencePanel() {
               </p>
 
               {/* Visual Target Bar */}
-              <div className="h-1.5 w-full bg-slate-900 rounded-full overflow-hidden pt-0.5">
+              <div className="h-1.5 w-full bg-slate-900 rounded-none overflow-hidden pt-0.5">
                 <div
-                  className={`h-full ${param.barWidth} ${param.barColor} rounded-full transition-all duration-500 shadow-[0_0_8px_currentColor]`}
+                  className={`h-full ${param.barWidth} ${param.barColor} rounded-none transition-all duration-500 shadow-[0_0_8px_currentColor]`}
                 />
               </div>
             </motion.div>
@@ -131,12 +131,12 @@ function ParameterReferencePanel() {
       </div>
 
       {/* Full-Width Machine Learning Evaluation Box */}
-      <div className="p-5 sm:p-6 rounded-2xl bg-slate-950/80 border border-slate-800/80 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="p-5 sm:p-6 rounded-none bg-slate-950/80 border border-slate-800/80 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1.5 max-w-3xl">
           <div className="flex flex-wrap items-center gap-2.5 text-cyan-400 font-black text-sm uppercase tracking-wider">
             <Brain className="w-5 h-5 text-cyan-400" />
             <span className="text-white">Random Forest Classifier</span>
-            <span className="text-xs font-mono font-black text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2.5 py-0.5 rounded-md">
+            <span className="text-xs font-mono font-black text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2.5 py-0.5 rounded-none">
               100 Trees Ensemble
             </span>
           </div>
@@ -145,7 +145,7 @@ function ParameterReferencePanel() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-xs font-bold text-cyan-300 bg-cyan-950/40 border border-cyan-800/40 px-4 py-2.5 rounded-xl shrink-0 self-start lg:self-auto">
+        <div className="flex items-center gap-2 text-xs font-bold text-cyan-300 bg-cyan-950/40 border border-cyan-800/40 px-4 py-2.5 rounded-none shrink-0 self-start lg:self-auto">
           <ShieldCheck className="w-4 h-4 text-cyan-400 shrink-0" />
           <span>Cross-validated decision consensus with anomaly scoring</span>
         </div>
@@ -155,3 +155,4 @@ function ParameterReferencePanel() {
 }
 
 export default ParameterReferencePanel;
+

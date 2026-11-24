@@ -61,7 +61,7 @@ const LoginForm = ({ onSwitchToRegister, onLoginSuccess }) => {
             style={inputStyle}
             className={`w-full bg-[#060b16] border-2 ${
               errors.email ? "border-red-500" : "border-slate-700 hover:border-cyan-500/60 focus:border-cyan-400"
-            } rounded-xl text-white placeholder-slate-500 focus:outline-none transition-all shadow-inner font-medium relative z-0`}
+            } rounded-none text-white placeholder-slate-500 focus:outline-none transition-all shadow-inner font-medium relative z-0`}
           />
         </div>
         {errors.email && <p className="text-xs text-red-400 font-semibold pt-0.5">{errors.email.message}</p>}
@@ -81,7 +81,7 @@ const LoginForm = ({ onSwitchToRegister, onLoginSuccess }) => {
             style={{ ...inputStyle, paddingRight: "52px" }}
             className={`w-full bg-[#060b16] border-2 ${
               errors.password ? "border-red-500" : "border-slate-700 hover:border-cyan-500/60 focus:border-cyan-400"
-            } rounded-xl text-white placeholder-slate-500 focus:outline-none transition-all shadow-inner font-medium relative z-0`}
+            } rounded-none text-white placeholder-slate-500 focus:outline-none transition-all shadow-inner font-medium relative z-0`}
           />
           <button
             type="button"
@@ -99,7 +99,7 @@ const LoginForm = ({ onSwitchToRegister, onLoginSuccess }) => {
         <input
           type="checkbox"
           id="remember-me"
-          className="w-4.5 h-4.5 rounded accent-cyan-500 bg-[#060b16] border-slate-700 cursor-pointer"
+          className="w-4.5 h-4.5 rounded-none accent-cyan-500 bg-[#060b16] border-slate-700 cursor-pointer"
         />
         <label htmlFor="remember-me" className="text-sm font-semibold text-slate-200 cursor-pointer select-none">
           Remember me
@@ -114,7 +114,7 @@ const LoginForm = ({ onSwitchToRegister, onLoginSuccess }) => {
           type="submit"
           disabled={isSubmittingState}
           style={{ height: "52px", fontSize: "16px" }}
-          className="w-full bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-400 text-white rounded-xl font-bold uppercase tracking-wider shadow-lg shadow-cyan-600/25 hover:shadow-cyan-500/40 border border-cyan-400/30 transition-all cursor-pointer flex items-center justify-center"
+          className="w-full bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-400 text-white rounded-none font-bold uppercase tracking-wider shadow-lg shadow-cyan-600/25 hover:shadow-cyan-500/40 border border-cyan-400/30 transition-all cursor-pointer flex items-center justify-center"
         >
           {isSubmittingState ? "Signing In..." : "Sign In"}
         </motion.button>

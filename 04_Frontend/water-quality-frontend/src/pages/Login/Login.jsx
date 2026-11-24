@@ -94,7 +94,7 @@ const Login = ({ onLoginSuccess }) => {
       <div className="w-full max-w-xl bg-[#161f30] border border-[#24334c] rounded-[24px] shadow-2xl p-8 md:p-12 flex flex-col items-center my-auto">
         
         {/* Header Icon */}
-        <div className="w-14 h-14 rounded-2xl bg-[#0b0f19] border border-[#24334c] flex items-center justify-center shadow-lg mb-6">
+        <div className="w-14 h-14 rounded-none bg-[#0b0f19] border border-[#24334c] flex items-center justify-center shadow-lg mb-6">
           {isRegistering ? (
             <UserPlus className="w-7 h-7 text-cyan-400" />
           ) : (
@@ -130,7 +130,7 @@ const Login = ({ onLoginSuccess }) => {
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="Enter your username"
                 required
-                className="w-full bg-[#0b0f19] border border-[#24334c] rounded-xl px-5 py-4 text-white text-base focus:outline-none focus:border-cyan-500 placeholder-slate-600 font-semibold"
+                className="w-full bg-[#0b0f19] border border-[#24334c] rounded-none px-5 py-4 text-white text-base focus:outline-none focus:border-cyan-500 placeholder-slate-600 font-semibold"
               />
             </div>
           )}
@@ -146,7 +146,7 @@ const Login = ({ onLoginSuccess }) => {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email address"
               required
-              className="w-full bg-[#0b0f19] border border-[#24334c] rounded-xl px-5 py-4 text-white text-base focus:outline-none focus:border-cyan-500 placeholder-slate-600 font-semibold"
+              className="w-full bg-[#0b0f19] border border-[#24334c] rounded-none px-5 py-4 text-white text-base focus:outline-none focus:border-cyan-500 placeholder-slate-600 font-semibold"
             />
           </div>
 
@@ -162,7 +162,7 @@ const Login = ({ onLoginSuccess }) => {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
                 required
-                className="w-full bg-[#0b0f19] border border-[#24334c] rounded-xl px-5 py-4 pr-14 text-white text-base focus:outline-none focus:border-cyan-500 placeholder-slate-600 font-semibold"
+                className="w-full bg-[#0b0f19] border border-[#24334c] rounded-none px-5 py-4 pr-14 text-white text-base focus:outline-none focus:border-cyan-500 placeholder-slate-600 font-semibold"
               />
               <button
                 type="button"
@@ -186,7 +186,7 @@ const Login = ({ onLoginSuccess }) => {
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Confirm your password"
                 required
-                className="w-full bg-[#0b0f19] border border-[#24334c] rounded-xl px-5 py-4 text-white text-base focus:outline-none focus:border-cyan-500 placeholder-slate-600 font-semibold"
+                className="w-full bg-[#0b0f19] border border-[#24334c] rounded-none px-5 py-4 text-white text-base focus:outline-none focus:border-cyan-500 placeholder-slate-600 font-semibold"
               />
             </div>
           )}
@@ -211,7 +211,7 @@ const Login = ({ onLoginSuccess }) => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-cyan-600 hover:bg-cyan-500 disabled:bg-slate-800 text-white rounded-xl py-4 font-bold text-base tracking-widest uppercase transition-all shadow-lg hover:shadow-cyan-500/10 cursor-pointer flex items-center justify-center gap-2 border-none"
+              className="w-full bg-cyan-600 hover:bg-cyan-500 disabled:bg-slate-800 text-white rounded-none py-4 font-bold text-base tracking-widest uppercase transition-all shadow-lg hover:shadow-cyan-500/10 cursor-pointer flex items-center justify-center gap-2 border-none"
             >
               {loading ? (
                 <span>Please wait...</span>
@@ -236,7 +236,7 @@ const Login = ({ onLoginSuccess }) => {
               <button
                 type="button"
                 onClick={handleDemoAccess}
-                className="w-full bg-[#0b0f19] hover:bg-slate-900 border border-[#24334c] text-slate-400 hover:text-slate-200 rounded-xl py-4 font-semibold text-sm tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2"
+                className="w-full bg-[#0b0f19] hover:bg-slate-900 border border-[#24334c] text-slate-400 hover:text-slate-200 rounded-none py-4 font-semibold text-sm tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2"
               >
                 <Sparkles size={14} className="text-yellow-400" />
                 <span>Use Demo Credentials</span>
@@ -251,3 +251,4 @@ const Login = ({ onLoginSuccess }) => {
 };
 
 export default Login;
+

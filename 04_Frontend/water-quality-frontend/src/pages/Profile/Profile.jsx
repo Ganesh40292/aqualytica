@@ -233,7 +233,7 @@ const Profile = () => {
           rotateY,
           transformStyle: "preserve-3d"
         }}
-        className="w-full max-w-md aspect-square bg-slate-900/30 backdrop-blur-3xl border border-slate-800/40 rounded-3xl p-8 shadow-2xl relative overflow-hidden flex flex-col items-center justify-center text-center z-10 perspective-[1000px] select-none"
+        className="w-full max-w-md aspect-square bg-slate-900/30 backdrop-blur-3xl border border-slate-800/40 rounded-none p-8 shadow-2xl relative overflow-hidden flex flex-col items-center justify-center text-center z-10 perspective-[1000px] select-none"
       >
         {/* Background Interactive Floating Water Droplets Canvas (Inside Card) */}
         <canvas 
@@ -243,18 +243,18 @@ const Profile = () => {
 
         <div 
           style={{ transform: "translateZ(20px)" }}
-          className="absolute top-0 right-0 w-48 h-48 bg-cyan-500/5 rounded-full blur-2xl pointer-events-none" 
+          className="absolute top-0 right-0 w-48 h-48 bg-cyan-500/5 rounded-none blur-2xl pointer-events-none" 
         />
         
         {/* Avatar ring */}
         <div 
           style={{ transform: "translateZ(70px)" }}
-          className="relative w-32 h-32 rounded-full p-[3px] bg-gradient-to-tr from-cyan-500 to-teal-400 shrink-0 shadow-[0_0_25px_rgba(6,182,212,0.25)] mb-6 z-10"
+          className="relative w-32 h-32 rounded-none p-[3px] bg-gradient-to-tr from-cyan-500 to-teal-400 shrink-0 shadow-[0_0_25px_rgba(6,182,212,0.25)] mb-6 z-10"
         >
-          <div className="w-full h-full rounded-full bg-slate-900 flex items-center justify-center border border-slate-950">
+          <div className="w-full h-full rounded-none bg-slate-900 flex items-center justify-center border border-slate-950">
             <User className="w-14 h-14 text-slate-400" />
           </div>
-          <span className="absolute bottom-1.5 right-1.5 w-6.5 h-6.5 rounded-full bg-green-500 border-4 border-slate-900" />
+          <span className="absolute bottom-1.5 right-1.5 w-6.5 h-6.5 rounded-none bg-green-500 border-4 border-slate-900" />
         </div>
 
         <h3 
@@ -267,13 +267,13 @@ const Profile = () => {
       </motion.div>
 
       {/* Personal Details Section */}
-      <div className="w-full max-w-md bg-slate-900/30 backdrop-blur-3xl border border-slate-800/40 rounded-3xl p-8 shadow-2xl space-y-6 z-10">
+      <div className="w-full max-w-md bg-slate-900/30 backdrop-blur-3xl border border-slate-800/40 rounded-none p-8 shadow-2xl space-y-6 z-10">
         <h4 className="text-xl font-bold text-slate-100 uppercase tracking-wider border-b border-slate-800 pb-3 text-center">
           Personal Details
         </h4>
 
         <div className="grid grid-cols-1 gap-6 text-base font-semibold">
-          <div className="flex items-center gap-4 p-5 rounded-2xl bg-slate-955/20 border border-slate-850">
+          <div className="flex items-center gap-4 p-5 rounded-none bg-slate-955/20 border border-slate-850">
             <Mail className="w-6 h-6 text-cyan-400 shrink-0" />
             <div className="text-left">
               <p className="text-xs text-slate-500 uppercase tracking-widest font-black">Email Address</p>
@@ -284,7 +284,7 @@ const Profile = () => {
       </div>
 
       {/* Change Username Block */}
-      <div className="w-full max-w-md bg-slate-900/30 backdrop-blur-3xl border border-slate-800/40 rounded-3xl p-8 shadow-2xl space-y-6 z-10">
+      <div className="w-full max-w-md bg-slate-900/30 backdrop-blur-3xl border border-slate-800/40 rounded-none p-8 shadow-2xl space-y-6 z-10">
         <div className="flex items-center gap-3 border-b border-slate-800 pb-3">
           <UserCheck className="w-6 h-6 text-cyan-400 shrink-0" />
           <h4 className="text-xl font-bold text-slate-100 uppercase tracking-wider">
@@ -300,13 +300,13 @@ const Profile = () => {
               value={editUsername}
               onChange={(e) => setEditUsername(e.target.value)}
               placeholder="Enter username"
-              className="w-full bg-slate-955/60 border border-slate-855 rounded-xl px-4 py-3.5 text-base text-slate-200 placeholder-slate-800 focus:outline-none focus:border-cyan-500/45 transition-colors"
+              className="w-full bg-slate-955/60 border border-slate-855 rounded-none px-4 py-3.5 text-base text-slate-200 placeholder-slate-800 focus:outline-none focus:border-cyan-500/45 transition-colors"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full bg-cyan-600 hover:bg-cyan-500 text-slate-100 font-black text-sm uppercase tracking-widest rounded-xl py-4 transition-colors cursor-pointer shadow-md hover:shadow-cyan-500/10"
+            className="w-full bg-cyan-600 hover:bg-cyan-500 text-slate-100 font-black text-sm uppercase tracking-widest rounded-none py-4 transition-colors cursor-pointer shadow-md hover:shadow-cyan-500/10"
           >
             Save Username
           </button>
@@ -314,7 +314,7 @@ const Profile = () => {
       </div>
 
       {/* Change Password Block */}
-      <div className="w-full max-w-md bg-slate-900/30 backdrop-blur-3xl border border-slate-800/40 rounded-3xl p-8 shadow-2xl space-y-6 z-10">
+      <div className="w-full max-w-md bg-slate-900/30 backdrop-blur-3xl border border-slate-800/40 rounded-none p-8 shadow-2xl space-y-6 z-10">
         <div className="flex items-center gap-3 border-b border-slate-800 pb-3">
           <KeyRound className="w-6 h-6 text-cyan-400 shrink-0" />
           <h4 className="text-xl font-bold text-slate-100 uppercase tracking-wider">
@@ -335,7 +335,7 @@ const Profile = () => {
                   value={passwords.current}
                   onChange={handleChange}
                   placeholder="••••••••"
-                  className="w-full bg-slate-955/60 border border-slate-855 rounded-xl px-4 py-3.5 text-base text-slate-200 placeholder-slate-800 focus:outline-none focus:border-cyan-500/45 transition-colors"
+                  className="w-full bg-slate-955/60 border border-slate-855 rounded-none px-4 py-3.5 text-base text-slate-200 placeholder-slate-800 focus:outline-none focus:border-cyan-500/45 transition-colors"
                 />
                 <button
                   type="button"
@@ -357,7 +357,7 @@ const Profile = () => {
                   value={passwords.new}
                   onChange={handleChange}
                   placeholder="Min 6 chars"
-                  className="w-full bg-slate-955/60 border border-slate-855 rounded-xl px-4 py-3.5 text-base text-slate-200 placeholder-slate-800 focus:outline-none focus:border-cyan-500/45 transition-colors"
+                  className="w-full bg-slate-955/60 border border-slate-855 rounded-none px-4 py-3.5 text-base text-slate-200 placeholder-slate-800 focus:outline-none focus:border-cyan-500/45 transition-colors"
                 />
                 <button
                   type="button"
@@ -379,7 +379,7 @@ const Profile = () => {
                   value={passwords.confirm}
                   onChange={handleChange}
                   placeholder="••••••••"
-                  className="w-full bg-slate-955/60 border border-slate-855 rounded-xl px-4 py-3.5 text-base text-slate-200 placeholder-slate-800 focus:outline-none focus:border-cyan-500/45 transition-colors"
+                  className="w-full bg-slate-955/60 border border-slate-855 rounded-none px-4 py-3.5 text-base text-slate-200 placeholder-slate-800 focus:outline-none focus:border-cyan-500/45 transition-colors"
                 />
                 <button
                   type="button"
@@ -395,7 +395,7 @@ const Profile = () => {
 
           <button
             type="submit"
-            className="w-full bg-cyan-600 hover:bg-cyan-500 text-slate-100 font-black text-sm uppercase tracking-widest rounded-xl py-4 transition-colors cursor-pointer shadow-md hover:shadow-cyan-500/10"
+            className="w-full bg-cyan-600 hover:bg-cyan-500 text-slate-100 font-black text-sm uppercase tracking-widest rounded-none py-4 transition-colors cursor-pointer shadow-md hover:shadow-cyan-500/10"
           >
             Update Password Key
           </button>
@@ -407,3 +407,4 @@ const Profile = () => {
 };
 
 export default Profile;
+

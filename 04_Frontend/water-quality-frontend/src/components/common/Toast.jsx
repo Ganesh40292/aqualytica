@@ -38,7 +38,7 @@ const Toast = ({ message, type = "success", onClose }) => {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, scale: 0.9, y: -20 }}
       transition={{ type: "spring", stiffness: 300, damping: 25 }}
-      className={`pointer-events-auto flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl border backdrop-blur-md ${current.bg} ${current.glow} border-slate-800/80`}
+      className={`pointer-events-auto flex items-center justify-between gap-3 px-4 py-3.5 rounded-none border backdrop-blur-md ${current.bg} ${current.glow} border-slate-800/80`}
     >
       <div className="flex items-center gap-3">
         {current.icon}
@@ -46,7 +46,7 @@ const Toast = ({ message, type = "success", onClose }) => {
       </div>
       <button
         onClick={onClose}
-        className="p-1 rounded-md hover:bg-slate-800/80 transition-colors text-slate-400 hover:text-slate-200"
+        className="p-1 rounded-none hover:bg-slate-800/80 transition-colors text-slate-400 hover:text-slate-200"
       >
         <X className="w-4 h-4" />
       </button>
@@ -55,3 +55,4 @@ const Toast = ({ message, type = "success", onClose }) => {
 };
 
 export default Toast;
+

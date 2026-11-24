@@ -173,11 +173,11 @@ const BisRadarChart = ({
   const isOverallWithin = !hasBreach;
 
   return (
-    <div className="bg-slate-900/45 backdrop-blur-2xl border border-white/10 rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col justify-between h-full relative group overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent">
+    <div className="bg-slate-900/45 backdrop-blur-2xl border border-white/10 rounded-none p-5 sm:p-6 shadow-2xl flex flex-col justify-between h-full relative group overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent">
       {/* Top Header & Real-time Status Badge */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 w-full pb-3 border-b border-white/5 relative z-10">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-xl bg-cyan-950/70 border border-cyan-800/40 text-cyan-400">
+          <div className="p-2 rounded-none bg-cyan-950/70 border border-cyan-800/40 text-cyan-400">
             <Sparkles className="w-4 h-4" />
           </div>
           <div>
@@ -196,12 +196,12 @@ const BisRadarChart = ({
         {/* Dynamic Status Badge */}
         <div className="self-start sm:self-auto flex items-center gap-2">
           {isOverallWithin ? (
-            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-emerald-950/70 border border-emerald-500/40 text-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.25)]">
+            <span className="flex items-center gap-1.5 px-3 py-1 rounded-none text-[11px] font-black uppercase tracking-wider bg-emerald-950/70 border border-emerald-500/40 text-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.25)]">
               <ShieldCheck className="w-3.5 h-3.5" />
               100% Within Limit
             </span>
           ) : (
-            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-red-950/70 border border-red-500/40 text-red-400 shadow-[0_0_15px_rgba(239,68,68,0.25)] animate-pulse">
+            <span className="flex items-center gap-1.5 px-3 py-1 rounded-none text-[11px] font-black uppercase tracking-wider bg-red-950/70 border border-red-500/40 text-red-400 shadow-[0_0_15px_rgba(239,68,68,0.25)] animate-pulse">
               <AlertOctagon className="w-3.5 h-3.5" />
               {breaches.length} Limit Breach{breaches.length > 1 ? "es" : ""}
             </span>
@@ -361,7 +361,7 @@ const BisRadarChart = ({
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 5 }}
-              className="absolute bottom-2 left-1/2 -translate-x-1/2 bg-slate-950/90 backdrop-blur-xl border border-cyan-500/40 px-3.5 py-2 rounded-2xl shadow-2xl text-center pointer-events-none z-20 min-w-[210px]"
+              className="absolute bottom-2 left-1/2 -translate-x-1/2 bg-slate-950/90 backdrop-blur-xl border border-cyan-500/40 px-3.5 py-2 rounded-none shadow-2xl text-center pointer-events-none z-20 min-w-[210px]"
             >
               <div className="flex items-center justify-between gap-3 text-xs font-bold text-slate-200 border-b border-white/10 pb-1 mb-1">
                 <span>{activeParam.name}</span>
@@ -385,11 +385,11 @@ const BisRadarChart = ({
       {/* Footer Legend */}
       <div className="flex items-center justify-center gap-4 pt-3 border-t border-white/5 text-[10px] font-bold uppercase tracking-wider text-slate-400 select-none">
         <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-0.5 bg-emerald-400 rounded-full border-t border-dashed border-emerald-300" />
+          <span className="w-2.5 h-0.5 bg-emerald-400 rounded-none border-t border-dashed border-emerald-300" />
           <span>BIS Safe Envelope (≤ 100%)</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className={`w-2.5 h-2.5 rounded-sm ${hasBreach ? "bg-red-500/40 border border-red-500" : "bg-cyan-500/40 border border-cyan-400"}`} />
+          <span className={`w-2.5 h-2.5 rounded-none ${hasBreach ? "bg-red-500/40 border border-red-500" : "bg-cyan-500/40 border border-cyan-400"}`} />
           <span>Current Sample Footprint</span>
         </div>
       </div>
@@ -398,3 +398,4 @@ const BisRadarChart = ({
 };
 
 export default BisRadarChart;
+

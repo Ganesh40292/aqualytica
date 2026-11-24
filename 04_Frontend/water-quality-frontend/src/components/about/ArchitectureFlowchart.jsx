@@ -9,11 +9,11 @@ const ArchitectureFlowchart = () => {
   const [activeTab, setActiveTab] = useState("telemetry"); // 'telemetry', 'hardware_test', 'manual'
 
   return (
-    <div className="bg-slate-900/40 backdrop-blur-3xl border border-slate-800/60 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+    <div className="bg-slate-900/40 backdrop-blur-3xl border border-slate-800/60 rounded-none p-6 sm:p-8 shadow-2xl space-y-6">
       {/* Header and Flow Selector */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800/80 pb-5">
         <div>
-          <span className="text-[10px] font-bold text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2.5 py-1 rounded-md uppercase tracking-wider">
+          <span className="text-[10px] font-bold text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2.5 py-1 rounded-none uppercase tracking-wider">
             Interactive Architecture Diagram
           </span>
           <h4 className="text-lg font-bold text-slate-100 mt-1">
@@ -22,7 +22,7 @@ const ArchitectureFlowchart = () => {
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex items-center bg-slate-950/80 border border-slate-800 rounded-xl p-1 text-xs">
+        <div className="flex items-center bg-slate-950/80 border border-slate-800 rounded-none p-1 text-xs">
           {[
             { id: "telemetry", label: "1. Real-Time Telemetry Flow", icon: Radio },
             { id: "hardware_test", label: "2. On-Demand Hardware Test Flow", icon: Zap },
@@ -33,7 +33,7 @@ const ArchitectureFlowchart = () => {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-3 py-1.5 rounded-lg font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-none font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                   activeTab === tab.id
                     ? "bg-cyan-500/20 text-cyan-400 border border-cyan-500/40 shadow-sm"
                     : "text-slate-400 hover:text-slate-200"
@@ -58,7 +58,7 @@ const ArchitectureFlowchart = () => {
             exit={{ opacity: 0, y: -10 }}
             className="space-y-6"
           >
-            <div className="text-xs text-slate-400 leading-relaxed font-medium bg-slate-950/40 p-3.5 rounded-xl border border-slate-805">
+            <div className="text-xs text-slate-400 leading-relaxed font-medium bg-slate-950/40 p-3.5 rounded-none border border-slate-805">
               <strong className="text-cyan-400">Continuous Ingestion Pathway:</strong> The physical ESP32 node samples the 4 analog/digital probes, computes the estimated conductivity, applies thermal compensation, and broadcasts telemetry to the Mosquitto broker on topic <code className="text-cyan-300">aqualytica/sensors</code>. Spring Boot ingests the packet, validates physical sensor bounds, executes Random Forest inference, stores the record into Supabase PostgreSQL, and pushes real-time updates to the React client via Supabase Realtime WebSocket CDC.
             </div>
 
@@ -116,11 +116,11 @@ const ArchitectureFlowchart = () => {
               ].map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div key={item.step} className="p-4 rounded-2xl bg-slate-950/50 border border-slate-850 flex flex-col justify-between hover:border-slate-700 transition-all">
+                  <div key={item.step} className="p-4 rounded-none bg-slate-950/50 border border-slate-850 flex flex-col justify-between hover:border-slate-700 transition-all">
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
                         <span className="text-[10px] font-bold text-slate-500 font-mono uppercase">{item.step}</span>
-                        <div className={`p-2 rounded-xl border ${item.color}`}>
+                        <div className={`p-2 rounded-none border ${item.color}`}>
                           <Icon size={14} />
                         </div>
                       </div>
@@ -143,7 +143,7 @@ const ArchitectureFlowchart = () => {
             exit={{ opacity: 0, y: -10 }}
             className="space-y-6"
           >
-            <div className="text-xs text-slate-400 leading-relaxed font-medium bg-slate-950/40 p-3.5 rounded-xl border border-slate-805">
+            <div className="text-xs text-slate-400 leading-relaxed font-medium bg-slate-950/40 p-3.5 rounded-none border border-slate-805">
               <strong className="text-amber-400">On-Demand Bidirectional Request-Response Flow:</strong> When the operator triggers <code className="text-amber-300">START HARDWARE TEST</code>, Spring Boot publishes an execution command with a correlated UUID to <code className="text-cyan-300">aqualytica/device/command</code>. The ESP32 receives the command, runs its 3-page LCD routine and multi-sample sensor calibration, and publishes the measured readings with the exact <code className="text-cyan-300">requestId</code>. Spring Boot resolves the waiting <code className="text-cyan-300">CompletableFuture</code> within a 10s timeout, classifies potability, saves to database, and delivers immediate feedback to the UI.
             </div>
 
@@ -181,7 +181,7 @@ const ArchitectureFlowchart = () => {
                   detail: "Renders 5 calibrated parameters, anomaly alert, ML verdict & confidence badge."
                 }
               ].map((s) => (
-                <div key={s.step} className="p-4 rounded-2xl bg-slate-950/50 border border-slate-850 flex flex-col justify-between">
+                <div key={s.step} className="p-4 rounded-none bg-slate-950/50 border border-slate-850 flex flex-col justify-between">
                   <div>
                     <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider">{s.step}</span>
                     <h5 className="text-xs font-bold text-slate-200 mt-1">{s.title}</h5>
@@ -202,7 +202,7 @@ const ArchitectureFlowchart = () => {
             exit={{ opacity: 0, y: -10 }}
             className="space-y-6"
           >
-            <div className="text-xs text-slate-400 leading-relaxed font-medium bg-slate-950/40 p-3.5 rounded-xl border border-slate-805">
+            <div className="text-xs text-slate-400 leading-relaxed font-medium bg-slate-950/40 p-3.5 rounded-none border border-slate-805">
               <strong className="text-green-400">Manual Water Potability Analysis Pathway:</strong> For laboratory samples or field measurements entered manually, the analyst uses the <code className="text-green-300">ANALYZE SAMPLE POTABILITY</code> form. Spring Boot receives the 5 parameters (pH, Temperature, Turbidity, TDS, EC), forwards them to the Python Flask microservice, applies the standard Z-score scaler, computes Random Forest tree voting, returns the potability safety verdict, and writes the evaluation to the permanent historical ledger.
             </div>
 
@@ -233,7 +233,7 @@ const ArchitectureFlowchart = () => {
                   desc: "Persists records to Supabase PostgreSQL and displays safety verdict."
                 }
               ].map((s) => (
-                <div key={s.step} className="p-4 rounded-2xl bg-slate-950/50 border border-slate-850 flex flex-col justify-between">
+                <div key={s.step} className="p-4 rounded-none bg-slate-950/50 border border-slate-850 flex flex-col justify-between">
                   <div>
                     <span className="text-[10px] font-bold text-green-400 uppercase tracking-wider">{s.step}</span>
                     <h5 className="text-xs font-bold text-slate-200 mt-1">{s.title}</h5>
@@ -251,3 +251,4 @@ const ArchitectureFlowchart = () => {
 };
 
 export default ArchitectureFlowchart;
+

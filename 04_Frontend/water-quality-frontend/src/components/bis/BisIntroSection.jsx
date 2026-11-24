@@ -6,12 +6,12 @@ import { BookOpen, CheckCircle2, AlertTriangle, ShieldCheck } from "lucide-react
  */
 const BisIntroSection = () => {
   return (
-    <section className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-8 relative overflow-hidden">
+    <section className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-none p-6 sm:p-10 shadow-2xl space-y-8 relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent" />
 
       {/* Section Header */}
       <div className="flex items-center gap-3.5">
-        <div className="p-3.5 rounded-2xl bg-cyan-950/60 border border-cyan-800/60 text-cyan-400 shadow-md">
+        <div className="p-3.5 rounded-none bg-cyan-950/60 border border-cyan-800/60 text-cyan-400 shadow-md">
           <BookOpen className="w-6 h-6" />
         </div>
         <div>
@@ -41,7 +41,7 @@ const BisIntroSection = () => {
       {/* Two Threshold Limits Explanation Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
         {/* Acceptable Limit Card */}
-        <div className="p-5 sm:p-6 rounded-2xl bg-slate-950/60 border border-emerald-900/40 border-l-4 border-l-emerald-500 shadow-lg space-y-2.5">
+        <div className="p-5 sm:p-6 rounded-none bg-slate-950/60 border border-emerald-900/40 border-l-4 border-l-emerald-500 shadow-lg space-y-2.5">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
             <h3 className="text-sm sm:text-base font-bold text-emerald-300 uppercase tracking-wide">
@@ -55,7 +55,7 @@ const BisIntroSection = () => {
         </div>
 
         {/* Permissible Limit Card */}
-        <div className="p-5 sm:p-6 rounded-2xl bg-slate-950/60 border border-amber-900/40 border-l-4 border-l-amber-500 shadow-lg space-y-2.5">
+        <div className="p-5 sm:p-6 rounded-none bg-slate-950/60 border border-amber-900/40 border-l-4 border-l-amber-500 shadow-lg space-y-2.5">
           <div className="flex items-center gap-2">
             <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0" />
             <h3 className="text-sm sm:text-base font-bold text-amber-300 uppercase tracking-wide">
@@ -70,7 +70,7 @@ const BisIntroSection = () => {
       </div>
 
       {/* Real-time Hardware Relevance Note */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-slate-950/50 border border-slate-800 text-xs sm:text-sm text-slate-300 flex items-center gap-3">
+      <div className="p-4 sm:p-5 rounded-none bg-slate-950/50 border border-slate-800 text-xs sm:text-sm text-slate-300 flex items-center gap-3">
         <ShieldCheck className="w-5 h-5 text-cyan-400 shrink-0" />
         <span>
           In the <strong className="text-white font-bold">Aqualytica</strong> project, our physical ESP32 sensors continuously screen 

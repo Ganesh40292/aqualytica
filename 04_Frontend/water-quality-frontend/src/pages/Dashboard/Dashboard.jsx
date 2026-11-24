@@ -9,10 +9,17 @@ import PredictionTimeline from "../../components/dashboard/PredictionTimeline";
 import ErrorState from "../../components/common/ErrorState";
 import LoadingSpinner from "../../components/common/LoadingSpinner";
 import ExportButton from "../../components/common/ExportButton";
-import { exportToCSV, exportExactPageToPDF } from "../../utils/exportUtils";
+import { exportToCSV, exportExactPageToPDF, exportWaterQualityMonitoringReport } from "../../utils/exportUtils";
 import LiquidWaveCard from "../../components/dashboard/LiquidWaveCard";
 import WaterQualityScoreGauge from "../../components/dashboard/WaterQualityScoreGauge";
 import BisRadarChart from "../../components/dashboard/BisRadarChart";
+import WaterTankDigitalTwin3D from "../../components/dashboard/WaterTankDigitalTwin3D";
+import SimulationToolbar from "../../components/simulation/SimulationToolbar";
+import SystemAlertAnnunciator from "../../components/common/SystemAlertAnnunciator";
+import StatutoryComplianceMatrixHUD from "../../components/common/StatutoryComplianceMatrixHUD";
+import OfflineTelemetrySyncManager from "../../components/common/OfflineTelemetrySyncManager";
+import LabCertificateButton from "../../components/common/LabCertificateButton";
+import { useSimulation } from "../../context/SimulationContext";
 
 import {
   Database,
@@ -20,6 +27,8 @@ import {
   AlertTriangle,
   Activity,
   Cpu,
+  Sparkles,
+  FileText,
 } from "lucide-react";
 
 import { getDashboardStatistics } from "../../services/dashboardService";
@@ -30,6 +39,7 @@ import { useToast } from "../../context/ToastContext";
 
 function Dashboard() {
   const { showSuccess, showError, showWarning } = useToast();
+  const { isSimulating, simulatedRecord } = useSimulation();
   const [dashboard, setDashboard] = useState({
     totalPredictions: 0,
     potableCount: 0,
@@ -40,6 +50,11 @@ function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [hardwareTesting, setHardwareTesting] = useState(false);
+
+  // Active record reflects simulated data if simulation mode is active, else latest live hardware telemetry
+  const activeRecord = (isSimulating && simulatedRecord) 
+    ? simulatedRecord 
+    : (recentHistory.length > 0 ? recentHistory[0] : null);
 
   const loadData = useCallback(async () => {
     setError(false);
@@ -135,6 +150,13 @@ function Dashboard() {
     exportExactPageToPDF();
   };
 
+  // Water Quality Monitoring Report Exporter
+  const handleExportReport = () => {
+    if (activeRecord) {
+      exportWaterQualityMonitoringReport(activeRecord, recentHistory, isSimulating);
+    }
+  };
+
   if (error) {
     return (
       <PageWrapper>
@@ -152,7 +174,8 @@ function Dashboard() {
           <DashboardHero />
         </div>
         {!loading && (
-          <div className="shrink-0 flex items-center self-start sm:self-auto">
+          <div className="shrink-0 flex items-center gap-3 self-start sm:self-auto">
+            <LabCertificateButton telemetry={activeRecord} />
             <ExportButton
               onExportCSV={handleExportCSV}
               onExportPDF={handleExportPDF}
@@ -162,55 +185,39 @@ function Dashboard() {
         )}
       </div>
 
+      {/* Offline Sync State Manager */}
+      <OfflineTelemetrySyncManager />
+
+      {/* Feature 1: Live Water Sample Simulator Toolbar */}
+      <SimulationToolbar />
+
+      {/* Feature 10 / Phase 8: System Alert Annunciator Console */}
+      <SystemAlertAnnunciator activeRecord={activeRecord} esp32Connected={true} />
+
       {loading ? (
-        <div className="flex flex-col items-center justify-center py-20 bg-slate-900/10 rounded-3xl border border-slate-900 animate-pulse">
+        <div className="flex flex-col items-center justify-center py-20 bg-slate-900/10 rounded-none border border-slate-900 animate-pulse">
           <LoadingSpinner size="w-10 h-10" />
           <span className="text-sm font-semibold text-slate-500 mt-4 uppercase tracking-widest">Synchronizing dashboard...</span>
         </div>
       ) : (
         <>
-          {/* Real-time Hardware & Water Safety Alert Banners */}
-          {recentHistory.length > 0 && (recentHistory[0].isAnomaly || (recentHistory[0].prediction?.toLowerCase() !== "potable" && recentHistory[0].prediction?.toLowerCase() !== "within bis limit") || recentHistory[0].temperatureValid === false || recentHistory[0].temperature < 0) && (
-            <div className="space-y-3">
-              {recentHistory[0].isAnomaly && (
-                <div className="p-4 rounded-2xl bg-amber-950/40 border border-amber-800/60 text-amber-200 text-xs flex items-center justify-between gap-3 shadow-lg">
-                  <div className="flex items-center gap-3">
-                    <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 animate-bounce" />
-                    <div>
-                      <span className="font-bold uppercase tracking-wider block text-amber-300">Sensor Outlier / Anomaly Detected</span>
-                      <span className="text-slate-300">{recentHistory[0].anomalyReason || "Physical sensor reading exceeded calibrated baseline thresholds."}</span>
-                    </div>
-                  </div>
-                  <span className="text-[10px] font-mono px-2 py-1 rounded bg-amber-900/60 border border-amber-700/60 text-amber-300 shrink-0">
-                    ID #{recentHistory[0].id}
+          {/* Simulation Active Notification Banner */}
+          {isSimulating && (
+            <div className="p-4 rounded-none bg-amber-950/30 border border-amber-500/50 text-amber-200 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg">
+              <div className="flex items-center gap-3">
+                <span className="w-3 h-3 rounded-none bg-amber-400 shadow-[0_0_10px_#f59e0b] animate-ping shrink-0" />
+                <div>
+                  <span className="font-bold uppercase tracking-wider block text-amber-300">
+                    SIMULATION MODE ACTIVE — {simulatedRecord?.presetName || "Simulated Scenario"}
+                  </span>
+                  <span className="text-slate-300">
+                    Displaying isolated in-memory sample values. Real telemetry is safely preserved; no simulated data is sent to MQTT or Supabase.
                   </span>
                 </div>
-              )}
-
-              {(recentHistory[0].prediction?.toLowerCase() !== "potable" && recentHistory[0].prediction?.toLowerCase() !== "within bis limit") && (
-                <div className="p-4 rounded-2xl bg-red-950/40 border border-red-800/60 text-red-200 text-xs flex items-center justify-between gap-3 shadow-lg">
-                  <div className="flex items-center gap-3">
-                    <Droplets className="w-5 h-5 text-red-400 shrink-0 animate-pulse" />
-                    <div>
-                      <span className="font-bold uppercase tracking-wider block text-red-300">BIS Limit Exceeded Warning</span>
-                      <span className="text-slate-300">Latest evaluated sample is classified as <strong>Above BIS Limit</strong> ({recentHistory[0].confidence}% ML confidence). Water parameters exceed BIS IS 10500:2012 acceptable thresholds.</span>
-                    </div>
-                  </div>
-                  <span className="text-[10px] font-mono px-2 py-1 rounded bg-red-900/60 border border-red-700/60 text-red-300 shrink-0">
-                    ABOVE BIS LIMIT
-                  </span>
-                </div>
-              )}
-
-              {(recentHistory[0].temperatureValid === false || recentHistory[0].temperature < 0) && (
-                <div className="p-4 rounded-2xl bg-purple-950/40 border border-purple-800/60 text-purple-200 text-xs flex items-center gap-3 shadow-lg">
-                  <Cpu className="w-5 h-5 text-purple-400 shrink-0" />
-                  <div>
-                    <span className="font-bold uppercase tracking-wider block text-purple-300">Hardware Probe Notice</span>
-                    <span className="text-slate-300">DS18B20 digital temperature probe returned invalid reading (-127°C). Model inference automatically safeguarded against false inputs.</span>
-                  </div>
-                </div>
-              )}
+              </div>
+              <span className="text-[10px] font-mono px-3 py-1 rounded-none bg-amber-900/60 border border-amber-600/60 text-amber-300 shrink-0 font-bold self-start sm:self-auto">
+                IN-MEMORY SIMULATION
+              </span>
             </div>
           )}
 
@@ -250,14 +257,16 @@ function Dashboard() {
           <div className="space-y-4 pt-2">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee] animate-pulse" />
-                <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Latest Water Telemetry Parameters</h3>
+                <span className={`w-2 h-2 rounded-none ${isSimulating ? "bg-amber-400 shadow-[0_0_8px_#f59e0b]" : "bg-cyan-400 shadow-[0_0_8px_#22d3ee]"} animate-pulse`} />
+                <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+                  {isSimulating ? `Simulated Water Parameters (${simulatedRecord?.presetName})` : "Latest Water Telemetry Parameters (Live Hardware)"}
+                </h3>
               </div>
               <button
                 type="button"
                 onClick={handleStartHardwareTest}
                 disabled={hardwareTesting}
-                className="self-start sm:self-auto px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 border border-emerald-400/40 text-slate-100 text-xs font-black uppercase tracking-wider transition-all duration-300 cursor-pointer shadow-[0_4px_20px_rgba(16,185,129,0.2)] flex items-center gap-2 disabled:opacity-50"
+                className="self-start sm:self-auto px-4 py-2 rounded-none bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 border border-emerald-400/40 text-slate-100 text-xs font-black uppercase tracking-wider transition-all duration-300 cursor-pointer shadow-[0_4px_20px_rgba(16,185,129,0.2)] flex items-center gap-2 disabled:opacity-50"
               >
                 <Cpu className={`w-4 h-4 text-emerald-200 ${hardwareTesting ? "animate-spin" : "animate-pulse"}`} />
                 <span>{hardwareTesting ? "Acquiring ESP32 Readings..." : "Start Hardware Test"}</span>
@@ -268,7 +277,7 @@ function Dashboard() {
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
               <LiquidWaveCard
                 title="pH Level"
-                value={recentHistory.length > 0 ? recentHistory[0].ph : 7.20}
+                value={activeRecord ? activeRecord.ph : 7.20}
                 unit="pH"
                 minVal={0}
                 maxVal={14}
@@ -279,7 +288,7 @@ function Dashboard() {
               />
               <LiquidWaveCard
                 title="Turbidity"
-                value={recentHistory.length > 0 ? recentHistory[0].turbidity : 0.80}
+                value={activeRecord ? activeRecord.turbidity : 0.80}
                 unit="NTU"
                 minVal={0}
                 maxVal={10}
@@ -290,7 +299,7 @@ function Dashboard() {
               />
               <LiquidWaveCard
                 title="Total Dissolved Solids"
-                value={recentHistory.length > 0 ? recentHistory[0].totalDissolvedSolids : 180}
+                value={activeRecord ? activeRecord.totalDissolvedSolids : 180}
                 unit="mg/L"
                 minVal={0}
                 maxVal={1000}
@@ -301,7 +310,7 @@ function Dashboard() {
               />
               <LiquidWaveCard
                 title="Water Temperature"
-                value={recentHistory.length > 0 ? (recentHistory[0].temperature || recentHistory[0].temp || 25.0) : 25.0}
+                value={activeRecord ? (activeRecord.temperature ?? activeRecord.temp ?? 25.0) : 25.0}
                 unit="°C"
                 minVal={0}
                 maxVal={50}
@@ -312,7 +321,7 @@ function Dashboard() {
               />
               <LiquidWaveCard
                 title="Est. Conductivity"
-                value={recentHistory.length > 0 ? (recentHistory[0].conductivity || (recentHistory[0].totalDissolvedSolids * 2.0) || 360) : 360}
+                value={activeRecord ? (activeRecord.conductivity ?? (activeRecord.totalDissolvedSolids ? activeRecord.totalDissolvedSolids * 2.0 : 360)) : 360}
                 unit="µS/cm"
                 minVal={0}
                 maxVal={2000}
@@ -327,22 +336,32 @@ function Dashboard() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch pt-2">
               <div className="lg:col-span-7">
                 <BisRadarChart
-                  ph={recentHistory.length > 0 ? recentHistory[0].ph : 7.20}
-                  turbidity={recentHistory.length > 0 ? recentHistory[0].turbidity : 0.80}
-                  tds={recentHistory.length > 0 ? recentHistory[0].totalDissolvedSolids : 180}
-                  temperature={recentHistory.length > 0 ? (recentHistory[0].temperature || recentHistory[0].temp || 25.0) : 25.0}
-                  conductivity={recentHistory.length > 0 ? (recentHistory[0].conductivity || (recentHistory[0].totalDissolvedSolids * 2.0) || 360) : 360}
-                  prediction={recentHistory.length > 0 ? recentHistory[0].prediction : "Within BIS Limit"}
+                  ph={activeRecord ? activeRecord.ph : 7.20}
+                  turbidity={activeRecord ? activeRecord.turbidity : 0.80}
+                  tds={activeRecord ? activeRecord.totalDissolvedSolids : 180}
+                  temperature={activeRecord ? (activeRecord.temperature ?? activeRecord.temp ?? 25.0) : 25.0}
+                  conductivity={activeRecord ? (activeRecord.conductivity ?? (activeRecord.totalDissolvedSolids ? activeRecord.totalDissolvedSolids * 2.0 : 360)) : 360}
+                  prediction={activeRecord ? activeRecord.prediction : "Within BIS Limit"}
                 />
               </div>
               <div className="lg:col-span-5">
                 <WaterQualityScoreGauge
-                  ph={recentHistory.length > 0 ? recentHistory[0].ph : 7.20}
-                  turbidity={recentHistory.length > 0 ? recentHistory[0].turbidity : 0.80}
-                  tds={recentHistory.length > 0 ? recentHistory[0].totalDissolvedSolids : 180}
-                  temp={recentHistory.length > 0 ? (recentHistory[0].temperature || recentHistory[0].temp || 25.0) : 25.0}
+                  ph={activeRecord ? activeRecord.ph : 7.20}
+                  turbidity={activeRecord ? activeRecord.turbidity : 0.80}
+                  tds={activeRecord ? activeRecord.totalDissolvedSolids : 180}
+                  temp={activeRecord ? (activeRecord.temperature ?? activeRecord.temp ?? 25.0) : 25.0}
                 />
               </div>
+            </div>
+
+            {/* Feature 3: Interactive 3D Water Tank Digital Twin */}
+            <div className="pt-2">
+              <WaterTankDigitalTwin3D telemetry={activeRecord} />
+            </div>
+
+            {/* Statutory BIS IS 10500:2012 Real-Time Compliance Matrix */}
+            <div className="pt-2">
+              <StatutoryComplianceMatrixHUD telemetry={activeRecord} />
             </div>
           </div>
 
@@ -371,3 +390,4 @@ function Dashboard() {
 }
 
 export default Dashboard;
+

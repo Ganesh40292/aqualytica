@@ -20,12 +20,12 @@ const StatisticsPanel = ({ history = [] }) => {
   const latest = history[0];
 
   return (
-    <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-2xl p-6 shadow-xl">
+    <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-none p-6 shadow-xl">
       <h3 className="text-base font-bold text-slate-100 mb-6">Database Insights Summary</h3>
       
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Safe vs Untreated volumes */}
-        <div className="space-y-4 p-4 rounded-xl bg-slate-950/40 border border-slate-800/50">
+        <div className="space-y-4 p-4 rounded-none bg-slate-950/40 border border-slate-800/50">
           <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
             <TrendingUp className="w-4 h-4 text-cyan-400" />
             Class Distributions
@@ -47,7 +47,7 @@ const StatisticsPanel = ({ history = [] }) => {
         </div>
 
         {/* Confidence extremes */}
-        <div className="space-y-4 p-4 rounded-xl bg-slate-950/40 border border-slate-800/50">
+        <div className="space-y-4 p-4 rounded-none bg-slate-950/40 border border-slate-800/50">
           <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
             <Star className="w-4 h-4 text-cyan-400" />
             Confidence Ranges
@@ -69,7 +69,7 @@ const StatisticsPanel = ({ history = [] }) => {
         </div>
 
         {/* Latest entry metadata */}
-        <div className="space-y-4 p-4 rounded-xl bg-slate-950/40 border border-slate-800/50">
+        <div className="space-y-4 p-4 rounded-none bg-slate-950/40 border border-slate-800/50">
           <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
             <Calendar className="w-4 h-4 text-cyan-400" />
             Latest Transaction
@@ -101,3 +101,4 @@ const StatisticsPanel = ({ history = [] }) => {
 };
 
 export default StatisticsPanel;
+

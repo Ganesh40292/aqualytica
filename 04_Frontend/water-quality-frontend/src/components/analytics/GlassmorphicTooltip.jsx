@@ -5,13 +5,13 @@ const GlassmorphicTooltip = ({ active, payload, label, unit = "" }) => {
     const dateStr = label ? new Date(label).toLocaleString() : "";
 
     return (
-      <div className="bg-slate-950/85 backdrop-blur-2xl border border-slate-800/80 px-4.5 py-3 rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.5)] flex flex-col gap-1.5 z-50">
+      <div className="bg-slate-950/85 backdrop-blur-2xl border border-slate-800/80 px-4.5 py-3 rounded-none shadow-[0_10px_30px_rgba(0,0,0,0.5)] flex flex-col gap-1.5 z-50">
         <span className="text-[10px] font-black text-slate-500 uppercase tracking-wider">
           {dateStr || "Analysis Record"}
         </span>
         <div className="flex items-center gap-2 mt-1">
           <span 
-            className="w-2.5 h-2.5 rounded-full animate-pulse" 
+            className="w-2.5 h-2.5 rounded-none animate-pulse" 
             style={{ 
               backgroundColor: colorHex, 
               boxShadow: `0 0 10px ${colorHex}` 
@@ -32,3 +32,4 @@ const GlassmorphicTooltip = ({ active, payload, label, unit = "" }) => {
 };
 
 export default GlassmorphicTooltip;
+

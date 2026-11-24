@@ -20,7 +20,7 @@ function ExportButton({ onExportCSV, onExportPDF, label = "Export Report" }) {
     <div className="relative inline-block text-left" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-4.5 py-3 rounded-xl bg-slate-900/40 hover:bg-slate-900 border border-slate-800/80 hover:border-slate-750 text-slate-300 hover:text-slate-100 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer shadow-md"
+        className="flex items-center gap-2 px-4.5 py-3 rounded-none bg-slate-900/40 hover:bg-slate-900 border border-slate-800/80 hover:border-slate-750 text-slate-300 hover:text-slate-100 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer shadow-md"
       >
         <Download className="w-4 h-4 text-cyan-400" />
         <span>{label}</span>
@@ -34,7 +34,7 @@ function ExportButton({ onExportCSV, onExportPDF, label = "Export Report" }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.95 }}
             transition={{ duration: 0.15 }}
-            className="absolute right-0 mt-2 w-44 bg-slate-900/95 backdrop-blur-2xl border border-slate-800 rounded-xl p-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.5)] z-50 space-y-0.5"
+            className="absolute right-0 mt-2 w-44 bg-slate-900/95 backdrop-blur-2xl border border-slate-800 rounded-none p-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.5)] z-50 space-y-0.5"
           >
             {onExportCSV && (
               <button
@@ -42,7 +42,7 @@ function ExportButton({ onExportCSV, onExportPDF, label = "Export Report" }) {
                   onExportCSV();
                   setIsOpen(false);
                 }}
-                className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-left text-xs font-bold text-slate-350 hover:text-slate-100 hover:bg-slate-855 transition-colors cursor-pointer"
+                className="w-full flex items-center gap-2.5 px-3 py-2 rounded-none text-left text-xs font-bold text-slate-350 hover:text-slate-100 hover:bg-slate-855 transition-colors cursor-pointer"
               >
                 <FileSpreadsheet className="w-4 h-4 text-emerald-450" />
                 <span>Export CSV</span>
@@ -55,7 +55,7 @@ function ExportButton({ onExportCSV, onExportPDF, label = "Export Report" }) {
                   onExportPDF();
                   setIsOpen(false);
                 }}
-                className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-left text-xs font-bold text-slate-350 hover:text-slate-100 hover:bg-slate-855 transition-colors cursor-pointer"
+                className="w-full flex items-center gap-2.5 px-3 py-2 rounded-none text-left text-xs font-bold text-slate-350 hover:text-slate-100 hover:bg-slate-855 transition-colors cursor-pointer"
               >
                 <FileText className="w-4 h-4 text-cyan-400" />
                 <span>Export PDF</span>
@@ -69,3 +69,4 @@ function ExportButton({ onExportCSV, onExportPDF, label = "Export Report" }) {
 }
 
 export default ExportButton;
+

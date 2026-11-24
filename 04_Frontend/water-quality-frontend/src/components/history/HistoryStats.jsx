@@ -49,3 +49,4 @@ const HistoryStats = ({ history = [] }) => {
 };
 
 export default HistoryStats;
+

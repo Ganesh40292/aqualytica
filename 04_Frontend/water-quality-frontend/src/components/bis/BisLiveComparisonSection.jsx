@@ -172,7 +172,7 @@ const BisLiveComparisonSection = ({
   return (
     <section className="space-y-6">
       {/* Telemetry Header Row */}
-      <div className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-none p-5 sm:p-6 shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-lg sm:text-xl font-black text-white">
             LIVE SENSOR READINGS VS BIS LIMITS
@@ -184,14 +184,14 @@ const BisLiveComparisonSection = ({
 
         {/* Live Device Status */}
         <div className="flex flex-wrap items-center gap-2.5 text-xs font-medium">
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950/60 border border-slate-800">
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-slate-950/60 border border-slate-800">
             <Radio className={`w-3.5 h-3.5 ${esp32Status?.connected ? "text-emerald-400 animate-pulse" : "text-amber-400"}`} />
             <span className="text-slate-200 font-bold">
               {esp32Status?.connected ? "ESP32 Online" : "Hardware Standby"}
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950/60 border border-slate-800 text-slate-300 font-mono text-xs">
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-slate-950/60 border border-slate-800 text-slate-300 font-mono text-xs">
             <Clock className="w-3.5 h-3.5 text-slate-400" />
             <span>{formatAcquisitionTimestamp(latestRecord)}</span>
           </div>
@@ -200,14 +200,14 @@ const BisLiveComparisonSection = ({
 
       {/* Inactivity Warning if Stale */}
       {isStale && (
-        <div className="p-4 rounded-2xl bg-amber-950/30 border border-amber-800/50 text-amber-300 text-xs flex items-center justify-between gap-3 shadow-lg">
+        <div className="p-4 rounded-none bg-amber-950/30 border border-amber-800/50 text-amber-300 text-xs flex items-center justify-between gap-3 shadow-lg">
           <span>
             <strong>Telemetry Standby:</strong> Showing the latest persisted reading from Supabase PostgreSQL.
           </span>
           {onRefresh && (
             <button
               onClick={onRefresh}
-              className="px-3 py-1 bg-amber-900/60 hover:bg-amber-800 border border-amber-700/60 rounded-lg text-amber-200 font-bold text-xs cursor-pointer"
+              className="px-3 py-1 bg-amber-900/60 hover:bg-amber-800 border border-amber-700/60 rounded-none text-amber-200 font-bold text-xs cursor-pointer"
             >
               Refresh
             </button>
@@ -227,11 +227,11 @@ const BisLiveComparisonSection = ({
           return (
             <div
               key={c.config.id}
-              className={`bg-slate-950/60 backdrop-blur-xl border border-slate-800/80 ${c.accent} rounded-3xl p-6 shadow-xl flex flex-col justify-between space-y-4 hover:border-slate-700 transition-all duration-300 hover:shadow-[0_0_20px_rgba(6,182,212,0.1)]`}
+              className={`bg-slate-950/60 backdrop-blur-xl border border-slate-800/80 ${c.accent} rounded-none p-6 shadow-xl flex flex-col justify-between space-y-4 hover:border-slate-700 transition-all duration-300 hover:shadow-[0_0_20px_rgba(6,182,212,0.1)]`}
             >
               {/* Header */}
               <div className="flex items-center justify-between">
-                <span className={`text-[11px] font-black uppercase px-2.5 py-0.5 rounded-md border ${c.accentTag}`}>
+                <span className={`text-[11px] font-black uppercase px-2.5 py-0.5 rounded-none border ${c.accentTag}`}>
                   {c.pin}
                 </span>
                 <span className="text-xs font-mono text-slate-400 font-semibold">
@@ -251,7 +251,7 @@ const BisLiveComparisonSection = ({
               </div>
 
               {/* Status Pill */}
-              <div className={`px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-2 ${status.cls}`}>
+              <div className={`px-3 py-1.5 rounded-none border text-xs font-bold flex items-center gap-2 ${status.cls}`}>
                 {status.icon}
                 <span className="truncate">{status.text}</span>
               </div>

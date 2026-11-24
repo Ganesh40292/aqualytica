@@ -154,7 +154,7 @@ const LiquidWaveCard = ({
       }}
       whileHover={{ y: -5, transition: { duration: 0.2 } }}
       onClick={handleCardClick}
-      className={`bg-slate-900/45 backdrop-blur-2xl rounded-3xl p-5 shadow-2xl border transition-all duration-300 relative overflow-hidden flex flex-col items-center justify-between text-center min-h-[195px] cursor-pointer group ${cardBorderColor} before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent`}
+      className={`h-full bg-slate-900/60 backdrop-blur-2xl rounded-none p-5 shadow-2xl border transition-all duration-300 relative overflow-hidden flex flex-col items-center justify-between text-center min-h-[195px] cursor-pointer group ${cardBorderColor} before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent`}
     >
       {/* Wave Background Canvas */}
       <canvas
@@ -219,7 +219,7 @@ const LiquidWaveCard = ({
 
       {/* Bottom Status pill & Safe Range */}
       <div className="z-10 relative flex items-center justify-between w-full pt-1 border-t border-white/5">
-        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-none border ${
           isSafe
             ? "bg-emerald-950/60 border-emerald-800/40 text-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.2)]"
             : "bg-red-950/60 border-red-800/40 text-red-400 shadow-[0_0_8px_rgba(239,68,68,0.2)]"
@@ -235,3 +235,4 @@ const LiquidWaveCard = ({
 };
 
 export default LiquidWaveCard;
+

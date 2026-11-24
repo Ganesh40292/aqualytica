@@ -45,12 +45,12 @@ const BisTimelineFlowchart = () => {
   ];
 
   return (
-    <section className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-8 relative overflow-hidden">
+    <section className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-none p-6 sm:p-10 shadow-2xl space-y-8 relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent" />
 
       {/* Section Header */}
       <div className="flex items-center gap-3.5">
-        <div className="p-3.5 rounded-2xl bg-cyan-950/60 border border-cyan-800/60 text-cyan-400 shadow-md">
+        <div className="p-3.5 rounded-none bg-cyan-950/60 border border-cyan-800/60 text-cyan-400 shadow-md">
           <History className="w-6 h-6" />
         </div>
         <div>
@@ -77,7 +77,7 @@ const BisTimelineFlowchart = () => {
             <div key={idx} className="relative flex flex-col justify-between">
               {/* Step Card */}
               <div
-                className={`p-6 sm:p-7 rounded-2xl backdrop-blur-xl border transition-all duration-300 flex flex-col justify-between h-full space-y-4 ${
+                className={`p-6 sm:p-7 rounded-none backdrop-blur-xl border transition-all duration-300 flex flex-col justify-between h-full space-y-4 ${
                   step.highlight
                     ? "bg-slate-950/80 border-cyan-500/60 shadow-[0_0_25px_rgba(6,182,212,0.15)] ring-1 ring-cyan-400/30"
                     : "bg-slate-950/50 border-slate-800/80 hover:border-slate-700 shadow-lg"
@@ -85,12 +85,12 @@ const BisTimelineFlowchart = () => {
               >
                 {/* Card Header: Year Badge & Phase */}
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-900 border border-slate-700/80 text-cyan-300 font-mono text-xs font-bold">
+                  <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-none bg-slate-900 border border-slate-700/80 text-cyan-300 font-mono text-xs font-bold">
                     <Calendar className="w-3.5 h-3.5 text-cyan-400" />
                     <span>{step.year}</span>
                   </div>
 
-                  <span className={`text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${
+                  <span className={`text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-none ${
                     step.highlight
                       ? "bg-cyan-950 text-cyan-300 border border-cyan-800"
                       : "bg-slate-900 text-slate-400 border border-slate-800"

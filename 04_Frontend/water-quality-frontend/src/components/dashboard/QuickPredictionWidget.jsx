@@ -43,7 +43,7 @@ const QuickPredictionWidget = ({ onPredictionSuccess }) => {
   };
 
   return (
-    <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-2xl p-6 shadow-xl flex flex-col h-full">
+    <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-none p-6 shadow-xl flex flex-col h-full">
       <div className="flex items-center justify-between mb-5">
         <h3 className="text-lg font-bold text-slate-100 flex items-center gap-2">
           <Sparkles className="w-5 h-5 text-cyan-400" />
@@ -69,7 +69,7 @@ const QuickPredictionWidget = ({ onPredictionSuccess }) => {
             onChange={handleChange}
             placeholder="e.g. 7.2"
             required
-            className="bg-slate-950/50 border border-slate-800/80 rounded-xl px-3 py-2 text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500/50 transition-colors"
+            className="bg-slate-950/50 border border-slate-800/80 rounded-none px-3 py-2 text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500/50 transition-colors"
           />
         </div>
 
@@ -83,7 +83,7 @@ const QuickPredictionWidget = ({ onPredictionSuccess }) => {
             onChange={handleChange}
             placeholder="e.g. 24"
             required
-            className="bg-slate-950/50 border border-slate-800/80 rounded-xl px-3 py-2 text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500/50 transition-colors"
+            className="bg-slate-950/50 border border-slate-800/80 rounded-none px-3 py-2 text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500/50 transition-colors"
           />
         </div>
 
@@ -97,7 +97,7 @@ const QuickPredictionWidget = ({ onPredictionSuccess }) => {
             onChange={handleChange}
             placeholder="e.g. 4.0"
             required
-            className="bg-slate-950/50 border border-slate-800/80 rounded-xl px-3 py-2 text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500/50 transition-colors"
+            className="bg-slate-950/50 border border-slate-800/80 rounded-none px-3 py-2 text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500/50 transition-colors"
           />
         </div>
 
@@ -111,7 +111,7 @@ const QuickPredictionWidget = ({ onPredictionSuccess }) => {
             onChange={handleChange}
             placeholder="e.g. 300"
             required
-            className="bg-slate-950/50 border border-slate-800/80 rounded-xl px-3 py-2 text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500/50 transition-colors"
+            className="bg-slate-950/50 border border-slate-800/80 rounded-none px-3 py-2 text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500/50 transition-colors"
           />
         </div>
 
@@ -125,14 +125,14 @@ const QuickPredictionWidget = ({ onPredictionSuccess }) => {
             onChange={handleChange}
             placeholder="e.g. 500"
             required
-            className="bg-slate-950/50 border border-slate-800/80 rounded-xl px-3 py-2 text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500/50 transition-colors"
+            className="bg-slate-950/50 border border-slate-800/80 rounded-none px-3 py-2 text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500/50 transition-colors"
           />
         </div>
 
         <button
           type="submit"
           disabled={loading}
-          className="col-span-2 mt-2 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 disabled:bg-slate-800 disabled:text-slate-500 text-sm font-bold text-slate-100 transition-colors flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/10 cursor-pointer"
+          className="col-span-2 mt-2 py-2.5 rounded-none bg-cyan-600 hover:bg-cyan-500 disabled:bg-slate-800 disabled:text-slate-500 text-sm font-bold text-slate-100 transition-colors flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/10 cursor-pointer"
         >
           {loading ? <LoadingSpinner size="w-4 h-4" /> : "Run Model Predict"}
         </button>
@@ -142,3 +142,4 @@ const QuickPredictionWidget = ({ onPredictionSuccess }) => {
 };
 
 export default QuickPredictionWidget;
+

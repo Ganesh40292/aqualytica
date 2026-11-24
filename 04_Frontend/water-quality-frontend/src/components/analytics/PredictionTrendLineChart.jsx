@@ -32,7 +32,7 @@ const PredictionTrendLineChart = ({ history = [] }) => {
   const isEmpty = history.length === 0;
 
   return (
-    <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-2xl p-6 shadow-xl flex flex-col h-[340px]">
+    <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-none p-6 shadow-xl flex flex-col h-[340px]">
       <div>
         <h3 className="text-base font-bold text-slate-100">Daily Prediction Trends</h3>
         <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mt-0.5">
@@ -80,3 +80,4 @@ const PredictionTrendLineChart = ({ history = [] }) => {
 };
 
 export default PredictionTrendLineChart;
+

@@ -148,25 +148,25 @@ const SystemStatus = () => {
   ];
 
   return (
-    <div className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden">
-      <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent" />
+    <div className="bg-slate-900/60 backdrop-blur-2xl border border-slate-800 rounded-none p-6 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden">
+      <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent" />
 
       {/* Header Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded-lg bg-cyan-950/50 text-cyan-400 border border-cyan-800/50">
+            <span className="p-1.5 rounded-none bg-cyan-950/50 text-cyan-400 border border-cyan-800/50">
               <Zap className="w-4 h-4" />
             </span>
-            <span className="text-xs font-black uppercase tracking-widest text-cyan-400">
+            <span className="text-xs font-black uppercase tracking-widest text-cyan-400 font-mono">
               Live Cluster Telemetry
             </span>
           </div>
-          <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight mt-1">
+          <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight mt-1 uppercase">
             Microservices & Integration Diagnostics
           </h3>
           {lastCheckTime && (
-            <p className="text-xs text-slate-400 mt-1 font-medium">
+            <p className="text-xs text-slate-400 mt-1 font-medium font-mono">
               Last probe executed at: <span className="font-mono text-cyan-300 font-bold">{lastCheckTime}</span>
             </p>
           )}
@@ -175,7 +175,7 @@ const SystemStatus = () => {
         <button
           onClick={checkHealth}
           disabled={loading}
-          className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-cyan-500/40 bg-gradient-to-r from-cyan-600/30 to-teal-600/30 hover:from-cyan-600/50 hover:to-teal-600/50 text-cyan-200 text-xs font-black uppercase tracking-wider transition-all duration-300 cursor-pointer self-start sm:self-auto disabled:opacity-50 shadow-[0_0_15px_rgba(6,182,212,0.15)]"
+          className="flex items-center gap-2.5 px-4 py-2.5 rounded-none border border-cyan-500/40 bg-gradient-to-r from-cyan-600/30 to-teal-600/30 hover:from-cyan-600/50 hover:to-teal-600/50 text-cyan-200 text-xs font-mono font-black uppercase tracking-wider transition-all duration-300 cursor-pointer self-start sm:self-auto disabled:opacity-50 shadow-[0_0_15px_rgba(6,182,212,0.15)]"
         >
           <RefreshCw className={`w-4 h-4 text-cyan-400 ${loading ? "animate-spin" : ""}`} />
           <span>{loading ? "Probing Cluster..." : "Test Cluster Ping"}</span>
@@ -191,12 +191,12 @@ const SystemStatus = () => {
           return (
             <div
               key={card.id}
-              className={`p-6 sm:p-7 rounded-2xl border ${current.cardBorder} bg-slate-950/60 backdrop-blur-xl shadow-xl flex flex-col justify-between space-y-4 transition-all duration-300 min-h-[220px] relative group hover:shadow-[0_0_25px_rgba(6,182,212,0.1)]`}
+              className={`p-6 sm:p-7 rounded-none border ${current.cardBorder} bg-slate-950/80 backdrop-blur-xl shadow-xl flex flex-col justify-between space-y-4 transition-all duration-300 min-h-[220px] relative group hover:shadow-[0_0_25px_rgba(6,182,212,0.1)]`}
             >
               {/* Card Header */}
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3.5">
-                  <div className="p-3 rounded-2xl bg-slate-900/80 border border-slate-800 text-cyan-400 shadow-md shrink-0">
+                  <div className="p-3 rounded-none bg-slate-900/80 border border-slate-800 text-cyan-400 shadow-md shrink-0">
                     <Icon className="w-6 h-6 shrink-0" />
                   </div>
                   <div>
@@ -206,8 +206,8 @@ const SystemStatus = () => {
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className={`w-2.5 h-2.5 rounded-full ${current.dot}`} />
-                  <span className={`text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg border ${current.badgeCls}`}>
+                  <span className={`w-2.5 h-2.5 rounded-none ${current.dot}`} />
+                  <span className={`text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-none border ${current.badgeCls}`}>
                     {current.text}
                   </span>
                 </div>
@@ -220,12 +220,12 @@ const SystemStatus = () => {
 
               {/* Card Footer with Latency RTT */}
               <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
-                <span className="flex items-center gap-1.5 font-semibold text-slate-300">
+                <span className="flex items-center gap-1.5 font-semibold text-slate-300 font-mono">
                   <ShieldCheck className="w-4 h-4 text-emerald-400" />
                   Protocol Health Checked
                 </span>
                 {card.latency && (
-                  <span className="font-mono font-black text-cyan-300 bg-slate-900/90 px-3 py-1 rounded-xl border border-slate-700/80 text-xs">
+                  <span className="font-mono font-black text-cyan-300 bg-slate-900/90 px-3 py-1 rounded-none border border-slate-700/80 text-xs">
                     RTT: {card.latency}
                   </span>
                 )}

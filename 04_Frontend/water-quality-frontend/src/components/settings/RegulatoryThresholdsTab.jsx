@@ -41,14 +41,14 @@ const RegulatoryThresholdsTab = () => {
   };
 
   return (
-    <div className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden">
+    <div className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-none p-6 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent" />
 
       {/* Overview Banner */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded-lg bg-cyan-950/50 text-cyan-400 border border-cyan-800/50">
+            <span className="p-1.5 rounded-none bg-cyan-950/50 text-cyan-400 border border-cyan-800/50">
               <ShieldAlert className="w-4 h-4" />
             </span>
             <span className="text-xs font-black uppercase tracking-widest text-cyan-400">
@@ -66,14 +66,14 @@ const RegulatoryThresholdsTab = () => {
         <div className="flex items-center gap-2.5 self-start sm:self-auto shrink-0">
           <button
             onClick={handleReset}
-            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-700/80 bg-slate-850 hover:bg-slate-800 text-slate-300 text-xs font-bold transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-4 py-2.5 rounded-none border border-slate-700/80 bg-slate-850 hover:bg-slate-800 text-slate-300 text-xs font-bold transition-colors cursor-pointer"
           >
             <RotateCcw className="w-4 h-4 text-slate-400" />
             <span>Standard Profile</span>
           </button>
           <button
             onClick={handleSave}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 text-white text-xs font-black uppercase tracking-wider shadow-[0_0_20px_rgba(6,182,212,0.25)] transition-all cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-none bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 text-white text-xs font-black uppercase tracking-wider shadow-[0_0_20px_rgba(6,182,212,0.25)] transition-all cursor-pointer"
           >
             <CheckCircle2 className="w-4 h-4" />
             <span>Apply Rules</span>
@@ -83,13 +83,13 @@ const RegulatoryThresholdsTab = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Card 1: Statutory Enforcement Mode */}
-        <div className="bg-slate-950/60 backdrop-blur-xl border border-slate-800/80 rounded-2xl p-6 shadow-xl space-y-4 flex flex-col justify-between">
+        <div className="bg-slate-950/60 backdrop-blur-xl border border-slate-800/80 rounded-none p-6 shadow-xl space-y-4 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <h4 className="text-base font-black text-white flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 text-amber-400" />
               Statutory Limit Enforcement Mode
             </h4>
-            <span className="text-xs font-mono font-bold uppercase bg-cyan-950/60 text-cyan-400 border border-cyan-800/60 px-2.5 py-0.5 rounded-md">
+            <span className="text-xs font-mono font-bold uppercase bg-cyan-950/60 text-cyan-400 border border-cyan-800/60 px-2.5 py-0.5 rounded-none">
               IS 10500:2012
             </span>
           </div>
@@ -99,7 +99,7 @@ const RegulatoryThresholdsTab = () => {
           </p>
 
           <div className="space-y-3 pt-2">
-            <label className="flex items-start gap-3 p-3.5 rounded-xl border border-slate-800 bg-slate-900/60 cursor-pointer hover:border-cyan-500/40 transition-colors">
+            <label className="flex items-start gap-3 p-3.5 rounded-none border border-slate-800 bg-slate-900/60 cursor-pointer hover:border-cyan-500/40 transition-colors">
               <input
                 type="radio"
                 name="enforcementMode"
@@ -115,7 +115,7 @@ const RegulatoryThresholdsTab = () => {
               </div>
             </label>
 
-            <label className="flex items-start gap-3 p-3.5 rounded-xl border border-slate-800 bg-slate-900/60 cursor-pointer hover:border-cyan-500/40 transition-colors">
+            <label className="flex items-start gap-3 p-3.5 rounded-none border border-slate-800 bg-slate-900/60 cursor-pointer hover:border-cyan-500/40 transition-colors">
               <input
                 type="radio"
                 name="enforcementMode"
@@ -134,13 +134,13 @@ const RegulatoryThresholdsTab = () => {
         </div>
 
         {/* Card 2: Isolation Forest Anomaly Sensitivity */}
-        <div className="bg-slate-950/60 backdrop-blur-xl border border-slate-800/80 rounded-2xl p-6 shadow-xl space-y-4 flex flex-col justify-between">
+        <div className="bg-slate-950/60 backdrop-blur-xl border border-slate-800/80 rounded-none p-6 shadow-xl space-y-4 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <h4 className="text-base font-black text-white flex items-center gap-2">
               <Sliders className="w-4 h-4 text-purple-400" />
               Isolation Forest Contamination Rate
             </h4>
-            <span className="text-xs font-mono font-bold uppercase bg-purple-950/60 text-purple-400 border border-purple-800/60 px-2.5 py-0.5 rounded-md">
+            <span className="text-xs font-mono font-bold uppercase bg-purple-950/60 text-purple-400 border border-purple-800/60 px-2.5 py-0.5 rounded-none">
               Unsupervised ML
             </span>
           </div>
@@ -152,7 +152,7 @@ const RegulatoryThresholdsTab = () => {
           <div className="space-y-4 pt-2">
             <div className="flex justify-between items-center text-xs sm:text-sm">
               <span className="font-bold text-slate-300">Contamination Factor:</span>
-              <span className="font-mono font-black text-purple-300 bg-purple-950/60 px-3 py-1 rounded-xl border border-purple-800/60">
+              <span className="font-mono font-black text-purple-300 bg-purple-950/60 px-3 py-1 rounded-none border border-purple-800/60">
                 {anomalySensitivity}% Outlier Bound
               </span>
             </div>
@@ -164,7 +164,7 @@ const RegulatoryThresholdsTab = () => {
               step="1"
               value={anomalySensitivity}
               onChange={(e) => setAnomalySensitivity(e.target.value)}
-              className="w-full accent-purple-500 cursor-pointer h-2 bg-slate-800 rounded-lg"
+              className="w-full accent-purple-500 cursor-pointer h-2 bg-slate-800 rounded-none"
             />
 
             <div className="flex justify-between text-xs text-slate-400 font-mono">
@@ -176,20 +176,20 @@ const RegulatoryThresholdsTab = () => {
         </div>
 
         {/* Card 3: Alert Channels & Notifications */}
-        <div className="bg-slate-950/60 backdrop-blur-xl border border-slate-800/80 rounded-2xl p-6 shadow-xl space-y-4 md:col-span-2">
+        <div className="bg-slate-950/60 backdrop-blur-xl border border-slate-800/80 rounded-none p-6 shadow-xl space-y-4 md:col-span-2">
           <div className="flex items-center justify-between">
             <h4 className="text-base font-black text-white flex items-center gap-2">
               <Bell className="w-4 h-4 text-cyan-400" />
               Regulatory Breach Notification Dispatchers
             </h4>
-            <span className="text-xs font-mono font-bold text-slate-400 bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-800">
+            <span className="text-xs font-mono font-bold text-slate-400 bg-slate-900 px-2.5 py-1 rounded-none border border-slate-800">
               Real-Time Event Bus
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-1">
             {/* Toggle 1: Warning Chime */}
-            <div className="flex items-center justify-between p-4 sm:p-5 rounded-xl border border-slate-800 bg-slate-900/50 hover:border-slate-700/60 transition-colors">
+            <div className="flex items-center justify-between p-4 sm:p-5 rounded-none border border-slate-800 bg-slate-900/50 hover:border-slate-700/60 transition-colors">
               <div>
                 <span className="text-sm font-bold text-white block">Acoustic Audio Alarm on Breach</span>
                 <span className="text-xs text-slate-400 mt-1 block">
@@ -199,18 +199,18 @@ const RegulatoryThresholdsTab = () => {
               <button
                 type="button"
                 onClick={() => setAlertAudio(!alertAudio)}
-                className={`w-12 h-6 rounded-full flex items-center p-0.5 transition-colors cursor-pointer shrink-0 ml-4 ${
+                className={`w-12 h-6 rounded-none flex items-center p-0.5 transition-colors cursor-pointer shrink-0 ml-4 ${
                   alertAudio ? "bg-cyan-500 shadow-[0_0_12px_rgba(6,182,212,0.4)]" : "bg-slate-800"
                 }`}
               >
-                <div className={`w-5 h-5 rounded-full bg-white transition-transform shadow-md ${
+                <div className={`w-5 h-5 rounded-none bg-white transition-transform shadow-md ${
                   alertAudio ? "translate-x-6" : "translate-x-0"
                 }`} />
               </button>
             </div>
 
             {/* Toggle 2: Visual Banner Alert */}
-            <div className="flex items-center justify-between p-4 sm:p-5 rounded-xl border border-slate-800 bg-slate-900/50 hover:border-slate-700/60 transition-colors">
+            <div className="flex items-center justify-between p-4 sm:p-5 rounded-none border border-slate-800 bg-slate-900/50 hover:border-slate-700/60 transition-colors">
               <div>
                 <span className="text-sm font-bold text-white block">High-Priority Banner Alerts</span>
                 <span className="text-xs text-slate-400 mt-1 block">
@@ -220,11 +220,11 @@ const RegulatoryThresholdsTab = () => {
               <button
                 type="button"
                 onClick={() => setAlertBanner(!alertBanner)}
-                className={`w-12 h-6 rounded-full flex items-center p-0.5 transition-colors cursor-pointer shrink-0 ml-4 ${
+                className={`w-12 h-6 rounded-none flex items-center p-0.5 transition-colors cursor-pointer shrink-0 ml-4 ${
                   alertBanner ? "bg-cyan-500 shadow-[0_0_12px_rgba(6,182,212,0.4)]" : "bg-slate-800"
                 }`}
               >
-                <div className={`w-5 h-5 rounded-full bg-white transition-transform shadow-md ${
+                <div className={`w-5 h-5 rounded-none bg-white transition-transform shadow-md ${
                   alertBanner ? "translate-x-6" : "translate-x-0"
                 }`} />
               </button>

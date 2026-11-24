@@ -10,10 +10,11 @@ const LoadingSpinner = ({ size = "w-6 h-6", border = "border-2" }) => {
           duration: 1,
           ease: "linear"
         }}
-        className={`${size} ${border} border-t-cyan-500 border-slate-700 rounded-full`}
+        className={`${size} ${border} border-t-cyan-500 border-slate-700 rounded-none`}
       />
     </div>
   );
 };
 
 export default LoadingSpinner;
+

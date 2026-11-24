@@ -53,17 +53,17 @@ const specs = [
 
 const SystemSpecsTable = () => {
   return (
-    <div className="bg-slate-900/30 backdrop-blur-2xl border border-slate-800/50 rounded-3xl p-6 sm:p-8 space-y-4">
+    <div className="bg-slate-900/30 backdrop-blur-2xl border border-slate-800/50 rounded-none p-6 sm:p-8 space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-4">
         <div>
-          <span className="text-[10px] font-bold text-cyan-400 bg-cyan-950/40 border border-cyan-800/40 px-2.5 py-1 rounded-md uppercase tracking-wider">
+          <span className="text-[10px] font-bold text-cyan-400 bg-cyan-950/40 border border-cyan-800/40 px-2.5 py-1 rounded-none uppercase tracking-wider">
             Architecture Blueprint
           </span>
           <h4 className="text-base font-bold text-slate-100 mt-1">
             Full-Stack Technology Stack & Layer Specifications
           </h4>
         </div>
-        <div className="flex items-center gap-1.5 text-xs text-emerald-400 font-semibold bg-emerald-950/30 border border-emerald-800/40 px-3 py-1.5 rounded-xl self-start sm:self-auto">
+        <div className="flex items-center gap-1.5 text-xs text-emerald-400 font-semibold bg-emerald-950/30 border border-emerald-800/40 px-3 py-1.5 rounded-none self-start sm:self-auto">
           <ShieldCheck size={14} />
           <span>Security Hardened & Sanitized</span>
         </div>
@@ -86,7 +86,7 @@ const SystemSpecsTable = () => {
                 <tr key={item.tier} className="hover:bg-slate-850/20 transition-colors">
                   <td className="p-3.5 whitespace-nowrap">
                     <div className="flex items-center gap-2.5">
-                      <div className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-cyan-400">
+                      <div className="p-2 rounded-none bg-slate-900 border border-slate-800 text-cyan-400">
                         <Icon size={14} />
                       </div>
                       <div>
@@ -109,3 +109,4 @@ const SystemSpecsTable = () => {
 };
 
 export default SystemSpecsTable;
+

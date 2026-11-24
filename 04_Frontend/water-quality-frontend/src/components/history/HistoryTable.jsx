@@ -4,7 +4,7 @@ import { Search, RefreshCw, ChevronLeft, ChevronRight, ArrowUpDown, Printer, Che
 import StatusBadge from "../common/StatusBadge";
 
 import ExportButton from "../common/ExportButton";
-import { exportToCSV, exportExactPageToPDF } from "../../utils/exportUtils";
+import { exportToCSV, exportExactPageToPDF, exportWaterQualityMonitoringReport } from "../../utils/exportUtils";
 
 // Helper to generate explanatory reasons matching the ones in PredictionResult.jsx
 function getRowExplanation(item) {
@@ -201,334 +201,13 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
     exportExactPageToPDF();
   };
 
-  // Local print certificate utility
+  // Print official BIS IS 10500:2012 laboratory certificate
   const handlePrintReport = (item) => {
-    const isPotable = item.prediction?.toLowerCase() === "potable" || item.prediction?.toLowerCase() === "within bis limit";
-    const reportDate = item.predictedAt ? new Date(item.predictedAt).toLocaleString() : new Date().toLocaleString();
-    const { reasons, recommendation } = getRowExplanation(item);
-    
-    const printWindow = window.open("", "_blank");
-    printWindow.document.write(`
-      <html>
-        <head>
-          <title>Aqualytica Laboratory Certificate - Sample #${item.id}</title>
-          <style>
-            body { 
-              font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
-              color: #1e293b; 
-              line-height: 1.6; 
-              margin: 0;
-              padding: 40px;
-              background-color: #ffffff;
-            }
-            .certificate-container {
-              border: 12px double #0891b2;
-              padding: 40px;
-              position: relative;
-              min-height: calc(100vh - 80px);
-              display: flex;
-              flex-direction: column;
-              justify-content: space-between;
-              box-sizing: border-box;
-            }
-            .watermark {
-              position: absolute;
-              top: 50%;
-              left: 50%;
-              transform: translate(-50%, -50%);
-              opacity: 0.05;
-              width: 380px;
-              height: 380px;
-              pointer-events: none;
-              z-index: 0;
-            }
-            .header { 
-              text-align: center; 
-              border-bottom: 2px solid #e2e8f0; 
-              padding-bottom: 20px; 
-              margin-bottom: 25px; 
-              position: relative;
-              z-index: 10;
-            }
-            .header h1 { 
-              margin: 0; 
-              font-size: 26px; 
-              color: #0f172a; 
-              font-weight: 800; 
-              letter-spacing: 0.5px;
-              text-transform: uppercase;
-            }
-            .header p { 
-              margin: 6px 0 0 0; 
-              color: #0891b2; 
-              font-size: 11px; 
-              font-weight: 700; 
-              text-transform: uppercase; 
-              letter-spacing: 2px;
-            }
-            .info-grid { 
-              display: grid; 
-              grid-template-cols: 1fr 1fr; 
-              gap: 15px; 
-              margin-bottom: 25px; 
-              font-size: 12px; 
-              color: #475569;
-              position: relative;
-              z-index: 10;
-            }
-            .info-item span { font-weight: 700; color: #0f172a; }
-            .results-table { 
-              width: 100%; 
-              border-collapse: collapse; 
-              margin-bottom: 25px; 
-              position: relative;
-              z-index: 10;
-            }
-            .results-table th, .results-table td { 
-              border: 1px solid #e2e8f0; 
-              padding: 10px 12px; 
-              text-align: left; 
-              font-size: 12px; 
-            }
-            .results-table th { 
-              background-color: #f8fafc; 
-              font-weight: 700; 
-              color: #0f172a; 
-              text-transform: uppercase;
-              font-size: 10px;
-              letter-spacing: 1px;
-            }
-            .results-table tr:nth-child(even) td { background-color: #fcfdfe; }
-            
-            .badge-safe { color: #15803d; font-weight: 700; }
-            .badge-anomaly { color: #b91c1c; font-weight: 700; }
-            .badge-caution { color: #b45309; font-weight: 700; }
-
-            .verdict-row {
-              display: grid;
-              grid-template-cols: 3fr 1fr;
-              gap: 20px;
-              margin-bottom: 25px;
-              position: relative;
-              z-index: 10;
-            }
-            .verdict-box { 
-              border-radius: 16px; 
-              padding: 16px; 
-              background-color: ${isPotable ? "#f0fdf4" : "#fef2f2"}; 
-              border: 1.5px solid ${isPotable ? "#bbf7d0" : "#fecaca"}; 
-            }
-            .verdict-box h3 { 
-              margin: 0 0 8px 0; 
-              text-transform: uppercase; 
-              font-size: 14px; 
-              color: ${isPotable ? "#15803d" : "#b91c1c"}; 
-              display: flex;
-              justify-content: space-between;
-              font-weight: 850;
-            }
-            .verdict-box p { margin: 0; font-size: 11px; color: #334155; }
-            
-            .seal-box {
-              border: 3px double ${isPotable ? "#16a34a" : "#dc2626"};
-              border-radius: 12px;
-              padding: 10px;
-              display: flex;
-              flex-direction: column;
-              align-items: center;
-              justify-content: center;
-              text-align: center;
-              background-color: #ffffff;
-            }
-            .seal-title {
-              font-size: 9px;
-              font-weight: 800;
-              text-transform: uppercase;
-              color: ${isPotable ? "#16a34a" : "#dc2626"};
-              letter-spacing: 1px;
-            }
-            .seal-status {
-              font-size: 13px;
-              font-weight: 900;
-              margin-top: 4px;
-              color: ${isPotable ? "#15803d" : "#b91c1c"};
-              text-transform: uppercase;
-            }
-
-            .explanation-box { 
-              border: 1px solid #e2e8f0; 
-              border-radius: 12px; 
-              padding: 14px; 
-              margin-bottom: 25px; 
-              background-color: #f8fafc; 
-              position: relative;
-              z-index: 10;
-            }
-            .explanation-box h4 { margin: 0 0 6px 0; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #475569; }
-            .explanation-box ul { margin: 0; padding-left: 18px; font-size: 11px; color: #334155; }
-            .explanation-box li { margin-bottom: 4px; }
-            
-            .signatures { 
-              display: flex; 
-              justify-content: space-between; 
-              margin-top: 15px; 
-              border-top: 1px solid #e2e8f0; 
-              padding-top: 20px; 
-              position: relative;
-              z-index: 10;
-            }
-            .sig-line { 
-              text-align: center; 
-              width: 220px; 
-              font-size: 11px; 
-              color: #475569; 
-            }
-            .sig-title {
-              font-weight: 700;
-              color: #0f172a;
-              margin-top: 2px;
-            }
-            .signature-graphic {
-              font-family: 'Brush Script MT', cursive, sans-serif;
-              font-size: 20px;
-              color: #0891b2;
-              height: 28px;
-              margin-bottom: -3px;
-            }
-          </style>
-        </head>
-        <body>
-          <div class="certificate-container">
-            <!-- Translucent droplet watermark SVG background -->
-            <svg class="watermark" viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="1">
-              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" fill="#0891b2" />
-            </svg>
-
-            <div>
-              <div class="header">
-                <h1>Certificate of Water Analysis</h1>
-                <p>Aqualytica Operations Laboratory &bull; Classifier Node Report</p>
-              </div>
-              
-              <div class="info-grid">
-                <div class="info-item"><span>Certificate ID:</span> WQMS-2026-${item.id}</div>
-                <div class="info-item" style="text-align: right;"><span>Evaluation Date:</span> ${reportDate}</div>
-                <div class="info-item"><span>System Verification Clearances:</span> Approved Analyst</div>
-                <div class="info-item" style="text-align: right;"><span>Hardware Source:</span> Simulated IoT Node (ESP32)</div>
-              </div>
-
-              <table class="results-table">
-                <thead>
-                  <tr>
-                    <th>Water Parameter</th>
-                    <th>Measured Value</th>
-                    <th>WHO Target Threshold</th>
-                    <th>Diagnostic Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>pH Level</td>
-                    <td>${item.ph?.toFixed(2)}</td>
-                    <td>6.50 - 8.50 pH</td>
-                    <td class="${item.ph >= 6.5 && item.ph <= 8.5 ? "badge-safe" : "badge-anomaly"}">
-                      ${item.ph >= 6.5 && item.ph <= 8.5 ? "Safe / Optimal" : "Out of range"}
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Water Temperature</td>
-                    <td>${item.temperature?.toFixed(1)} &deg;C</td>
-                    <td>0.0 &deg;C - 35.0 &deg;C</td>
-                    <td class="badge-safe">Safe / Calibrated</td>
-                  </tr>
-                  <tr>
-                    <td>Turbidity Index</td>
-                    <td>${item.turbidity?.toFixed(2)} NTU</td>
-                    <td>&lt; 5.00 NTU</td>
-                    <td class="${item.turbidity < 5.0 ? "badge-safe" : "badge-anomaly"}">
-                      ${item.turbidity < 5.0 ? "Safe / Optimal" : "Clouding Alert"}
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Total Dissolved Solids (TDS)</td>
-                    <td>${item.totalDissolvedSolids?.toLocaleString()} mg/L</td>
-                    <td>&lt; 500 mg/L</td>
-                    <td class="${item.totalDissolvedSolids < 500 ? "badge-safe" : item.totalDissolvedSolids < 1000 ? "badge-caution" : "badge-anomaly"}">
-                      ${item.totalDissolvedSolids < 500 ? "Safe / Optimal" : item.totalDissolvedSolids < 1000 ? "Caution Threshold" : "Excessive Saturation"}
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Electrical Conductivity</td>
-                    <td>${item.conductivity?.toLocaleString()} &micro;S/cm</td>
-                    <td>&lt; 1,000 &micro;S/cm</td>
-                    <td class="${item.conductivity < 1000 ? "badge-safe" : "badge-anomaly"}">
-                      ${item.conductivity < 1000 ? "Safe" : "High Conductivity"}
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-
-              <div class="explanation-box">
-                <h4>Inference Diagnostics Analysis</h4>
-                <ul>
-                  ${reasons.map(r => `<li>${r}</li>`).join("")}
-                </ul>
-              </div>
-
-              <div class="verdict-row">
-                <div class="verdict-box">
-                  <h3 style="color: ${isPotable ? "#15803d" : "#b91c1c"};">
-                    Water Safety Evaluation: ${item.prediction?.toUpperCase()}
-                    <span style="font-size: 11px; opacity: 0.8; font-weight: normal; float: right;">
-                      ML Confidence: ${item.confidence}%
-                    </span>
-                  </h3>
-                  <p>${recommendation}</p>
-                </div>
-                
-                <div class="seal-box" style="border-color: ${isPotable ? "#16a34a" : "#dc2626"};">
-                  <span class="seal-title">Lab Verdict</span>
-                  <span class="seal-status">${isPotable ? "Approved" : "Caution"}</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="signatures">
-              <div class="sig-line">
-                <div class="signature-graphic">Dr. A. Sharma</div>
-                <div style="border-top: 1px solid #cbd5e1; margin-top: 5px; padding-top: 4px;">
-                  <div class="sig-title">Dr. A. Sharma</div>
-                  <div>Head of Water Quality Analytics</div>
-                </div>
-              </div>
-              <div class="sig-line">
-                <div class="signature-graphic" style="font-family: 'Courier New', monospace; font-size: 15px; font-weight: bold; color: #15803d;">
-                  ${isPotable ? "VERIFIED SAFE" : "ANOMALY REJECT"}
-                </div>
-                <div style="border-top: 1px solid #cbd5e1; margin-top: 5px; padding-top: 4px;">
-                  <div class="sig-title">Aqualytica Security Stamp</div>
-                  <div>Random Forest Validation Node</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <script>
-            window.onload = function() {
-              window.print();
-              window.onafterprint = function() {
-                window.close();
-              }
-            }
-          </script>
-        </body>
-      </html>
-    `);
-    printWindow.document.close();
+    exportWaterQualityMonitoringReport(item);
   };
 
   return (
-    <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-3xl p-6 shadow-2xl relative overflow-hidden">
+    <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-none p-6 shadow-2xl relative overflow-hidden">
       {/* Top Controls Toolbar */}
       <div className="flex flex-col gap-4 mb-6">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -544,13 +223,13 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                 setCurrentPage(1);
                 setExpandedRow(null);
               }}
-              className="w-full h-10 bg-slate-950/60 border border-slate-800 rounded-xl pl-10 pr-4 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500/50 transition-colors"
+              className="w-full h-10 bg-slate-950/60 border border-slate-800 rounded-none pl-10 pr-4 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500/50 transition-colors"
             />
           </div>
 
           {/* Quick Filter Presets & Toolbar Buttons */}
           <div className="flex items-center gap-2 flex-wrap">
-            <div className="flex items-center h-10 bg-slate-950/60 border border-slate-800/80 rounded-xl p-1 text-xs">
+            <div className="flex items-center h-10 bg-slate-950/60 border border-slate-800/80 rounded-none p-1 text-xs">
               {[
                 { label: "All", id: "all" },
                 { label: "24h", id: "24h" },
@@ -560,7 +239,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                 <button
                   key={p.id}
                   onClick={() => handleDatePreset(p.id)}
-                  className={`h-full px-3 rounded-lg font-semibold transition-all cursor-pointer flex items-center ${
+                  className={`h-full px-3 rounded-none font-semibold transition-all cursor-pointer flex items-center ${
                     datePreset === p.id
                       ? "bg-cyan-500/20 text-cyan-400 border border-cyan-500/40"
                       : "text-slate-400 hover:text-slate-200"
@@ -577,7 +256,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                 setCurrentPage(1);
                 setExpandedRow(null);
               }}
-              className={`h-10 px-3 rounded-xl border text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`h-10 px-3 rounded-none border text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                 anomaliesOnly
                   ? "bg-amber-500/20 border-amber-500/50 text-amber-300"
                   : "border-slate-800/80 hover:border-slate-700/50 hover:bg-slate-800/50 text-slate-400 hover:text-slate-200"
@@ -590,7 +269,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
 
             <button
               onClick={() => setShowAdvancedFilters(!showAdvancedFilters)}
-              className={`h-10 px-3 rounded-xl border text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
+              className={`h-10 px-3 rounded-none border text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
                 showAdvancedFilters || verdictFilter !== "all" || minConfidence > 0 || (startDate && datePreset === "custom")
                   ? "bg-cyan-500/10 border-cyan-500 text-cyan-400"
                   : "border-slate-800/80 hover:border-slate-700/50 hover:bg-slate-800/50 text-slate-400 hover:text-slate-200"
@@ -604,7 +283,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
             <button
               onClick={onRefresh}
               disabled={loading}
-              className="h-10 w-10 flex items-center justify-center rounded-xl border border-slate-800/80 hover:border-slate-700/50 hover:bg-slate-800/50 text-slate-400 hover:text-slate-200 transition-all cursor-pointer disabled:opacity-50"
+              className="h-10 w-10 flex items-center justify-center rounded-none border border-slate-800/80 hover:border-slate-700/50 hover:bg-slate-800/50 text-slate-400 hover:text-slate-200 transition-all cursor-pointer disabled:opacity-50"
               title="Refresh database records"
             >
               <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin text-cyan-400" : ""}`} />
@@ -628,7 +307,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
             exit={{ height: 0, opacity: 0 }}
             className="overflow-hidden"
           >
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 p-5 rounded-2xl bg-slate-950/40 border border-slate-850/60 mb-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 p-5 rounded-none bg-slate-950/40 border border-slate-850/60 mb-6">
               {/* Verdict Filter */}
               <div className="space-y-2">
                 <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest block">Verdict Classification</label>
@@ -639,7 +318,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                     setCurrentPage(1);
                     setExpandedRow(null);
                   }}
-                  className="w-full bg-slate-950/60 border border-slate-850 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-cyan-500/40"
+                  className="w-full bg-slate-950/60 border border-slate-850 rounded-none px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-cyan-500/40"
                 >
                   <option value="all">All Verdicts</option>
                   <option value="potable">Within BIS Limit</option>
@@ -663,7 +342,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                     setCurrentPage(1);
                     setExpandedRow(null);
                   }}
-                  className="w-full h-1 bg-slate-950 rounded-lg appearance-none cursor-pointer accent-cyan-500 mt-3"
+                  className="w-full h-1 bg-slate-950 rounded-none appearance-none cursor-pointer accent-cyan-500 mt-3"
                 />
               </div>
 
@@ -679,7 +358,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                     setCurrentPage(1);
                     setExpandedRow(null);
                   }}
-                  className="w-full bg-slate-950/60 border border-slate-850 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-cyan-500/40"
+                  className="w-full bg-slate-950/60 border border-slate-850 rounded-none px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-cyan-500/40"
                 />
               </div>
 
@@ -695,7 +374,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                     setCurrentPage(1);
                     setExpandedRow(null);
                   }}
-                  className="w-full bg-slate-950/60 border border-slate-850 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-cyan-500/40"
+                  className="w-full bg-slate-950/60 border border-slate-850 rounded-none px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-cyan-500/40"
                 />
               </div>
 
@@ -712,7 +391,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                     setCurrentPage(1);
                     setExpandedRow(null);
                   }}
-                  className="px-4 py-2 bg-slate-950/40 border border-slate-850 hover:border-slate-750 text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-slate-200 rounded-xl transition-all cursor-pointer"
+                  className="px-4 py-2 bg-slate-950/40 border border-slate-850 hover:border-slate-750 text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-slate-200 rounded-none transition-all cursor-pointer"
                 >
                   Clear Filters
                 </button>
@@ -723,7 +402,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
       </AnimatePresence>
 
       {/* Main Table wrapper */}
-      <div className="overflow-x-auto border border-slate-800/60 rounded-2xl bg-slate-950/20">
+      <div className="overflow-x-auto border border-slate-800/60 rounded-none bg-slate-950/20">
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="border-b border-slate-800 bg-slate-900/30 text-slate-400 text-xs font-bold uppercase tracking-wider">
@@ -797,7 +476,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                           <StatusBadge prediction={item.prediction} />
                           {item.isAnomaly && (
                             <span 
-                              className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-amber-950/60 text-amber-400 border border-amber-800/60 cursor-help"
+                              className="px-1.5 py-0.5 rounded-none text-[9px] font-black uppercase tracking-wider bg-amber-950/60 text-amber-400 border border-amber-800/60 cursor-help"
                               title={item.anomalyReason || "Outlier sensor reading detected"}
                             >
                               Anomaly
@@ -810,7 +489,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                       <td className="p-4 text-center" onClick={(e) => e.stopPropagation()}>
                         <button
                           onClick={() => handlePrintReport(item)}
-                          className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-455 hover:border-cyan-500/30 transition-colors cursor-pointer"
+                          className="p-2 rounded-none bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-455 hover:border-cyan-500/30 transition-colors cursor-pointer"
                           title="Print Lab Certificate PDF"
                         >
                           <Printer size={14} />
@@ -845,7 +524,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
 
                                 {/* Hardware Anomaly Alert Card if flagged */}
                                 {item.isAnomaly && (
-                                  <div className="p-3 rounded-xl bg-amber-955/40 border border-amber-850/60 text-amber-300 text-xs flex items-center gap-2.5">
+                                  <div className="p-3 rounded-none bg-amber-955/40 border border-amber-850/60 text-amber-300 text-xs flex items-center gap-2.5">
                                     <AlertTriangle size={15} className="text-amber-400 shrink-0" />
                                     <span><strong className="font-bold">Hardware Alert:</strong> {item.anomalyReason || "Sensor reading exceeded physical limits"}</span>
                                   </div>
@@ -865,11 +544,11 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                                     const numVal = parseFloat(s.val?.replace(/[^0-9.]/g, ""));
                                     const isOutside = numVal < s.min || numVal > s.max;
                                     return (
-                                      <div key={s.label} className="p-3.5 rounded-xl bg-slate-955/20 border border-slate-900/60 flex flex-col justify-between min-h-[75px]">
+                                      <div key={s.label} className="p-3.5 rounded-none bg-slate-955/20 border border-slate-900/60 flex flex-col justify-between min-h-[75px]">
                                         <span className="text-[9px] font-bold text-slate-500 uppercase tracking-wider">{s.label}</span>
                                         <div className="flex items-baseline justify-between mt-1">
                                           <span className="text-xs font-bold text-slate-205">{s.val} <span className="text-[8px] text-slate-500">{s.unit}</span></span>
-                                          <span className={`text-[8px] font-black uppercase px-1 rounded ${isOutside ? "text-red-400 bg-red-950/20" : "text-green-400 bg-green-950/20"}`}>
+                                          <span className={`text-[8px] font-black uppercase px-1 rounded-none ${isOutside ? "text-red-400 bg-red-950/20" : "text-green-400 bg-green-950/20"}`}>
                                             {isOutside ? "Out" : "Safe"}
                                           </span>
                                         </div>
@@ -880,21 +559,21 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
 
                                 {/* Explanation Panel */}
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                  <div className="p-5 rounded-2xl border border-slate-900 bg-slate-950/30 space-y-3">
+                                  <div className="p-5 rounded-none border border-slate-900 bg-slate-950/30 space-y-3">
                                     <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
                                       <Lightbulb size={11} className="text-cyan-405" /> Scientific Context & Explanation
                                     </span>
                                     <ul className="space-y-2 text-xs text-slate-400 leading-relaxed font-semibold">
                                       {reasons.map((r, i) => (
                                         <li key={i} className="flex gap-2.5 items-start">
-                                          <span className={`w-1.5 h-1.5 rounded-full shrink-0 mt-1.5 ${(item.prediction?.toLowerCase() === "potable" || item.prediction?.toLowerCase() === "within bis limit") ? "bg-green-500" : "bg-red-500"}`} />
+                                          <span className={`w-1.5 h-1.5 rounded-none shrink-0 mt-1.5 ${(item.prediction?.toLowerCase() === "potable" || item.prediction?.toLowerCase() === "within bis limit") ? "bg-green-500" : "bg-red-500"}`} />
                                           <span>{r}</span>
                                         </li>
                                       ))}
                                     </ul>
                                   </div>
 
-                                  <div className={`p-5 rounded-2xl border flex flex-col justify-between ${(item.prediction?.toLowerCase() === "potable" || item.prediction?.toLowerCase() === "within bis limit") ? "bg-green-950/10 border-green-900/30" : "bg-red-950/10 border-red-900/30"}`}>
+                                  <div className={`p-5 rounded-none border flex flex-col justify-between ${(item.prediction?.toLowerCase() === "potable" || item.prediction?.toLowerCase() === "within bis limit") ? "bg-green-950/10 border-green-900/30" : "bg-red-950/10 border-red-900/30"}`}>
                                     <div className="space-y-1.5">
                                       <span className={`text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 ${(item.prediction?.toLowerCase() === "potable" || item.prediction?.toLowerCase() === "within bis limit") ? "text-green-400" : "text-red-400"}`}>
                                         <Shield size={11} /> Corrective Recommendation
@@ -906,7 +585,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                                     <div className="flex justify-end mt-4 pt-3 border-t border-slate-900">
                                       <button
                                         onClick={() => handlePrintReport(item)}
-                                        className="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-855 border border-slate-800 text-xs font-bold text-slate-300 hover:text-cyan-455 transition-colors cursor-pointer"
+                                        className="flex items-center gap-2 px-4 py-2 rounded-none bg-slate-900 hover:bg-slate-855 border border-slate-800 text-xs font-bold text-slate-300 hover:text-cyan-455 transition-colors cursor-pointer"
                                       >
                                         <Printer size={12} />
                                         Print PDF Report
@@ -947,7 +626,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                 setExpandedRow(null);
               }}
               disabled={currentPage === 1}
-              className="p-2 rounded-lg border border-slate-850 hover:border-slate-800 hover:bg-slate-855 disabled:opacity-30 disabled:pointer-events-none text-slate-400 transition-colors"
+              className="p-2 rounded-none border border-slate-850 hover:border-slate-800 hover:bg-slate-855 disabled:opacity-30 disabled:pointer-events-none text-slate-400 transition-colors"
             >
               <ChevronLeft size={16} />
             </button>
@@ -958,7 +637,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                 setExpandedRow(null);
               }}
               disabled={currentPage === totalPages}
-              className="p-2 rounded-lg border border-slate-850 hover:border-slate-800 hover:bg-slate-855 disabled:opacity-30 disabled:pointer-events-none text-slate-400 transition-colors"
+              className="p-2 rounded-none border border-slate-850 hover:border-slate-800 hover:bg-slate-855 disabled:opacity-30 disabled:pointer-events-none text-slate-400 transition-colors"
             >
               <ChevronRight size={16} />
             </button>
@@ -970,3 +649,4 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
 };
 
 export default HistoryTable;
+

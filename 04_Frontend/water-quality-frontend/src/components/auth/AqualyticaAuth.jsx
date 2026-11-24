@@ -88,7 +88,7 @@ const AqualyticaAuth = ({ initialTab = "login", onComplete }) => {
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="w-full max-w-[480px] p-8 rounded-3xl bg-[#0c1629]/90 border border-cyan-500/30 hover:border-cyan-400 hover:shadow-[0_0_35px_rgba(6,182,212,0.35)] transition-all duration-500 text-center space-y-6 shadow-2xl backdrop-blur-xl"
+              className="w-full max-w-[480px] p-8 rounded-none bg-[#0c1629]/90 border border-cyan-500/30 hover:border-cyan-400 hover:shadow-[0_0_35px_rgba(6,182,212,0.35)] transition-all duration-500 text-center space-y-6 shadow-2xl backdrop-blur-xl"
             >
               <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center mx-auto text-emerald-400">
                 <CheckCircle2 size={32} />
@@ -101,7 +101,7 @@ const AqualyticaAuth = ({ initialTab = "login", onComplete }) => {
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#070d18] border border-slate-700/60 text-left space-y-2">
+              <div className="p-4 rounded-none bg-[#070d18] border border-slate-700/60 text-left space-y-2">
                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Session Details</span>
                 <div className="flex justify-between text-xs text-slate-300 font-semibold">
                   <span>Aqualytica Telemetry Engine</span>
@@ -112,7 +112,7 @@ const AqualyticaAuth = ({ initialTab = "login", onComplete }) => {
               <button
                 type="button"
                 onClick={() => setAuthenticatedUser(null)}
-                className="w-full py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold uppercase tracking-widest transition-all cursor-pointer flex items-center justify-center gap-2 border-none"
+                className="w-full py-3.5 rounded-none bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold uppercase tracking-widest transition-all cursor-pointer flex items-center justify-center gap-2 border-none"
               >
                 <span>Sign Out</span>
                 <ArrowRight size={14} />

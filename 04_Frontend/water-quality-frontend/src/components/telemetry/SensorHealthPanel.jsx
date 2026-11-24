@@ -93,11 +93,11 @@ function SensorHealthPanel({
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ type: "spring", stiffness: 200, damping: 20, delay: 0.1 }}
-      className="bg-slate-900/30 backdrop-blur-3xl border border-slate-800/40 rounded-3xl p-6 shadow-2xl hover:border-cyan-500/20 transition-all duration-300"
+      className="bg-slate-900/30 backdrop-blur-3xl border border-slate-800/40 rounded-none p-6 shadow-2xl hover:border-cyan-500/20 transition-all duration-300"
     >
       <div className="flex items-center justify-between mb-5">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-950/30 border border-cyan-800/30">
+          <div className="p-2.5 rounded-none bg-cyan-950/30 border border-cyan-800/30">
             <Heart className="w-5 h-5 text-cyan-400 animate-pulse" />
           </div>
           <div>
@@ -108,7 +108,7 @@ function SensorHealthPanel({
           </div>
         </div>
         {isAnomaly && (
-          <span className="flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-rose-400 bg-rose-950/40 border border-rose-800/30 px-2 py-0.5 rounded">
+          <span className="flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-rose-400 bg-rose-950/40 border border-rose-800/30 px-2 py-0.5 rounded-none">
             <AlertTriangle size={11} /> Anomaly Active
           </span>
         )}
@@ -120,11 +120,11 @@ function SensorHealthPanel({
           return (
             <div
               key={sensor.name}
-              className="flex flex-col gap-1 p-3 rounded-xl bg-slate-950/40 border border-slate-900/60 hover:border-slate-800 transition-colors"
+              className="flex flex-col gap-1 p-3 rounded-none bg-slate-950/40 border border-slate-900/60 hover:border-slate-800 transition-colors"
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className={`p-1.5 rounded-lg bg-slate-950 border border-slate-850 shrink-0 ${sensor.color}`}>
+                  <div className={`p-1.5 rounded-none bg-slate-950 border border-slate-850 shrink-0 ${sensor.color}`}>
                     <Icon size={12} />
                   </div>
                   <div>
@@ -136,8 +136,8 @@ function SensorHealthPanel({
                 <div className="flex items-center gap-2.5">
                   <span className="text-xs font-black font-mono text-slate-100">{sensor.value}</span>
                   <div className="flex items-center gap-1.5">
-                    <span className={`w-2 h-2 rounded-full ${sensor.indicatorColor} shadow-[0_0_6px_currentColor]`} />
-                    <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${sensor.statusColor}`}>
+                    <span className={`w-2 h-2 rounded-none ${sensor.indicatorColor} shadow-[0_0_6px_currentColor]`} />
+                    <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-none border ${sensor.statusColor}`}>
                       {sensor.statusText}
                     </span>
                   </div>
@@ -153,3 +153,4 @@ function SensorHealthPanel({
 }
 
 export default SensorHealthPanel;
+

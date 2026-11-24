@@ -5,7 +5,7 @@ const RecentActivity = ({ history = [] }) => {
   const items = history.slice(0, 5);
 
   return (
-    <div className="bg-slate-900/45 backdrop-blur-2xl border border-white/10 rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col justify-between h-full hover:shadow-[0_0_30px_rgba(6,182,212,0.12)] transition-all duration-300 relative overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent">
+    <div className="bg-slate-900/45 backdrop-blur-2xl border border-white/10 rounded-none p-6 sm:p-7 shadow-2xl flex flex-col justify-between h-full hover:shadow-[0_0_30px_rgba(6,182,212,0.12)] transition-all duration-300 relative overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent">
       <div>
         <div className="flex items-center justify-between mb-5">
           <h3 className="text-lg font-bold text-slate-100 flex items-center gap-2.5">
@@ -42,17 +42,17 @@ const RecentActivity = ({ history = [] }) => {
               return (
                 <div
                   key={item.id}
-                  className="flex items-center justify-between p-3.5 sm:p-4 rounded-2xl bg-slate-950/40 border border-slate-850 hover:border-slate-800 transition-all duration-200"
+                  className="flex items-center justify-between p-3.5 sm:p-4 rounded-none bg-slate-950/40 border border-slate-850 hover:border-slate-800 transition-all duration-200"
                 >
                   <div className="flex items-center gap-3.5">
-                    <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${isPotable ? "bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.5)]" : "bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.5)]"}`} />
+                    <span className={`w-2.5 h-2.5 rounded-none shrink-0 ${isPotable ? "bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.5)]" : "bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.5)]"}`} />
                     <div>
                       <div className="flex items-center gap-2">
                         <p className="text-sm font-bold text-slate-200">
                           {item.prediction}
                         </p>
                         {item.isAnomaly && (
-                          <span className="text-[9px] px-1.5 py-0.5 rounded bg-amber-950/60 border border-amber-800/60 text-amber-400 font-bold uppercase">
+                          <span className="text-[9px] px-1.5 py-0.5 rounded-none bg-amber-950/60 border border-amber-800/60 text-amber-400 font-bold uppercase">
                             Anomaly
                           </span>
                         )}
@@ -82,3 +82,4 @@ const RecentActivity = ({ history = [] }) => {
 };
 
 export default RecentActivity;
+

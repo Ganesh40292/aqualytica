@@ -535,3 +535,4 @@ export default function AnimatedBackground({ telemetry }) {
 }
 
 export { AnimatedBackground as ThreeDBackground };
+

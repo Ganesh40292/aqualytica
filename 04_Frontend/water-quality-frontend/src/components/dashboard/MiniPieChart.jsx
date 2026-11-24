@@ -10,7 +10,7 @@ const MiniPieChart = ({ statistics }) => {
   const isEmpty = (statistics.potableCount || 0) === 0 && (statistics.notPotableCount || 0) === 0;
 
   return (
-    <div className="bg-slate-900/45 backdrop-blur-2xl border border-white/10 rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col h-full justify-between hover:border-cyan-400/30 transition-all duration-300 relative overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent">
+    <div className="bg-slate-900/45 backdrop-blur-2xl border border-white/10 rounded-none p-5 sm:p-6 shadow-2xl flex flex-col h-full justify-between hover:border-cyan-400/30 transition-all duration-300 relative overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent">
       <div className="flex items-center justify-between mb-2">
         <h3 className="text-lg font-bold text-slate-100 flex items-center gap-2">
           <BarChart3 className="w-5 h-5 text-cyan-400" />
@@ -41,7 +41,7 @@ const MiniPieChart = ({ statistics }) => {
                 contentStyle={{
                   background: "#0f172a",
                   borderColor: "#1e293b",
-                  borderRadius: "12px",
+                  borderRadius: "0px",
                   color: "#f8fafc"
                 }}
               />
@@ -53,11 +53,11 @@ const MiniPieChart = ({ statistics }) => {
       {!isEmpty && (
         <div className="flex justify-around text-xs font-semibold text-slate-400 mt-2 border-t border-slate-800/50 pt-3">
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-green-500" />
+            <span className="w-2.5 h-2.5 rounded-none bg-green-500" />
             <span>Within BIS: {statistics.potableCount}</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-red-500" />
+            <span className="w-2.5 h-2.5 rounded-none bg-red-500" />
             <span>Above BIS: {statistics.notPotableCount}</span>
           </div>
         </div>
@@ -67,3 +67,4 @@ const MiniPieChart = ({ statistics }) => {
 };
 
 export default MiniPieChart;
+

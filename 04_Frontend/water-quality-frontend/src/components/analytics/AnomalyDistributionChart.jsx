@@ -17,7 +17,7 @@ const AnomalyDistributionChart = ({ history = [] }) => {
   const isEmpty = history.length === 0;
 
   return (
-    <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-2xl p-6 shadow-xl flex flex-col h-[340px]">
+    <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-none p-6 shadow-xl flex flex-col h-[340px]">
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-base font-bold text-slate-100 flex items-center gap-2">
@@ -83,3 +83,4 @@ const AnomalyDistributionChart = ({ history = [] }) => {
 };
 
 export default AnomalyDistributionChart;
+

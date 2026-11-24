@@ -2,10 +2,13 @@ import { useState, useEffect } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { Bell, User } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useSimulation } from "../../context/SimulationContext";
+import HardwareHeartbeatHUD from "./HardwareHeartbeatHUD";
 
 const Navbar = () => {
   const location = useLocation();
   const [showNotifications, setShowNotifications] = useState(false);
+  const { isSimulating, activePreset, returnToLiveHardware } = useSimulation();
 
   // Dynamic Page Titles Mapper
   const getPageTitle = (path) => {
@@ -104,12 +107,34 @@ const Navbar = () => {
 
       {/* Interactive Toolbars */}
       <div className="flex items-center gap-4">
+        {/* Hardware Heartbeat HUD */}
+        <HardwareHeartbeatHUD />
+
+        {/* Simulation / Live Mode Indicator Pill in Navbar */}
+        {isSimulating ? (
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-none bg-amber-950/70 border border-amber-500/50 text-amber-300 text-xs font-bold shadow-[0_0_15px_rgba(245,158,11,0.25)]">
+            <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
+            <span className="uppercase tracking-wider">Sim: {activePreset?.name?.split(" ")[0] || "Active"}</span>
+            <button
+              onClick={returnToLiveHardware}
+              className="ml-1 text-[11px] font-black uppercase text-emerald-400 hover:text-emerald-300 underline underline-offset-2 cursor-pointer"
+              title="Return to real-time ESP32 hardware telemetry"
+            >
+              Live
+            </button>
+          </div>
+        ) : (
+          <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-none bg-slate-900/60 border border-slate-800 text-slate-300 text-xs font-medium">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="text-emerald-400 font-bold uppercase tracking-wider text-[11px]">Hardware Live</span>
+          </div>
+        )}
         
         {/* Interactive Notifications Bell */}
         <div className="relative">
           <button 
             onClick={() => setShowNotifications(!showNotifications)}
-            className="p-3 rounded-xl bg-slate-900/40 hover:bg-slate-900 border border-slate-850 hover:border-slate-800 text-slate-400 hover:text-slate-200 transition-all cursor-pointer relative"
+            className="p-3 rounded-none bg-slate-900/40 hover:bg-slate-900 border border-slate-850 hover:border-slate-800 text-slate-400 hover:text-slate-200 transition-all cursor-pointer relative"
           >
             <Bell className="w-6 h-6" />
             {unreadCount > 0 && (
@@ -125,7 +150,7 @@ const Navbar = () => {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 10, scale: 0.95 }}
                 transition={{ duration: 0.15 }}
-                className="absolute right-0 mt-3 w-80 bg-slate-900/95 backdrop-blur-2xl border border-slate-800 rounded-2xl p-4 shadow-[0_10px_30px_rgba(0,0,0,0.5)] z-50 space-y-3"
+                className="absolute right-0 mt-3 w-80 bg-slate-900/95 backdrop-blur-2xl border border-slate-800 rounded-none p-4 shadow-[0_10px_30px_rgba(0,0,0,0.5)] z-50 space-y-3"
               >
                 <div className="flex justify-between items-center border-b border-slate-850 pb-2">
                   <h4 className="text-xs font-black uppercase tracking-wider text-slate-355">System Notifications</h4>
@@ -133,7 +158,7 @@ const Navbar = () => {
                     {unreadCount > 0 && (
                       <button 
                         onClick={markAllRead} 
-                        className="text-[9px] font-black uppercase text-cyan-400 hover:text-cyan-305 cursor-pointer bg-slate-950/40 px-2 py-0.5 rounded border border-slate-850"
+                        className="text-[9px] font-black uppercase text-cyan-400 hover:text-cyan-305 cursor-pointer bg-slate-950/40 px-2 py-0.5 rounded-none border border-slate-850"
                       >
                         Read All
                       </button>
@@ -156,7 +181,7 @@ const Navbar = () => {
                       <div 
                         key={alert.id} 
                         onClick={() => toggleRead(alert.id)}
-                        className={`flex gap-3 p-2.5 rounded-xl border transition-all cursor-pointer ${
+                        className={`flex gap-3 p-2.5 rounded-none border transition-all cursor-pointer ${
                           alert.read 
                             ? "bg-slate-955/20 border-slate-900/40 hover:border-slate-850/60" 
                             : "bg-slate-900/50 border-slate-800 hover:border-slate-750"
@@ -182,7 +207,7 @@ const Navbar = () => {
         {/* User Profile Navigation Trigger */}
         <Link 
           to="/profile"
-          className="p-3 rounded-xl bg-slate-900/40 hover:bg-slate-900 border border-slate-850 hover:border-slate-800 text-slate-400 hover:text-cyan-400 transition-all cursor-pointer"
+          className="p-3 rounded-none bg-slate-900/40 hover:bg-slate-900 border border-slate-850 hover:border-slate-800 text-slate-400 hover:text-cyan-400 transition-all cursor-pointer"
           title="User Profile"
         >
           <User className="w-6 h-6" />

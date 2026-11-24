@@ -38,7 +38,7 @@ const WaterQualityScoreGauge = ({ ph = 7.2, turbidity = 0.8, tds = 180, temp = 2
   const strokeDashoffset = circumference - (wqs / 100) * circumference;
 
   return (
-    <div className="bg-slate-900/45 backdrop-blur-2xl border border-white/10 rounded-3xl p-6 shadow-2xl flex flex-col items-center justify-between min-h-[354px] hover:border-cyan-400/30 transition-all duration-300 relative group overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent">
+    <div className="bg-slate-900/60 backdrop-blur-2xl border border-white/10 rounded-none p-6 shadow-2xl flex flex-col items-center justify-between h-full min-h-[380px] hover:border-cyan-400/30 transition-all duration-300 relative group overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent">
       {/* Design accents */}
       <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-cyan-500/10 to-transparent" />
       
@@ -104,13 +104,13 @@ const WaterQualityScoreGauge = ({ ph = 7.2, turbidity = 0.8, tds = 180, temp = 2
       {/* Parameter Breakdown Checklist */}
       <div className="w-full grid grid-cols-2 gap-3 mt-4">
         {/* pH check */}
-        <div className="flex items-center gap-2 p-2 rounded-xl bg-slate-950/40 border border-slate-800/60 justify-start">
+        <div className="flex items-center gap-2 p-2 rounded-none bg-slate-950/40 border border-slate-800/60 justify-start">
           {phScore >= 80 ? (
-            <div className="w-4 h-4 rounded-full bg-emerald-950/30 border border-emerald-800/40 flex items-center justify-center shrink-0">
+            <div className="w-4 h-4 rounded-none bg-emerald-950/30 border border-emerald-800/40 flex items-center justify-center shrink-0">
               <Check className="w-2.5 h-2.5 text-emerald-400" />
             </div>
           ) : (
-            <div className="w-4 h-4 rounded-full bg-amber-950/30 border border-amber-800/40 flex items-center justify-center shrink-0">
+            <div className="w-4 h-4 rounded-none bg-amber-950/30 border border-amber-800/40 flex items-center justify-center shrink-0">
               <AlertTriangle className="w-2.5 h-2.5 text-amber-500" />
             </div>
           )}
@@ -118,13 +118,13 @@ const WaterQualityScoreGauge = ({ ph = 7.2, turbidity = 0.8, tds = 180, temp = 2
         </div>
 
         {/* Turbidity check */}
-        <div className="flex items-center gap-2 p-2 rounded-xl bg-slate-950/40 border border-slate-800/60 justify-start">
+        <div className="flex items-center gap-2 p-2 rounded-none bg-slate-950/40 border border-slate-800/60 justify-start">
           {turbScore >= 80 ? (
-            <div className="w-4 h-4 rounded-full bg-emerald-950/30 border border-emerald-800/40 flex items-center justify-center shrink-0">
+            <div className="w-4 h-4 rounded-none bg-emerald-950/30 border border-emerald-800/40 flex items-center justify-center shrink-0">
               <Check className="w-2.5 h-2.5 text-emerald-400" />
             </div>
           ) : (
-            <div className="w-4 h-4 rounded-full bg-amber-950/30 border border-amber-800/40 flex items-center justify-center shrink-0">
+            <div className="w-4 h-4 rounded-none bg-amber-950/30 border border-amber-800/40 flex items-center justify-center shrink-0">
               <AlertTriangle className="w-2.5 h-2.5 text-amber-500" />
             </div>
           )}
@@ -132,13 +132,13 @@ const WaterQualityScoreGauge = ({ ph = 7.2, turbidity = 0.8, tds = 180, temp = 2
         </div>
 
         {/* TDS check */}
-        <div className="flex items-center gap-2 p-2 rounded-xl bg-slate-950/40 border border-slate-800/60 justify-start">
+        <div className="flex items-center gap-2 p-2 rounded-none bg-slate-950/40 border border-slate-800/60 justify-start">
           {tdsScore >= 80 ? (
-            <div className="w-4 h-4 rounded-full bg-emerald-950/30 border border-emerald-800/40 flex items-center justify-center shrink-0">
+            <div className="w-4 h-4 rounded-none bg-emerald-950/30 border border-emerald-800/40 flex items-center justify-center shrink-0">
               <Check className="w-2.5 h-2.5 text-emerald-400" />
             </div>
           ) : (
-            <div className="w-4 h-4 rounded-full bg-amber-950/30 border border-amber-800/40 flex items-center justify-center shrink-0">
+            <div className="w-4 h-4 rounded-none bg-amber-950/30 border border-amber-800/40 flex items-center justify-center shrink-0">
               <AlertTriangle className="w-2.5 h-2.5 text-amber-500" />
             </div>
           )}
@@ -146,13 +146,13 @@ const WaterQualityScoreGauge = ({ ph = 7.2, turbidity = 0.8, tds = 180, temp = 2
         </div>
 
         {/* Temp check */}
-        <div className="flex items-center gap-2 p-2 rounded-xl bg-slate-950/40 border border-slate-800/60 justify-start">
+        <div className="flex items-center gap-2 p-2 rounded-none bg-slate-950/40 border border-slate-800/60 justify-start">
           {tempScore >= 80 ? (
-            <div className="w-4 h-4 rounded-full bg-emerald-950/30 border border-emerald-800/40 flex items-center justify-center shrink-0">
+            <div className="w-4 h-4 rounded-none bg-emerald-950/30 border border-emerald-800/40 flex items-center justify-center shrink-0">
               <Check className="w-2.5 h-2.5 text-emerald-400" />
             </div>
           ) : (
-            <div className="w-4 h-4 rounded-full bg-amber-950/30 border border-amber-800/40 flex items-center justify-center shrink-0">
+            <div className="w-4 h-4 rounded-none bg-amber-950/30 border border-amber-800/40 flex items-center justify-center shrink-0">
               <AlertTriangle className="w-2.5 h-2.5 text-amber-500" />
             </div>
           )}
@@ -164,3 +164,4 @@ const WaterQualityScoreGauge = ({ ph = 7.2, turbidity = 0.8, tds = 180, temp = 2
 };
 
 export default WaterQualityScoreGauge;
+

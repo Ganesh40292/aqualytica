@@ -4,6 +4,8 @@ import LoadingSpinner from "../../components/common/LoadingSpinner";
 import BisIntroSection from "../../components/bis/BisIntroSection";
 import BisTimelineFlowchart from "../../components/bis/BisTimelineFlowchart";
 import BisInteractiveTable from "../../components/bis/BisInteractiveTable";
+import WhatIfSimulator from "../../components/bis/WhatIfSimulator";
+import BrownsWqiCalculatorPanel from "../../components/bis/BrownsWqiCalculatorPanel";
 import BisConclusionSection from "../../components/bis/BisConclusionSection";
 
 import { getRecentHistory } from "../../services/historyService";
@@ -85,7 +87,7 @@ const BisStandards = () => {
     <PageWrapper className="space-y-12 sm:space-y-16 max-w-6xl mx-auto pb-16">
       {/* ═══ 1) "BIS WATER QUALITY STANDARDS" HEADING (CENTER ALIGNED) ═══ */}
       <header className="text-center max-w-4xl mx-auto space-y-4 pt-4 sm:pt-6">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-950/60 border border-cyan-800/60 text-cyan-400 text-xs sm:text-sm font-black uppercase tracking-wider shadow-[0_0_12px_rgba(6,182,212,0.15)]">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-none bg-cyan-950/60 border border-cyan-800/60 text-cyan-400 text-xs sm:text-sm font-black uppercase tracking-wider shadow-[0_0_12px_rgba(6,182,212,0.15)]">
           <ShieldCheck className="w-4 h-4 text-cyan-400" />
           National Drinking Water Specification
         </div>
@@ -103,13 +105,13 @@ const BisStandards = () => {
           <button
             onClick={handleManualRefresh}
             disabled={refreshing}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-cyan-500/40 bg-gradient-to-r from-cyan-600/30 to-teal-600/30 hover:from-cyan-600/50 hover:to-teal-600/50 text-cyan-200 text-xs sm:text-sm font-black uppercase tracking-wider shadow-[0_0_15px_rgba(6,182,212,0.15)] transition-all cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-none border border-cyan-500/40 bg-gradient-to-r from-cyan-600/30 to-teal-600/30 hover:from-cyan-600/50 hover:to-teal-600/50 text-cyan-200 text-xs sm:text-sm font-black uppercase tracking-wider shadow-[0_0_15px_rgba(6,182,212,0.15)] transition-all cursor-pointer disabled:opacity-50"
           >
             <RefreshCw className={`w-4 h-4 text-cyan-400 ${refreshing ? "animate-spin" : ""}`} />
             <span>{refreshing ? "Syncing Sensors..." : "Sync Sensor Telemetry"}</span>
           </button>
           {latestRecord?.createdAt && (
-            <span className="text-xs sm:text-sm text-slate-400 font-mono bg-slate-900/80 px-3.5 py-2 rounded-xl border border-slate-800">
+            <span className="text-xs sm:text-sm text-slate-400 font-mono bg-slate-900/80 px-3.5 py-2 rounded-none border border-slate-800">
               Last Persisted Record: {new Date(latestRecord.createdAt).toLocaleTimeString()}
             </span>
           )}
@@ -125,10 +127,17 @@ const BisStandards = () => {
       {/* ═══ 4) BIS VALUES TABLE OF 5 PARAMETERS (WITH DROPDOWNS & YEAR AT TOP) ═══ */}
       <BisInteractiveTable latestRecord={latestRecord} />
 
-      {/* ═══ 5) CONCLUSION ═══ */}
+      {/* ═══ 5) WHAT-IF WATER QUALITY SCENARIO SIMULATOR ═══ */}
+      <WhatIfSimulator initialTelemetry={latestRecord} />
+
+      {/* ═══ 6) BROWN'S WATER QUALITY INDEX (WQI) MATHEMATICAL ENGINE ═══ */}
+      <BrownsWqiCalculatorPanel latestTelemetry={latestRecord} />
+
+      {/* ═══ 7) CONCLUSION ═══ */}
       <BisConclusionSection />
     </PageWrapper>
   );
 };
 
 export default BisStandards;
+

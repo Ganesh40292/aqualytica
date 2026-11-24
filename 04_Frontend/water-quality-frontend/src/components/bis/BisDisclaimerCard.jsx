@@ -7,11 +7,11 @@ import { BIS_STANDARD_META } from "../../constants/bisStandardsConfig";
  */
 const BisDisclaimerCard = () => {
   return (
-    <div className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-5 relative overflow-hidden">
+    <div className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-none p-6 sm:p-7 shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-5 relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent" />
 
       <div className="flex items-start gap-4">
-        <div className="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 text-cyan-400 shadow-md shrink-0 mt-0.5">
+        <div className="p-3 rounded-none bg-slate-950/80 border border-slate-800 text-cyan-400 shadow-md shrink-0 mt-0.5">
           <Award className="w-6 h-6" />
         </div>
         <div className="space-y-1.5">
@@ -40,7 +40,7 @@ const BisDisclaimerCard = () => {
         href={BIS_STANDARD_META.officialUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-600/30 to-teal-600/30 hover:from-cyan-600/50 hover:to-teal-600/50 text-cyan-200 border border-cyan-500/40 text-xs font-black uppercase tracking-wider transition-all duration-300 shrink-0 self-start sm:self-auto shadow-[0_0_15px_rgba(6,182,212,0.15)]"
+        className="inline-flex items-center gap-2 px-5 py-3 rounded-none bg-gradient-to-r from-cyan-600/30 to-teal-600/30 hover:from-cyan-600/50 hover:to-teal-600/50 text-cyan-200 border border-cyan-500/40 text-xs font-black uppercase tracking-wider transition-all duration-300 shrink-0 self-start sm:self-auto shadow-[0_0_15px_rgba(6,182,212,0.15)]"
       >
         <span>View on Official BIS Portal</span>
         <ExternalLink className="w-4 h-4" />

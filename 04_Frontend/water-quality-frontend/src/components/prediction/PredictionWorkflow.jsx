@@ -45,10 +45,10 @@ function PredictionWorkflow({ isActive, onComplete }) {
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.95 }}
-      className="mt-8 rounded-2xl p-6 bg-slate-900/40 backdrop-blur-xl border border-slate-800/60 shadow-2xl"
+      className="mt-8 rounded-none p-6 bg-slate-900/40 backdrop-blur-xl border border-slate-800/60 shadow-2xl"
     >
       <div className="flex items-center gap-3 mb-5">
-        <div className="p-2 rounded-xl bg-cyan-950/30 border border-cyan-800/30">
+        <div className="p-2 rounded-none bg-cyan-950/30 border border-cyan-800/30">
           <Loader2 className="w-5 h-5 text-cyan-400 animate-spin" />
         </div>
         <div>
@@ -62,12 +62,12 @@ function PredictionWorkflow({ isActive, onComplete }) {
       </div>
 
       {/* Progress Bar */}
-      <div className="h-1.5 w-full bg-slate-950 border border-slate-800/80 rounded-full overflow-hidden mb-6">
+      <div className="h-1.5 w-full bg-slate-950 border border-slate-800/80 rounded-none overflow-hidden mb-6">
         <motion.div
           initial={{ width: 0 }}
           animate={{ width: `${progress}%` }}
           transition={{ duration: 0.3, ease: "easeOut" }}
-          className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-teal-400"
+          className="h-full rounded-none bg-gradient-to-r from-cyan-500 to-teal-400"
         />
       </div>
 
@@ -87,7 +87,7 @@ function PredictionWorkflow({ isActive, onComplete }) {
                 x: 0,
               }}
               transition={{ delay: index * 0.05, duration: 0.2 }}
-              className={`flex items-center gap-3.5 px-4 py-2.5 rounded-xl transition-all duration-300 ${
+              className={`flex items-center gap-3.5 px-4 py-2.5 rounded-none transition-all duration-300 ${
                 isCurrent
                   ? "bg-cyan-950/20 border border-cyan-800/30"
                   : isCompleted
@@ -148,3 +148,4 @@ function PredictionWorkflow({ isActive, onComplete }) {
 }
 
 export default PredictionWorkflow;
+

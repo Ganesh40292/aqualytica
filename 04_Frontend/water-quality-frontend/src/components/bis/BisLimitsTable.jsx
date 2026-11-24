@@ -64,12 +64,12 @@ const BisLimitsTable = () => {
   ];
 
   return (
-    <section className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden">
+    <section className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-none p-6 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent" />
 
       {/* Table Header */}
       <div className="flex items-center gap-3.5">
-        <div className="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 text-cyan-400 shadow-md">
+        <div className="p-3 rounded-none bg-slate-950/80 border border-slate-800 text-cyan-400 shadow-md">
           <Table className="w-6 h-6" />
         </div>
         <div>
@@ -83,7 +83,7 @@ const BisLimitsTable = () => {
       </div>
 
       {/* Table */}
-      <div className="overflow-x-auto rounded-2xl border border-slate-800/80 shadow-inner">
+      <div className="overflow-x-auto rounded-none border border-slate-800/80 shadow-inner">
         <table className="w-full text-left text-xs sm:text-sm border-collapse">
           <thead>
             <tr className="bg-slate-950/80 border-b border-slate-800 text-slate-300 font-bold uppercase tracking-wider text-xs">
@@ -100,7 +100,7 @@ const BisLimitsTable = () => {
               <tr key={idx} className="hover:bg-slate-800/40 transition-colors">
                 <td className="py-4 px-5 font-black text-white text-sm">{row.parameter}</td>
                 <td className="py-4 px-4">
-                  <span className="font-mono text-xs font-bold bg-slate-950/80 px-2 py-1 rounded-lg text-cyan-300 border border-cyan-900/40">
+                  <span className="font-mono text-xs font-bold bg-slate-950/80 px-2 py-1 rounded-none text-cyan-300 border border-cyan-900/40">
                     {row.pin}
                   </span>
                 </td>

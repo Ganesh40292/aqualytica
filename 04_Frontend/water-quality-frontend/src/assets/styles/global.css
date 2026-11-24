@@ -2,6 +2,36 @@
 
 @import "tailwindcss";
 
+/* ==============================================================================
+   AQUALYTICA SCADA LABORATORY THEME: CRISP POINTY CORNERS (ZERO BORDER RADIUS)
+   Applies across the entire project as per user specification.
+   ============================================================================== */
+@theme {
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+}
+
+/* Universal Pointy Card & Panel Corners */
+[class*="rounded-3xl"],
+[class*="rounded-2xl"],
+[class*="rounded-xl"],
+[class*="rounded-lg"],
+[class*="rounded-md"],
+.glass-panel {
+  border-radius: 0px !important;
+}
+
+/* Preserve circular LED indicators, spinners, and status dot badges */
+[class*="rounded-full"] {
+  border-radius: 9999px !important;
+}
+
 /* Global Reset & Base Styling */
 * {
   margin: 0;

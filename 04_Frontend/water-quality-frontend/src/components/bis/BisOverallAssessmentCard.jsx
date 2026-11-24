@@ -52,11 +52,11 @@ const BisOverallAssessmentCard = ({ assessment }) => {
   const IconComponent = style.icon;
 
   return (
-    <div className={`rounded-3xl border ${style.card} overflow-hidden space-y-4`}>
+    <div className={`rounded-none border ${style.card} overflow-hidden space-y-4`}>
       {/* Header Row */}
       <div className={`p-5 sm:p-6 ${style.headerBg} border-b border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3`}>
         <div className="flex items-center gap-3.5">
-          <div className="p-2.5 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-md shrink-0">
+          <div className="p-2.5 rounded-none bg-slate-900/80 border border-slate-800 shadow-md shrink-0">
             <IconComponent className={`w-6 h-6 ${style.iconColor}`} />
           </div>
           <div>
@@ -69,7 +69,7 @@ const BisOverallAssessmentCard = ({ assessment }) => {
           </div>
         </div>
 
-        <span className={`px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider border ${style.badge} self-start sm:self-auto`}>
+        <span className={`px-3 py-1 rounded-none text-xs font-black uppercase tracking-wider border ${style.badge} self-start sm:self-auto`}>
           {style.badgeText}
         </span>
       </div>
@@ -86,7 +86,7 @@ const BisOverallAssessmentCard = ({ assessment }) => {
               {violations.map((v, i) => (
                 <div
                   key={i}
-                  className={`p-3.5 rounded-2xl border text-xs font-medium space-y-1.5 ${
+                  className={`p-3.5 rounded-none border text-xs font-medium space-y-1.5 ${
                     v.severity === "danger"
                       ? "bg-red-950/30 border-red-800/50 text-red-200"
                       : "bg-amber-950/30 border-amber-800/50 text-amber-200"
@@ -94,7 +94,7 @@ const BisOverallAssessmentCard = ({ assessment }) => {
                 >
                   <div className="flex justify-between items-center font-bold">
                     <span className="text-white">{v.parameter}</span>
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-slate-900/80 border border-current font-bold uppercase">
+                    <span className="text-[10px] px-2 py-0.5 rounded-none bg-slate-900/80 border border-current font-bold uppercase">
                       {v.severity === "danger" ? "Breach" : "Permissible"}
                     </span>
                   </div>
@@ -112,7 +112,7 @@ const BisOverallAssessmentCard = ({ assessment }) => {
 
         {/* Missing Sensor Data Notice */}
         {hasMissing && (
-          <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400 flex items-center gap-2">
+          <div className="p-3 rounded-none bg-slate-950/60 border border-slate-800 text-xs text-slate-400 flex items-center gap-2">
             <AlertCircle className="w-4 h-4 text-cyan-400 shrink-0" />
             <span>
               <strong className="text-slate-200">Awaiting telemetry for:</strong> {missingList.join(", ")}. Complete assessment updates automatically when valid readings arrive.

@@ -26,15 +26,15 @@ function DashboardCard({
         animate: { opacity: 1, y: 0 }
       }}
       whileHover={{ y: -6, transition: { duration: 0.2 } }}
-      className={`bg-slate-900/45 backdrop-blur-2xl rounded-3xl p-5 sm:p-6 shadow-2xl border border-white/10 transition-all duration-300 relative overflow-hidden group min-h-[165px] sm:min-h-[180px] flex flex-col items-center justify-center text-center ${currentGlow} before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent`}
+      className={`h-full bg-slate-900/60 backdrop-blur-2xl rounded-none p-5 sm:p-6 shadow-2xl border border-white/10 transition-all duration-300 relative overflow-hidden group min-h-[165px] sm:min-h-[175px] flex flex-col items-center justify-center text-center ${currentGlow} before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent`}
     >
       {/* Background radial accent glow on hover */}
-      <div className="absolute -inset-px bg-gradient-to-r from-transparent via-cyan-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl pointer-events-none" />
+      <div className="absolute -inset-px bg-gradient-to-r from-transparent via-cyan-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-none pointer-events-none" />
 
       {/* Centered Column Layout */}
       <div className="flex flex-col items-center justify-center space-y-3 relative z-10 w-full">
         {/* Icon (Centered top) */}
-        <div className={`p-3 rounded-2xl bg-slate-950/80 border border-white/10 group-hover:scale-105 transition-transform duration-300 shadow-lg shrink-0 ${color}`}>
+        <div className={`p-3 rounded-none bg-slate-950/80 border border-white/10 group-hover:scale-105 transition-transform duration-300 shadow-lg shrink-0 ${color}`}>
           {icon}
         </div>
 
@@ -55,3 +55,4 @@ function DashboardCard({
 }
 
 export default DashboardCard;
+

@@ -141,7 +141,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
 
       {/* Header Logo - Enlarged font */}
       <div className="p-6 flex items-center gap-4.5 border-b border-slate-855 min-h-[96px] justify-start relative z-10">
-        <div className="relative w-11 h-11 flex items-center justify-center shrink-0 rounded-2xl overflow-hidden bg-slate-950 border border-slate-850 shadow-[0_0_15px_-3px_rgba(6,182,212,0.15)]">
+        <div className="relative w-11 h-11 flex items-center justify-center shrink-0 rounded-none overflow-hidden bg-slate-950 border border-slate-850 shadow-[0_0_15px_-3px_rgba(6,182,212,0.15)]">
           <img src="/logo.png" alt="Aqualytica Logo" className="w-full h-full object-cover" />
         </div>
 
@@ -167,7 +167,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
 
       {/* Middle Part: Live clock time and date - Enlarged font */}
       {!collapsed && (
-        <div className="mx-5 mt-6 p-5 rounded-2xl bg-slate-950/40 border border-slate-850 flex flex-col items-center justify-center text-center shadow-inner relative overflow-hidden z-10">
+        <div className="mx-5 mt-6 p-5 rounded-none bg-slate-950/40 border border-slate-850 flex flex-col items-center justify-center text-center shadow-inner relative overflow-hidden z-10">
           <div className="absolute top-0 left-0 w-full h-[1.5px] bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent" />
           <span className="text-xl font-black text-slate-100 tracking-tight leading-none">
             {time || "00:00:00 AM"}
@@ -197,7 +197,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
               to={link.path}
               onMouseEnter={() => setHoveredPath(link.path)}
               className={({ isActive }) =>
-                `flex items-center justify-between px-5 py-4 rounded-2xl transition-all duration-200 relative group font-black text-base mb-4 border cursor-pointer ${
+                `flex items-center justify-between px-5 py-4 rounded-none transition-all duration-200 relative group font-black text-base mb-4 border cursor-pointer ${
                   isActive
                     ? "text-cyan-400 bg-slate-955/80 border-cyan-800/30 shadow-[inset_0_0_12px_rgba(6,182,212,0.05)] shadow-[0_4px_15px_rgba(0,0,0,0.2)]"
                     : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/40 border-transparent bg-slate-950/10"
@@ -209,7 +209,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
                 {hoveredPath === link.path && !isActive && (
                   <motion.div
                     layoutId="hoverHighlight"
-                    className="absolute inset-0 bg-slate-855/40 border border-slate-800/30 rounded-2xl z-0"
+                    className="absolute inset-0 bg-slate-855/40 border border-slate-800/30 rounded-none z-0"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
@@ -237,7 +237,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
 
               {/* Link Badges */}
               {!collapsed && badge && (
-                <span className={`text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-wider z-10 relative ${
+                <span className={`text-[10px] font-black px-2 py-0.5 rounded-none uppercase tracking-wider z-10 relative ${
                   badge === "LIVE" 
                     ? "bg-emerald-950/50 border border-emerald-800/40 text-emerald-400 animate-pulse" 
                     : "bg-cyan-950/50 border border-cyan-800/40 text-cyan-400"
@@ -257,9 +257,9 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
 
               {/* Collapsed Tooltip */}
               {collapsed && (
-                <div className="absolute left-26 scale-0 group-hover:scale-100 opacity-0 group-hover:opacity-100 transition-all duration-200 bg-slate-900 border border-slate-800 text-slate-200 text-sm font-semibold rounded-xl px-3.5 py-2.5 shadow-2xl pointer-events-none whitespace-nowrap z-50">
+                <div className="absolute left-26 scale-0 group-hover:scale-100 opacity-0 group-hover:opacity-100 transition-all duration-200 bg-slate-900 border border-slate-800 text-slate-200 text-sm font-semibold rounded-none px-3.5 py-2.5 shadow-2xl pointer-events-none whitespace-nowrap z-50">
                   {link.label}
-                  {badge && <span className="ml-2.5 text-[9px] bg-cyan-955 px-1.5 py-0.5 border border-cyan-800/40 text-cyan-400 rounded">{badge}</span>}
+                  {badge && <span className="ml-2.5 text-[9px] bg-cyan-955 px-1.5 py-0.5 border border-cyan-800/40 text-cyan-400 rounded-none">{badge}</span>}
                 </div>
               )}
             </NavLink>
@@ -269,7 +269,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
 
       {/* Bottom Part: Real-time System Integration statuses panel - Larger text */}
       {!collapsed && (
-        <div className="mx-5 mb-5 p-4.5 rounded-2xl bg-slate-955/20 border border-slate-850 space-y-3.5 relative overflow-hidden z-10">
+        <div className="mx-5 mb-5 p-4.5 rounded-none bg-slate-955/20 border border-slate-850 space-y-3.5 relative overflow-hidden z-10">
           <div className="flex items-center gap-2 border-b border-slate-850 pb-2.5">
             <Server className="w-4 h-4 text-cyan-400" />
             <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">System Integration</span>
@@ -301,7 +301,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
 
       {/* User profile section - Larger text */}
       <div className="p-5 border-t border-slate-850 bg-slate-950/20 relative z-10">
-        <div className={`flex items-center gap-3.5 p-3 rounded-2xl border border-transparent ${collapsed ? "justify-center" : "bg-slate-950/30 border-slate-850"}`}>
+        <div className={`flex items-center gap-3.5 p-3 rounded-none border border-transparent ${collapsed ? "justify-center" : "bg-slate-950/30 border-slate-850"}`}>
           {/* Avatar core */}
           <Link to="/profile" className="relative w-10 h-10 rounded-full p-[2px] bg-gradient-to-tr from-cyan-500 to-teal-400 shrink-0 shadow-[0_0_8px_rgba(6,182,212,0.15)] block">
             <div className="w-full h-full rounded-full bg-slate-900 flex items-center justify-center border border-slate-955">
@@ -328,7 +328,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
           {!collapsed && (
             <button
               onClick={handleLogout}
-              className="p-2 rounded-lg hover:bg-slate-900 text-slate-500 hover:text-red-400 transition-colors cursor-pointer"
+              className="p-2 rounded-none hover:bg-slate-900 text-slate-500 hover:text-red-400 transition-colors cursor-pointer"
               title="Log Out Access"
             >
               <LogOut size={16} />

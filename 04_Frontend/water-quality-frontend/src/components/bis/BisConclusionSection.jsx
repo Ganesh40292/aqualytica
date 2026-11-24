@@ -7,12 +7,12 @@ import { BIS_STANDARD_META } from "../../constants/bisStandardsConfig";
  */
 const BisConclusionSection = () => {
   return (
-    <section className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-8 relative overflow-hidden">
+    <section className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-none p-6 sm:p-10 shadow-2xl space-y-8 relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent" />
 
       {/* Section Header */}
       <div className="flex items-center gap-3.5">
-        <div className="p-3.5 rounded-2xl bg-cyan-950/60 border border-cyan-800/60 text-cyan-400 shadow-md">
+        <div className="p-3.5 rounded-none bg-cyan-950/60 border border-cyan-800/60 text-cyan-400 shadow-md">
           <Award className="w-6 h-6" />
         </div>
         <div>
@@ -28,7 +28,7 @@ const BisConclusionSection = () => {
       {/* 3 Clear Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         {/* Card 1 */}
-        <div className="p-5 sm:p-6 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2.5">
+        <div className="p-5 sm:p-6 rounded-none bg-slate-950/60 border border-slate-800 space-y-2.5">
           <div className="flex items-center gap-2 text-cyan-300 font-bold text-xs sm:text-sm">
             <CheckCircle2 className="w-4 h-4 text-cyan-400" />
             <span>Statutory Benchmark</span>
@@ -43,7 +43,7 @@ const BisConclusionSection = () => {
         </div>
 
         {/* Card 2 */}
-        <div className="p-5 sm:p-6 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2.5">
+        <div className="p-5 sm:p-6 rounded-none bg-slate-950/60 border border-slate-800 space-y-2.5">
           <div className="flex items-center gap-2 text-cyan-300 font-bold text-xs sm:text-sm">
             <CheckCircle2 className="w-4 h-4 text-cyan-400" />
             <span>Continuous Early Warning</span>
@@ -58,7 +58,7 @@ const BisConclusionSection = () => {
         </div>
 
         {/* Card 3 */}
-        <div className="p-5 sm:p-6 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2.5">
+        <div className="p-5 sm:p-6 rounded-none bg-slate-950/60 border border-slate-800 space-y-2.5">
           <div className="flex items-center gap-2 text-amber-300 font-bold text-xs sm:text-sm">
             <ShieldAlert className="w-4 h-4 text-amber-400" />
             <span>Technical Accuracy</span>
@@ -74,7 +74,7 @@ const BisConclusionSection = () => {
       </div>
 
       {/* Official Citation and Link */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-slate-950/80 border border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 rounded-none bg-slate-950/80 border border-slate-800">
         <div className="space-y-0.5">
           <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
             OFFICIAL GOVERNMENT DOCUMENTATION
@@ -88,7 +88,7 @@ const BisConclusionSection = () => {
           href={BIS_STANDARD_META.officialUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600/30 to-teal-600/30 hover:from-cyan-600/50 hover:to-teal-600/50 text-cyan-200 border border-cyan-500/40 text-xs font-bold uppercase tracking-wider transition-all duration-300 shrink-0 self-start sm:self-auto shadow-[0_0_15px_rgba(6,182,212,0.15)]"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-none bg-gradient-to-r from-cyan-600/30 to-teal-600/30 hover:from-cyan-600/50 hover:to-teal-600/50 text-cyan-200 border border-cyan-500/40 text-xs font-bold uppercase tracking-wider transition-all duration-300 shrink-0 self-start sm:self-auto shadow-[0_0_15px_rgba(6,182,212,0.15)]"
         >
           <span>View on Official BIS Portal</span>
           <ExternalLink className="w-3.5 h-3.5" />

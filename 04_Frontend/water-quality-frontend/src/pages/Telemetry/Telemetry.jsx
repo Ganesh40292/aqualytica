@@ -9,6 +9,9 @@ import { useToast } from "../../context/ToastContext";
 import ESP32StatusPanel from "../../components/telemetry/ESP32StatusPanel";
 import SensorHealthPanel from "../../components/telemetry/SensorHealthPanel";
 import TelemetryDataStreamParticles from "../../components/telemetry/TelemetryDataStreamParticles";
+import RealtimeSensorOscilloscope from "../../components/telemetry/RealtimeSensorOscilloscope";
+import HardwareHealthMatrix from "../../components/telemetry/HardwareHealthMatrix";
+import SensorCalibrationHUD from "../../components/telemetry/SensorCalibrationHUD";
 import ExportButton from "../../components/common/ExportButton";
 import { exportExactPageToPDF } from "../../utils/exportUtils";
 import GlassmorphicTooltip from "../../components/analytics/GlassmorphicTooltip";
@@ -30,6 +33,7 @@ const Telemetry = () => {
   const [secondsAgo, setSecondsAgo] = useState(0);
   const [loading, setLoading] = useState(true);
   const [isTesting, setIsTesting] = useState(false);
+  const [activeTelemetryTab, setActiveTelemetryTab] = useState("oscilloscope"); // 'oscilloscope', 'matrix', 'calibration', 'waveforms'
 
   const fetchTelemetry = useCallback(async () => {
     try {
@@ -148,7 +152,7 @@ const Telemetry = () => {
       : "N/A";
 
     return (
-      <div className="bg-slate-900/30 backdrop-blur-3xl border border-slate-800/40 rounded-3xl p-6 shadow-2xl flex flex-col justify-between hover:border-cyan-500/20 transition-all duration-300 min-h-[270px]">
+      <div className="bg-slate-900/30 backdrop-blur-3xl border border-slate-800/40 rounded-none p-6 shadow-2xl flex flex-col justify-between hover:border-cyan-500/20 transition-all duration-300 min-h-[270px]">
         <div>
           <div className="flex justify-between items-start mb-2">
             <div>
@@ -157,7 +161,7 @@ const Telemetry = () => {
                 <p className="text-[10px] font-mono text-slate-500 mt-0.5">{formula}</p>
               )}
             </div>
-            <span className={`text-xs font-black px-2.5 py-1 rounded-lg tracking-wider ${color.badge}`}>
+            <span className={`text-xs font-black px-2.5 py-1 rounded-none tracking-wider ${color.badge}`}>
               {latestVal} <span className="normal-case font-semibold">{unit}</span>
             </span>
           </div>
@@ -269,7 +273,7 @@ const Telemetry = () => {
             type="button"
             onClick={handleTriggerHardwareTest}
             disabled={isTesting}
-            className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 border border-emerald-400/40 text-slate-100 text-xs font-black uppercase tracking-wider transition-all duration-300 cursor-pointer shadow-[0_4px_20px_rgba(16,185,129,0.2)] flex items-center gap-2 disabled:opacity-50"
+            className="px-4 py-2 rounded-none bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 border border-emerald-400/40 text-slate-100 text-xs font-black uppercase tracking-wider transition-all duration-300 cursor-pointer shadow-[0_4px_20px_rgba(16,185,129,0.2)] flex items-center gap-2 disabled:opacity-50"
             title="Trigger real-time acquisition from ESP32"
           >
             <Cpu className={`w-4 h-4 text-emerald-200 ${isTesting ? "animate-spin" : "animate-pulse"}`} />
@@ -278,14 +282,14 @@ const Telemetry = () => {
 
           {/* Node Heartbeat Indicator */}
           <div
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-bold shadow-sm relative overflow-hidden ${
+            className={`flex items-center gap-2 px-3.5 py-2 rounded-none border text-xs font-bold shadow-sm relative overflow-hidden ${
               activeESP32Data?.connected
                 ? "bg-slate-900/60 border-slate-800 text-slate-300"
                 : "bg-amber-950/20 border-amber-800/40 text-amber-300"
             }`}
           >
             <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent" />
-            <span className={`w-2 h-2 rounded-full ${activeESP32Data?.connected ? "bg-cyan-400 shadow-[0_0_8px_#22d3ee] animate-pulse" : "bg-amber-400"}`} />
+            <span className={`w-2 h-2 rounded-none ${activeESP32Data?.connected ? "bg-cyan-400 shadow-[0_0_8px_#22d3ee] animate-pulse" : "bg-amber-400"}`} />
             <span className="truncate">{activeESP32Data?.connected ? "STREAM ACTIVE" : "STANDBY"}</span>
             <span className="text-slate-500 font-medium text-[11px]">| {secondsAgo === 0 ? "Just now" : `${secondsAgo}s ago`}</span>
           </div>
@@ -296,14 +300,14 @@ const Telemetry = () => {
 
       {/* 5-Parameter Live Telemetry Hero Strip */}
       {recentData && (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 items-stretch">
           {/* pH */}
-          <div className="p-4 rounded-2xl bg-slate-900/40 border border-slate-800/60 hover:border-cyan-500/30 transition-all space-y-1">
+          <div className="p-4 rounded-none bg-slate-900/40 border border-slate-800/60 hover:border-cyan-500/30 transition-all flex flex-col justify-between h-full min-h-[115px]">
             <div className="flex items-center justify-between text-slate-400">
               <span className="text-xs font-bold">pH Level</span>
               <Activity className="w-4 h-4 text-cyan-400" />
             </div>
-            <div className="text-2xl font-black text-slate-100 font-mono">
+            <div className="text-2xl font-black text-slate-100 font-mono my-1">
               {recentData.ph !== null && recentData.ph !== undefined ? Number(recentData.ph).toFixed(2) : "N/A"}
             </div>
             <div className="text-[10px] text-slate-500 flex justify-between">
@@ -315,12 +319,12 @@ const Telemetry = () => {
           </div>
 
           {/* Temperature */}
-          <div className="p-4 rounded-2xl bg-slate-900/40 border border-slate-800/60 hover:border-rose-500/30 transition-all space-y-1">
+          <div className="p-4 rounded-none bg-slate-900/40 border border-slate-800/60 hover:border-rose-500/30 transition-all flex flex-col justify-between h-full min-h-[115px]">
             <div className="flex items-center justify-between text-slate-400">
               <span className="text-xs font-bold">Temperature</span>
               <Thermometer className="w-4 h-4 text-rose-400" />
             </div>
-            <div className="text-2xl font-black text-slate-100 font-mono">
+            <div className="text-2xl font-black text-slate-100 font-mono my-1">
               {recentData.temperature !== null && recentData.temperature !== undefined
                 ? `${Number(recentData.temperature).toFixed(1)}°C`
                 : "N/A"}
@@ -332,12 +336,12 @@ const Telemetry = () => {
           </div>
 
           {/* Turbidity */}
-          <div className="p-4 rounded-2xl bg-slate-900/40 border border-slate-800/60 hover:border-teal-500/30 transition-all space-y-1">
+          <div className="p-4 rounded-none bg-slate-900/40 border border-slate-800/60 hover:border-teal-500/30 transition-all flex flex-col justify-between h-full min-h-[115px]">
             <div className="flex items-center justify-between text-slate-400">
               <span className="text-xs font-bold">Turbidity</span>
               <Wind className="w-4 h-4 text-teal-400" />
             </div>
-            <div className="text-2xl font-black text-slate-100 font-mono">
+            <div className="text-2xl font-black text-slate-100 font-mono my-1">
               {recentData.turbidity !== null && recentData.turbidity !== undefined
                 ? `${Number(recentData.turbidity).toFixed(2)}`
                 : "N/A"}{" "}
@@ -352,12 +356,12 @@ const Telemetry = () => {
           </div>
 
           {/* TDS */}
-          <div className="p-4 rounded-2xl bg-slate-900/40 border border-slate-800/60 hover:border-blue-500/30 transition-all space-y-1">
+          <div className="p-4 rounded-none bg-slate-900/40 border border-slate-800/60 hover:border-blue-500/30 transition-all flex flex-col justify-between h-full min-h-[115px]">
             <div className="flex items-center justify-between text-slate-400">
               <span className="text-xs font-bold">Dissolved Solids</span>
               <Layers className="w-4 h-4 text-blue-400" />
             </div>
-            <div className="text-2xl font-black text-slate-100 font-mono">
+            <div className="text-2xl font-black text-slate-100 font-mono my-1">
               {recentData.totalDissolvedSolids !== null && recentData.totalDissolvedSolids !== undefined
                 ? Number(recentData.totalDissolvedSolids).toFixed(1)
                 : "N/A"}{" "}
@@ -372,12 +376,12 @@ const Telemetry = () => {
           </div>
 
           {/* Conductivity (Calculated) */}
-          <div className="p-4 rounded-2xl bg-slate-900/40 border border-emerald-500/30 hover:border-emerald-500/50 transition-all space-y-1">
+          <div className="p-4 rounded-none bg-slate-900/40 border border-emerald-500/30 hover:border-emerald-500/50 transition-all flex flex-col justify-between h-full min-h-[115px]">
             <div className="flex items-center justify-between text-slate-400">
               <span className="text-xs font-bold text-emerald-300">Conductivity</span>
               <Zap className="w-4 h-4 text-emerald-400" />
             </div>
-            <div className="text-2xl font-black text-emerald-400 font-mono">
+            <div className="text-2xl font-black text-emerald-400 font-mono my-1">
               {recentData.conductivity !== null && recentData.conductivity !== undefined
                 ? Number(recentData.conductivity).toFixed(1)
                 : "N/A"}{" "}
@@ -411,42 +415,120 @@ const Telemetry = () => {
       {/* IoT Intake Stream Particle Animation */}
       <TelemetryDataStreamParticles />
 
-      {/* Real-Time Parametric Waveforms */}
-      <div className="border-t border-slate-800/60 pt-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
-          <div>
-            <h3 className="text-sm font-black text-slate-300 uppercase tracking-widest">
-              Real-Time Parametric Waveforms
-            </h3>
-            <p className="text-[11px] text-slate-500 mt-0.5">
-              Chronological sensor metric series streamed directly from physical ESP32 telemetry packets
-            </p>
-          </div>
-          <span className="text-xs font-mono text-cyan-400 bg-cyan-950/40 border border-cyan-800/40 px-3 py-1 rounded-xl self-start sm:self-auto">
-            {historyData.length} Live Data Points
-          </span>
+      {/* Streamlined Engineering Deck Tab Switcher (eliminates vertical HUD stacking) */}
+      <div className="border border-slate-800 bg-slate-900/60 backdrop-blur-xl p-2 flex flex-wrap items-center justify-between gap-3 rounded-none">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            onClick={() => setActiveTelemetryTab("oscilloscope")}
+            className={`px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer rounded-none border ${
+              activeTelemetryTab === "oscilloscope"
+                ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/50 shadow-[0_0_12px_rgba(6,182,212,0.2)]"
+                : "bg-slate-950/40 text-slate-400 border-transparent hover:text-slate-200 hover:border-slate-800"
+            }`}
+          >
+            <Activity size={14} className={activeTelemetryTab === "oscilloscope" ? "text-cyan-400" : "text-slate-400"} />
+            <span>Multi-Channel Oscilloscope</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTelemetryTab("matrix")}
+            className={`px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer rounded-none border ${
+              activeTelemetryTab === "matrix"
+                ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/50 shadow-[0_0_12px_rgba(6,182,212,0.2)]"
+                : "bg-slate-950/40 text-slate-400 border-transparent hover:text-slate-200 hover:border-slate-800"
+            }`}
+          >
+            <Cpu size={14} className={activeTelemetryTab === "matrix" ? "text-cyan-400" : "text-slate-400"} />
+            <span>Hardware Diagnostics Matrix</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTelemetryTab("calibration")}
+            className={`px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer rounded-none border ${
+              activeTelemetryTab === "calibration"
+                ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/50 shadow-[0_0_12px_rgba(6,182,212,0.2)]"
+                : "bg-slate-950/40 text-slate-400 border-transparent hover:text-slate-200 hover:border-slate-800"
+            }`}
+          >
+            <Zap size={14} className={activeTelemetryTab === "calibration" ? "text-cyan-400" : "text-slate-400"} />
+            <span>Sensor Calibration & Math</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTelemetryTab("waveforms")}
+            className={`px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer rounded-none border ${
+              activeTelemetryTab === "waveforms"
+                ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/50 shadow-[0_0_12px_rgba(6,182,212,0.2)]"
+                : "bg-slate-950/40 text-slate-400 border-transparent hover:text-slate-200 hover:border-slate-800"
+            }`}
+          >
+            <Layers size={14} className={activeTelemetryTab === "waveforms" ? "text-cyan-400" : "text-slate-400"} />
+            <span>5-Parametric Waveforms</span>
+          </button>
         </div>
 
-        {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6">
-            <SkeletonCard className="h-[280px]" />
-            <SkeletonCard className="h-[280px]" />
-            <SkeletonCard className="h-[280px]" />
-            <SkeletonCard className="h-[280px]" />
-            <SkeletonCard className="h-[280px]" />
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6">
-            {chartConfigs.map((cfg) => (
-              <div key={cfg.key}>
-                {renderParamChart(cfg.title, cfg.key, cfg.color, cfg.unit, cfg.domain, cfg.formula)}
-              </div>
-            ))}
-          </div>
-        )}
+        <span className="text-[11px] font-mono text-cyan-400 hidden lg:inline-block pr-2">
+          Engineering Telemetry Deck
+        </span>
       </div>
+
+      {/* Dynamic Tab Panes */}
+      {activeTelemetryTab === "oscilloscope" && (
+        <div className="animate-in fade-in duration-300">
+          <RealtimeSensorOscilloscope telemetryStream={historyData} />
+        </div>
+      )}
+
+      {activeTelemetryTab === "matrix" && (
+        <div className="animate-in fade-in duration-300">
+          <HardwareHealthMatrix latestRecord={recentData} isSimulating={false} />
+        </div>
+      )}
+
+      {activeTelemetryTab === "calibration" && (
+        <div className="animate-in fade-in duration-300">
+          <SensorCalibrationHUD />
+        </div>
+      )}
+
+      {activeTelemetryTab === "waveforms" && (
+        <div className="animate-in fade-in duration-300 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 className="text-sm font-black text-slate-300 uppercase tracking-widest">
+                Real-Time Parametric Waveforms
+              </h3>
+              <p className="text-[11px] text-slate-500 mt-0.5">
+                Chronological sensor metric series streamed directly from physical ESP32 telemetry packets
+              </p>
+            </div>
+            <span className="text-xs font-mono text-cyan-400 bg-cyan-950/40 border border-cyan-800/40 px-3 py-1 rounded-none self-start sm:self-auto">
+              {historyData.length} Live Data Points
+            </span>
+          </div>
+
+          {loading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6">
+              <SkeletonCard className="h-[280px]" />
+              <SkeletonCard className="h-[280px]" />
+              <SkeletonCard className="h-[280px]" />
+              <SkeletonCard className="h-[280px]" />
+              <SkeletonCard className="h-[280px]" />
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6">
+              {chartConfigs.map((cfg) => (
+                <div key={cfg.key}>
+                  {renderParamChart(cfg.title, cfg.key, cfg.color, cfg.unit, cfg.domain, cfg.formula)}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </PageWrapper>
   );
 };
 
 export default Telemetry;
+

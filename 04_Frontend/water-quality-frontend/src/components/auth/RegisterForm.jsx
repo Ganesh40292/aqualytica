@@ -52,7 +52,7 @@ const RegisterForm = ({ onSwitchToLogin, onRegisterSuccess }) => {
   };
 
   const inputClass = (hasError) =>
-    `w-full bg-[#060b16] border-2 ${hasError ? "border-red-500" : "border-slate-700 hover:border-cyan-500/60 focus:border-cyan-400"} rounded-xl text-white placeholder-slate-500 focus:outline-none transition-all shadow-inner font-medium relative z-0`;
+    `w-full bg-[#060b16] border-2 ${hasError ? "border-red-500" : "border-slate-700 hover:border-cyan-500/60 focus:border-cyan-400"} rounded-none text-white placeholder-slate-500 focus:outline-none transition-all shadow-inner font-medium relative z-0`;
 
   const termsContent = (
     <div className="space-y-4 text-slate-300 text-sm leading-relaxed">
@@ -187,7 +187,7 @@ const RegisterForm = ({ onSwitchToLogin, onRegisterSuccess }) => {
             <input
               {...register("terms")}
               type="checkbox"
-              className="w-4.5 h-4.5 rounded accent-cyan-500 bg-[#060b16] border-slate-700 cursor-pointer shrink-0"
+              className="w-4.5 h-4.5 rounded-none accent-cyan-500 bg-[#060b16] border-slate-700 cursor-pointer shrink-0"
             />
             <span className="text-xs font-medium text-slate-200 select-none leading-relaxed">
               I agree to the{" "}
@@ -219,7 +219,7 @@ const RegisterForm = ({ onSwitchToLogin, onRegisterSuccess }) => {
             type="submit"
             disabled={isSubmittingState || !isTermsAccepted}
             style={{ height: "52px", fontSize: "16px", opacity: isTermsAccepted ? 1 : 0.5 }}
-            className={`w-full rounded-xl font-bold uppercase tracking-wider shadow-lg transition-all flex items-center justify-center border ${
+            className={`w-full rounded-none font-bold uppercase tracking-wider shadow-lg transition-all flex items-center justify-center border ${
               isTermsAccepted 
                 ? "bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-400 text-white border-cyan-400/30 shadow-cyan-600/25 hover:shadow-cyan-500/40 cursor-pointer" 
                 : "bg-slate-800 border-slate-700 cursor-not-allowed text-slate-500"
@@ -267,7 +267,7 @@ const RegisterForm = ({ onSwitchToLogin, onRegisterSuccess }) => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-[#0b1424] rounded-2xl p-8 max-w-lg w-full max-h-[85vh] overflow-y-auto border border-cyan-500/30 shadow-[0_0_50px_rgba(0,0,0,0.9)] relative text-left"
+              className="bg-[#0b1424] rounded-none p-8 max-w-lg w-full max-h-[85vh] overflow-y-auto border border-cyan-500/30 shadow-[0_0_50px_rgba(0,0,0,0.9)] relative text-left"
             >
               <button
                 type="button"
@@ -288,7 +288,7 @@ const RegisterForm = ({ onSwitchToLogin, onRegisterSuccess }) => {
               <button
                 type="button"
                 onClick={() => setModalType(null)}
-                className="w-full py-3.5 bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl font-bold uppercase tracking-wider shadow-md cursor-pointer border-none text-center transition-colors"
+                className="w-full py-3.5 bg-cyan-600 hover:bg-cyan-500 text-white rounded-none font-bold uppercase tracking-wider shadow-md cursor-pointer border-none text-center transition-colors"
               >
                 Close & Return
               </button>

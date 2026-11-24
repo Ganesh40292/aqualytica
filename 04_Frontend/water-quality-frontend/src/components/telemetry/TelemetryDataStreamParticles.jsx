@@ -92,7 +92,7 @@ const TelemetryDataStreamParticles = () => {
   }, []);
 
   return (
-    <div className="relative w-full h-[100px] bg-slate-950/20 border border-slate-900/40 rounded-2xl overflow-hidden shadow-inner flex items-center justify-between px-6 select-none my-6">
+    <div className="relative w-full h-[100px] bg-slate-950/20 border border-slate-900/40 rounded-none overflow-hidden shadow-inner flex items-center justify-between px-6 select-none my-6">
       {/* Background overlay */}
       <div className="absolute inset-0 bg-gradient-to-r from-cyan-950/5 via-transparent to-teal-950/5 pointer-events-none" />
       
@@ -117,3 +117,4 @@ const TelemetryDataStreamParticles = () => {
 };
 
 export default TelemetryDataStreamParticles;
+

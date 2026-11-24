@@ -11,7 +11,7 @@ const SkeletonCard = ({ className = "h-48" }) => {
         duration: 1.2,
         ease: "easeInOut"
       }}
-      className={`w-full rounded-2xl bg-slate-900 border border-slate-800/80 relative overflow-hidden ${className}`}
+      className={`w-full rounded-none bg-slate-900 border border-slate-800/80 relative overflow-hidden ${className}`}
     >
       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-slate-800/10 to-transparent -translate-x-full animate-[shimmer_2s_infinite]" />
     </motion.div>
@@ -19,3 +19,4 @@ const SkeletonCard = ({ className = "h-48" }) => {
 };
 
 export default SkeletonCard;
+

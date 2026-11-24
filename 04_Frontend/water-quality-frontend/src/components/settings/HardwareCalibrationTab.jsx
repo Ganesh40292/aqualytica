@@ -60,14 +60,14 @@ const HardwareCalibrationTab = () => {
   };
 
   return (
-    <div className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden">
+    <div className="bg-slate-900/40 backdrop-blur-2xl border border-slate-800/60 rounded-none p-6 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent" />
 
       {/* Overview Banner */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded-lg bg-cyan-950/50 text-cyan-400 border border-cyan-800/50">
+            <span className="p-1.5 rounded-none bg-cyan-950/50 text-cyan-400 border border-cyan-800/50">
               <Cpu className="w-4 h-4" />
             </span>
             <span className="text-xs font-black uppercase tracking-widest text-cyan-400">
@@ -85,14 +85,14 @@ const HardwareCalibrationTab = () => {
         <div className="flex items-center gap-2.5 self-start sm:self-auto shrink-0">
           <button
             onClick={handleResetDefaults}
-            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-700/80 bg-slate-850 hover:bg-slate-800 text-slate-300 text-xs font-bold transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-4 py-2.5 rounded-none border border-slate-700/80 bg-slate-850 hover:bg-slate-800 text-slate-300 text-xs font-bold transition-colors cursor-pointer"
           >
             <RotateCcw className="w-4 h-4 text-slate-400" />
             <span>Reset Defaults</span>
           </button>
           <button
             onClick={handleSave}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 text-white text-xs font-black uppercase tracking-wider shadow-[0_0_20px_rgba(6,182,212,0.25)] transition-all cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-none bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 text-white text-xs font-black uppercase tracking-wider shadow-[0_0_20px_rgba(6,182,212,0.25)] transition-all cursor-pointer"
           >
             <CheckCircle2 className="w-4 h-4" />
             <span>Save Offsets</span>
@@ -103,15 +103,15 @@ const HardwareCalibrationTab = () => {
       {/* Grid of Hardware Sensor Parameters (2x2 Equal Heights) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Card 1: pH Sensor Calibration */}
-        <div className="bg-slate-950/60 backdrop-blur-xl border border-slate-800/80 border-t-4 border-t-cyan-500 rounded-2xl p-6 shadow-xl space-y-4 flex flex-col justify-between">
+        <div className="bg-slate-950/60 backdrop-blur-xl border border-slate-800/80 border-t-4 border-t-cyan-500 rounded-none p-6 shadow-xl space-y-4 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <div>
-              <span className="text-xs font-mono font-bold uppercase bg-cyan-950/60 text-cyan-400 border border-cyan-800/60 px-2.5 py-0.5 rounded-md">
+              <span className="text-xs font-mono font-bold uppercase bg-cyan-950/60 text-cyan-400 border border-cyan-800/60 px-2.5 py-0.5 rounded-none">
                 GPIO 34 • ADC1_CH6
               </span>
               <h4 className="text-base sm:text-lg font-black text-white mt-1.5">Analog pH Probe Sensor</h4>
             </div>
-            <span className="text-xs font-mono font-bold text-slate-400 bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-800">
+            <span className="text-xs font-mono font-bold text-slate-400 bg-slate-900 px-2.5 py-1 rounded-none border border-slate-800">
               Linear Slope
             </span>
           </div>
@@ -125,7 +125,7 @@ const HardwareCalibrationTab = () => {
                 type="text"
                 value={phSlope}
                 onChange={(e) => setPhSlope(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-mono font-bold text-cyan-300 focus:outline-none focus:border-cyan-500"
+                className="w-full px-3.5 py-2.5 rounded-none bg-slate-900/90 border border-slate-700/80 text-xs font-mono font-bold text-cyan-300 focus:outline-none focus:border-cyan-500"
               />
               <span className="text-[11px] text-slate-400 mt-1 block">Formula: pH = (m × ADC) + c</span>
             </div>
@@ -138,7 +138,7 @@ const HardwareCalibrationTab = () => {
                 type="text"
                 value={phIntercept}
                 onChange={(e) => setPhIntercept(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-mono font-bold text-cyan-300 focus:outline-none focus:border-cyan-500"
+                className="w-full px-3.5 py-2.5 rounded-none bg-slate-900/90 border border-slate-700/80 text-xs font-mono font-bold text-cyan-300 focus:outline-none focus:border-cyan-500"
               />
             </div>
 
@@ -150,7 +150,7 @@ const HardwareCalibrationTab = () => {
                 type="number"
                 value={phSamples}
                 onChange={(e) => setPhSamples(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-mono font-bold text-cyan-300 focus:outline-none focus:border-cyan-500"
+                className="w-full px-3.5 py-2.5 rounded-none bg-slate-900/90 border border-slate-700/80 text-xs font-mono font-bold text-cyan-300 focus:outline-none focus:border-cyan-500"
               />
               <span className="text-[11px] text-slate-400 mt-1 block">50 continuous ADC samples averaged per telemetry packet</span>
             </div>
@@ -158,15 +158,15 @@ const HardwareCalibrationTab = () => {
         </div>
 
         {/* Card 2: Turbidity Optical Sensor */}
-        <div className="bg-slate-950/60 backdrop-blur-xl border border-slate-800/80 border-t-4 border-t-teal-500 rounded-2xl p-6 shadow-xl space-y-4 flex flex-col justify-between">
+        <div className="bg-slate-950/60 backdrop-blur-xl border border-slate-800/80 border-t-4 border-t-teal-500 rounded-none p-6 shadow-xl space-y-4 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <div>
-              <span className="text-xs font-mono font-bold uppercase bg-teal-950/60 text-teal-400 border border-teal-800/60 px-2.5 py-0.5 rounded-md">
+              <span className="text-xs font-mono font-bold uppercase bg-teal-950/60 text-teal-400 border border-teal-800/60 px-2.5 py-0.5 rounded-none">
                 GPIO 35 • ADC1_CH7
               </span>
               <h4 className="text-base sm:text-lg font-black text-white mt-1.5">Optical Turbidity Sensor</h4>
             </div>
-            <span className="text-xs font-mono font-bold text-slate-400 bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-800">
+            <span className="text-xs font-mono font-bold text-slate-400 bg-slate-900 px-2.5 py-1 rounded-none border border-slate-800">
               Piecewise Map
             </span>
           </div>
@@ -180,7 +180,7 @@ const HardwareCalibrationTab = () => {
                 type="number"
                 value={turbSamples}
                 onChange={(e) => setTurbSamples(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-mono font-bold text-teal-300 focus:outline-none focus:border-teal-500"
+                className="w-full px-3.5 py-2.5 rounded-none bg-slate-900/90 border border-slate-700/80 text-xs font-mono font-bold text-teal-300 focus:outline-none focus:border-teal-500"
               />
             </div>
 
@@ -192,12 +192,12 @@ const HardwareCalibrationTab = () => {
                 type="number"
                 value={turbTrim}
                 onChange={(e) => setTurbTrim(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-mono font-bold text-teal-300 focus:outline-none focus:border-teal-500"
+                className="w-full px-3.5 py-2.5 rounded-none bg-slate-900/90 border border-slate-700/80 text-xs font-mono font-bold text-teal-300 focus:outline-none focus:border-teal-500"
               />
               <span className="text-[11px] text-slate-400 mt-1 block">Discards lowest 8 and highest 8 readings; averages remaining 25</span>
             </div>
 
-            <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-xs text-slate-300 font-mono">
+            <div className="p-3 rounded-none bg-slate-900/80 border border-slate-800 text-xs text-slate-300 font-mono">
               <span className="font-bold text-teal-400 block mb-1">Piecewise Calibration Anchors:</span>
               <span>2.0, 5.0, 10.0, 20.0, 75.0, 200.0 NTU</span>
             </div>
@@ -205,15 +205,15 @@ const HardwareCalibrationTab = () => {
         </div>
 
         {/* Card 3: TDS Sensor & Thermal Compensation */}
-        <div className="bg-slate-950/60 backdrop-blur-xl border border-slate-800/80 border-t-4 border-t-blue-500 rounded-2xl p-6 shadow-xl space-y-4 flex flex-col justify-between">
+        <div className="bg-slate-950/60 backdrop-blur-xl border border-slate-800/80 border-t-4 border-t-blue-500 rounded-none p-6 shadow-xl space-y-4 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <div>
-              <span className="text-xs font-mono font-bold uppercase bg-blue-950/60 text-blue-400 border border-blue-800/60 px-2.5 py-0.5 rounded-md">
+              <span className="text-xs font-mono font-bold uppercase bg-blue-950/60 text-blue-400 border border-blue-800/60 px-2.5 py-0.5 rounded-none">
                 GPIO 32 • ADC1_CH4
               </span>
               <h4 className="text-base sm:text-lg font-black text-white mt-1.5">Analog TDS Probe Sensor</h4>
             </div>
-            <span className="text-xs font-mono font-bold text-slate-400 bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-800">
+            <span className="text-xs font-mono font-bold text-slate-400 bg-slate-900 px-2.5 py-1 rounded-none border border-slate-800">
               Thermal Comp
             </span>
           </div>
@@ -228,7 +228,7 @@ const HardwareCalibrationTab = () => {
                   type="text"
                   value={tdsTempCoeff}
                   onChange={(e) => setTdsTempCoeff(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-mono font-bold text-blue-300 focus:outline-none focus:border-blue-500"
+                  className="w-full px-3.5 py-2.5 rounded-none bg-slate-900/90 border border-slate-700/80 text-xs font-mono font-bold text-blue-300 focus:outline-none focus:border-blue-500"
                 />
                 <span className="text-xs font-bold text-slate-400 font-mono">%/°C</span>
               </div>
@@ -243,7 +243,7 @@ const HardwareCalibrationTab = () => {
                 type="number"
                 value={tdsSaturationAdc}
                 onChange={(e) => setTdsSaturationAdc(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-mono font-bold text-blue-300 focus:outline-none focus:border-blue-500"
+                className="w-full px-3.5 py-2.5 rounded-none bg-slate-900/90 border border-slate-700/80 text-xs font-mono font-bold text-blue-300 focus:outline-none focus:border-blue-500"
               />
               <span className="text-[11px] text-slate-400 mt-1 block">Protects hardware from short-circuits (Flags saturation at &gt;= 2789 ADC)</span>
             </div>
@@ -251,21 +251,21 @@ const HardwareCalibrationTab = () => {
         </div>
 
         {/* Card 4: Temperature Sensor & Sampling Cadence */}
-        <div className="bg-slate-950/60 backdrop-blur-xl border border-slate-800/80 border-t-4 border-t-rose-500 rounded-2xl p-6 shadow-xl space-y-4 flex flex-col justify-between">
+        <div className="bg-slate-950/60 backdrop-blur-xl border border-slate-800/80 border-t-4 border-t-rose-500 rounded-none p-6 shadow-xl space-y-4 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <div>
-              <span className="text-xs font-mono font-bold uppercase bg-rose-950/60 text-rose-400 border border-rose-800/60 px-2.5 py-0.5 rounded-md">
+              <span className="text-xs font-mono font-bold uppercase bg-rose-950/60 text-rose-400 border border-rose-800/60 px-2.5 py-0.5 rounded-none">
                 GPIO 4 • OneWire
               </span>
               <h4 className="text-base sm:text-lg font-black text-white mt-1.5">DS18B20 Digital Temperature</h4>
             </div>
-            <span className="text-xs font-mono font-bold text-slate-400 bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-800">
+            <span className="text-xs font-mono font-bold text-slate-400 bg-slate-900 px-2.5 py-1 rounded-none border border-slate-800">
               12-Bit Digital
             </span>
           </div>
 
           <div className="space-y-3.5">
-            <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs text-slate-300 space-y-1.5">
+            <div className="p-3.5 rounded-none bg-slate-900/80 border border-slate-800 text-xs text-slate-300 space-y-1.5">
               <div className="flex justify-between font-bold text-white">
                 <span>Firmware Validation Range:</span>
                 <span className="text-rose-400">-10.0°C to &lt; 85.0°C</span>
@@ -287,7 +287,7 @@ const HardwareCalibrationTab = () => {
                     key={sec}
                     type="button"
                     onClick={() => setSamplingInterval(sec)}
-                    className={`py-2.5 rounded-xl text-xs font-mono font-black border transition-all cursor-pointer ${
+                    className={`py-2.5 rounded-none text-xs font-mono font-black border transition-all cursor-pointer ${
                       samplingInterval === sec
                         ? "bg-gradient-to-r from-cyan-600 to-teal-600 text-white border-cyan-400 shadow-[0_0_12px_rgba(6,182,212,0.3)]"
                         : "bg-slate-900 text-slate-400 border-slate-800 hover:bg-slate-850 hover:text-white"

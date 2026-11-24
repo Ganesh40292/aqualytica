@@ -78,13 +78,13 @@ const ParameterTrendChart = ({
   const maxVal = validVals.length > 0 ? Math.max(...validVals).toFixed(2) : "—";
 
   return (
-    <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-2xl p-6 shadow-xl flex flex-col h-[340px]">
+    <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-none p-6 shadow-xl flex flex-col h-[340px]">
       <div className="flex items-start justify-between gap-2">
         <div>
           <div className="flex items-center gap-2">
             <h3 className="text-base font-bold text-slate-100">{title}</h3>
             {badgeText && (
-              <span className="px-2 py-0.5 rounded-md bg-cyan-950/60 border border-cyan-800/60 text-cyan-400 text-[10px] font-mono font-bold">
+              <span className="px-2 py-0.5 rounded-none bg-cyan-950/60 border border-cyan-800/60 text-cyan-400 text-[10px] font-mono font-bold">
                 {badgeText}
               </span>
             )}
@@ -123,7 +123,7 @@ const ParameterTrendChart = ({
                     const val = data[parameterKey];
                     const outOfRange = isOutOfRange ? isOutOfRange(val) : false;
                     return (
-                      <div className="bg-slate-900 border border-slate-700/80 rounded-xl p-3 shadow-2xl text-xs space-y-1">
+                      <div className="bg-slate-900 border border-slate-700/80 rounded-none p-3 shadow-2xl text-xs space-y-1">
                         <div className="text-slate-400 font-medium">{data.fullTime}</div>
                         <div className="font-bold flex items-center gap-2">
                           <span className="text-slate-200">{title}:</span>
@@ -131,7 +131,7 @@ const ParameterTrendChart = ({
                             {val} {unit}
                           </span>
                           {outOfRange && (
-                            <span className="text-[9px] px-1.5 py-0.5 rounded bg-red-950/80 text-red-400 border border-red-800">
+                            <span className="text-[9px] px-1.5 py-0.5 rounded-none bg-red-950/80 text-red-400 border border-red-800">
                               Out of Limits
                             </span>
                           )}
@@ -186,3 +186,4 @@ const ParameterTrendChart = ({
 };
 
 export default ParameterTrendChart;
+

@@ -25,12 +25,12 @@ function ModelInfoCard() {
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ type: "spring", stiffness: 200, damping: 20 }}
-      className="bg-slate-900/30 backdrop-blur-3xl border border-slate-800/40 rounded-3xl p-8 shadow-2xl space-y-8 hover:border-cyan-500/20 transition-all duration-300"
+      className="bg-slate-900/30 backdrop-blur-3xl border border-slate-800/40 rounded-none p-8 shadow-2xl space-y-8 hover:border-cyan-500/20 transition-all duration-300"
     >
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div className="flex items-center gap-3">
-          <div className="p-3 rounded-2xl bg-cyan-950/40 border border-cyan-800/40 text-cyan-400">
+          <div className="p-3 rounded-none bg-cyan-950/40 border border-cyan-800/40 text-cyan-400">
             <Brain className="w-6 h-6 text-cyan-400" />
           </div>
           <div>
@@ -40,7 +40,7 @@ function ModelInfoCard() {
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-2 bg-slate-950/60 border border-slate-850 px-3 py-1.5 rounded-xl text-xs font-mono">
+        <div className="flex items-center gap-2 bg-slate-950/60 border border-slate-850 px-3 py-1.5 rounded-none text-xs font-mono">
           <Zap className="w-3.5 h-3.5 text-yellow-400" />
           <span className="text-slate-400">Inference Latency:</span>
           <span className="text-yellow-400 font-bold">0.03 ms</span>
@@ -55,14 +55,14 @@ function ModelInfoCard() {
           </h4>
           <div className="space-y-3">
             {verifiedMetrics.map((metric) => (
-              <div key={metric.label} className="p-3 rounded-xl bg-slate-950/40 border border-slate-900/80 space-y-1.5">
+              <div key={metric.label} className="p-3 rounded-none bg-slate-950/40 border border-slate-900/80 space-y-1.5">
                 <div className="flex justify-between text-xs font-bold">
                   <span className="text-slate-300">{metric.label}</span>
                   <span className={`${metric.color} font-mono`}>{metric.value}</span>
                 </div>
-                <div className="h-1.5 w-full bg-slate-900 rounded-full overflow-hidden">
+                <div className="h-1.5 w-full bg-slate-900 rounded-none overflow-hidden">
                   <div
-                    className={`h-full rounded-full ${metric.barColor}`}
+                    className={`h-full rounded-none ${metric.barColor}`}
                     style={{ width: `${metric.num}%` }}
                   />
                 </div>
@@ -79,14 +79,14 @@ function ModelInfoCard() {
           </h4>
           <div className="space-y-2.5">
             {featureWeights.map((f) => (
-              <div key={f.name} className="p-3 rounded-xl bg-slate-950/40 border border-slate-900/80 space-y-1">
+              <div key={f.name} className="p-3 rounded-none bg-slate-950/40 border border-slate-900/80 space-y-1">
                 <div className="flex justify-between text-xs font-bold">
                   <span className="text-slate-200">{f.name}</span>
                   <span className={`${f.textCol} font-mono`}>{f.weight}%</span>
                 </div>
-                <div className="h-2 w-full bg-slate-900 rounded-full overflow-hidden">
+                <div className="h-2 w-full bg-slate-900 rounded-none overflow-hidden">
                   <div
-                    className={`h-full rounded-full ${f.color}`}
+                    className={`h-full rounded-none ${f.color}`}
                     style={{ width: `${f.weight}%` }}
                   />
                 </div>
@@ -99,26 +99,26 @@ function ModelInfoCard() {
 
       {/* Model Metadata Footer */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-        <div className="p-3.5 rounded-xl bg-slate-950/50 border border-slate-850">
+        <div className="p-3.5 rounded-none bg-slate-950/50 border border-slate-850">
           <span className="text-[9px] text-slate-500 uppercase tracking-wider block mb-1">Classifier Engine</span>
           <span className="text-xs font-bold text-slate-200">Random Forest</span>
         </div>
-        <div className="p-3.5 rounded-xl bg-slate-950/50 border border-slate-850">
+        <div className="p-3.5 rounded-none bg-slate-950/50 border border-slate-850">
           <span className="text-[9px] text-slate-500 uppercase tracking-wider block mb-1">Ensemble Size</span>
           <span className="text-xs font-bold text-slate-200">100 Decision Trees</span>
         </div>
-        <div className="p-3.5 rounded-xl bg-slate-950/50 border border-slate-850">
+        <div className="p-3.5 rounded-none bg-slate-950/50 border border-slate-850">
           <span className="text-[9px] text-slate-500 uppercase tracking-wider block mb-1">Feature Dimension</span>
           <span className="text-xs font-bold text-slate-200">5-Vector Standardized</span>
         </div>
-        <div className="p-3.5 rounded-xl bg-slate-950/50 border border-slate-850">
+        <div className="p-3.5 rounded-none bg-slate-950/50 border border-slate-850">
           <span className="text-[9px] text-slate-500 uppercase tracking-wider block mb-1">Feature Scaler</span>
           <span className="text-xs font-bold text-slate-200">StandardScaler (Z-Score)</span>
         </div>
       </div>
 
       {/* Architectural Rationale */}
-      <div className="p-4 rounded-2xl bg-slate-950/40 border border-slate-850 space-y-1.5">
+      <div className="p-4 rounded-none bg-slate-950/40 border border-slate-850 space-y-1.5">
         <span className="text-[10px] text-cyan-400 font-bold uppercase tracking-wider flex items-center gap-1.5">
           <ShieldCheck className="w-4 h-4" /> Why Random Forest for IoT Water Potability?
         </span>
@@ -131,3 +131,4 @@ function ModelInfoCard() {
 }
 
 export default ModelInfoCard;
+

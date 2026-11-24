@@ -20,7 +20,7 @@ function PredictionTimeline({ history = [] }) {
   };
 
   return (
-    <div className="bg-slate-900/45 backdrop-blur-2xl border border-white/10 rounded-3xl p-6 shadow-2xl space-y-6 hover:border-cyan-400/30 transition-all duration-300 relative overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent">
+    <div className="bg-slate-900/45 backdrop-blur-2xl border border-white/10 rounded-none p-6 shadow-2xl space-y-6 hover:border-cyan-400/30 transition-all duration-300 relative overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent">
       <div>
         <h3 className="text-base font-bold text-slate-100 flex items-center gap-2">
           <Clock className="w-5 h-5 text-cyan-400" />
@@ -61,22 +61,22 @@ function PredictionTimeline({ history = [] }) {
                 className="relative group"
               >
                 {/* Timeline Dot Indicator */}
-                <div className={`absolute -left-[31px] top-1 w-4 h-4 rounded-full border-2 bg-slate-950 flex items-center justify-center transition-transform duration-300 group-hover:scale-125 ${
+                <div className={`absolute -left-[31px] top-1 w-4 h-4 rounded-none border-2 bg-slate-950 flex items-center justify-center transition-transform duration-300 group-hover:scale-125 ${
                   isPotable 
                     ? "border-green-500 shadow-[0_0_8px_#22c55e]" 
                     : "border-red-500 shadow-[0_0_8px_#ef4444]"
                 }`}>
-                  <div className={`w-1.5 h-1.5 rounded-full ${isPotable ? "bg-green-400" : "bg-red-400"}`} />
+                  <div className={`w-1.5 h-1.5 rounded-none ${isPotable ? "bg-green-400" : "bg-red-400"}`} />
                 </div>
 
                 {/* Timeline Card */}
-                <div className="p-4 rounded-2xl bg-slate-955/35 border border-slate-900/60 hover:border-slate-800/80 transition-all duration-300 relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="p-4 rounded-none bg-slate-955/35 border border-slate-900/60 hover:border-slate-800/80 transition-all duration-300 relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div className="space-y-1">
                     <div className="flex items-center gap-3">
                       <span className="text-slate-500 text-[10px] font-bold uppercase tracking-wider">
                         {formattedTime}
                       </span>
-                      <span className="text-[10px] font-bold text-cyan-405 bg-cyan-950/20 border border-cyan-900/20 px-1.5 py-0.2 rounded">
+                      <span className="text-[10px] font-bold text-cyan-405 bg-cyan-950/20 border border-cyan-900/20 px-1.5 py-0.2 rounded-none">
                         Conf: {item.confidence}%
                       </span>
                     </div>
@@ -106,3 +106,4 @@ function PredictionTimeline({ history = [] }) {
 }
 
 export default PredictionTimeline;
+

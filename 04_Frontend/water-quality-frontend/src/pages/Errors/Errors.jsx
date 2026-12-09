@@ -7,6 +7,7 @@ import {
 import axios from "axios";
 import { getAllHistory } from "../../services/historyService";
 import AdvancedAnomalyMonitoringPanel from "../../components/analytics/AdvancedAnomalyMonitoringPanel";
+import { getBackendOrigin, getMlOrigin } from "../../utils/apiConfig";
 
 const Errors = () => {
   const [logs, setLogs] = useState([]);
@@ -50,9 +51,12 @@ const Errors = () => {
       hardware: "checking"
     };
 
+    const backendUrl = getBackendOrigin();
+    const mlUrl = getMlOrigin();
+
     // 1. Check Backend & DB
     try {
-      const backendRes = await axios.get("http://localhost:8080/api/health", { timeout: 2500 });
+      const backendRes = await axios.get(`${backendUrl}/api/health`, { timeout: 2500 });
       if (backendRes.status === 200) {
         checkState.backend = "online";
         checkState.db = "online";
@@ -64,12 +68,12 @@ const Errors = () => {
     } catch (e) {
       checkState.backend = "offline";
       checkState.db = "offline";
-      addLog("error", `REST API offline: Connection refused at http://localhost:8080/api/health. Cause: ${e.message}`);
+      addLog("error", `REST API offline: Connection refused at ${backendUrl}/api/health. Cause: ${e.message}`);
     }
 
     // 2. Check Python ML
     try {
-      const pythonRes = await axios.get("http://localhost:5000/", { timeout: 2500 });
+      const pythonRes = await axios.get(`${mlUrl}/`, { timeout: 2500 });
       if (pythonRes.status === 200) {
         checkState.python = "online";
       } else {
@@ -78,7 +82,7 @@ const Errors = () => {
       }
     } catch (e) {
       checkState.python = "offline";
-      addLog("error", `Python ML API offline: Connection refused at http://localhost:5000/. Cause: ${e.message}`);
+      addLog("error", `Python ML API offline: Connection refused at ${mlUrl}/. Cause: ${e.message}`);
     }
 
     // 3. Check Hardware status from latest database telemetry timestamp

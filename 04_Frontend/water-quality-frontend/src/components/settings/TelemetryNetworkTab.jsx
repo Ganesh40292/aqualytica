@@ -19,8 +19,12 @@ const TelemetryNetworkTab = () => {
   const [endpointResults, setEndpointResults] = useState({});
 
   const handleSave = () => {
-    localStorage.setItem("wqms-api-backend-url", backendUrl);
-    localStorage.setItem("wqms-api-ml-url", mlUrl);
+    const cleanBackend = backendUrl.trim().replace(/\/+$/, "");
+    const cleanMl = mlUrl.trim().replace(/\/+$/, "");
+    setBackendUrl(cleanBackend);
+    setMlUrl(cleanMl);
+    localStorage.setItem("wqms-api-backend-url", cleanBackend);
+    localStorage.setItem("wqms-api-ml-url", cleanMl);
     localStorage.setItem("wqms-mqtt-broker", mqttBroker);
     localStorage.setItem("wqms-mqtt-topic-telemetry", telemetryTopic);
 
@@ -44,7 +48,8 @@ const TelemetryNetworkTab = () => {
 
   const testEndpoint = async (type, url) => {
     setTestingEndpoint(type);
-    const testUrl = type === "backend" ? `${url}/api/health` : url;
+    const cleanUrl = String(url || "").trim().replace(/\/+$/, "");
+    const testUrl = type === "backend" ? `${cleanUrl}/api/health` : `${cleanUrl}/`;
     try {
       const t0 = performance.now();
       const res = await axios.get(testUrl, { timeout: 3500 });

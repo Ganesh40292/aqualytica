@@ -23,6 +23,7 @@ import axios from "axios";
 import { useSimulation } from "../../context/SimulationContext";
 import { useToast } from "../../context/ToastContext";
 import { playSplashChime, playWarningChime } from "../../utils/audioHelper";
+import { getApiBaseUrl } from "../../utils/apiConfig";
 
 /**
  * RegionalHazardAdvisoryHUD
@@ -66,7 +67,7 @@ const RegionalHazardAdvisoryHUD = () => {
 
     const fetchLatest = async () => {
       try {
-        const res = await axios.get("http://localhost:8080/api/predictions/latest", { timeout: 2500 });
+        const res = await axios.get(`${getApiBaseUrl()}/predictions/latest`, { timeout: 2500 });
         if (res.data && res.data.ph !== undefined) {
           const d = res.data;
           setLiveData({

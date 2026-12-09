@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, User, ShieldCheck, LogOut, Cpu, Database, Se
 import navLinks from "../../constants/navLinks";
 import useLiveClock from "../../hooks/useLiveClock";
 import axios from "axios";
+import { getBackendOrigin, getMlOrigin } from "../../utils/apiConfig";
 
 const Sidebar = ({ collapsed, setCollapsed }) => {
   const location = useLocation();
@@ -28,7 +29,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
     };
 
     try {
-      const backendRes = await axios.get("http://localhost:8080/api/health", { timeout: 2000 });
+      const backendRes = await axios.get(`${getBackendOrigin()}/api/health`, { timeout: 2000 });
       if (backendRes.status === 200) {
         newStatus.backend = "online";
         newStatus.db = "online";
@@ -39,7 +40,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
     }
 
     try {
-      const pythonRes = await axios.get("http://localhost:5000/", { timeout: 2000 });
+      const pythonRes = await axios.get(`${getMlOrigin()}/`, { timeout: 2000 });
       if (pythonRes.status === 200) {
         newStatus.python = "online";
         newStatus.model = "online";

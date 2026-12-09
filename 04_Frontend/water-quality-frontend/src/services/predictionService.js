@@ -1,7 +1,6 @@
 import axios from "axios";
 import api from "./api";
-
-const ML_API_BASE_URL = import.meta.env.VITE_ML_API_BASE_URL || "http://localhost:5000";
+import { getMlOrigin } from "../utils/apiConfig";
 
 /**
  * Sends manually entered sample parameters to the Spring Boot /predict endpoint.
@@ -12,6 +11,30 @@ export const predictWaterQuality = async (predictionData) => {
     predictionData
   );
   return response.data.data;
+};
+
+/**
+ * Screens a single sample directly against the Python Flask ML API without saving to PostgreSQL.
+ * Used for exploratory Bulk CSV Screening before deciding whether to commit to the ledger.
+ */
+export const screenSingleSample = async (sample) => {
+  const payload = {
+    ph: Number(sample.ph),
+    temperature: Number(sample.temperature),
+    turbidity: Number(sample.turbidity),
+    totalDissolvedSolids: Number(sample.totalDissolvedSolids),
+    conductivity: Number(sample.conductivity)
+  };
+  const response = await axios.post(`${getMlOrigin()}/predict`, payload, { timeout: 5000 });
+  return response.data;
+};
+
+/**
+ * Persists a validated batch of water quality samples to Spring Boot (/api/telemetry/batch).
+ */
+export const saveBatchTelemetry = async (batchRequests) => {
+  const response = await api.post("/telemetry/batch", batchRequests);
+  return response.data;
 };
 
 /**
@@ -43,7 +66,7 @@ export const triggerHardwareTest = async (retryCount = 0) => {
  */
 export const getModelInfo = async () => {
   try {
-    const response = await axios.get(`${ML_API_BASE_URL}/model-info`, { timeout: 3500 });
+    const response = await axios.get(`${getMlOrigin()}/model-info`, { timeout: 3500 });
     return response.data;
   } catch (error) {
     console.warn("Direct ML API /model-info unreachable, using verified model parameters:", error.message);

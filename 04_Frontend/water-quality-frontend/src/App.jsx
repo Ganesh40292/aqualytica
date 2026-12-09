@@ -1,21 +1,28 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import Layout from "./components/layout/Layout";
 import InitialLoader from "./components/common/InitialLoader";
 import AuthPage from "./pages/Auth/AuthPage";
-import Dashboard from "./pages/Dashboard/Dashboard";
-import BisStandards from "./pages/BisStandards/BisStandards";
-import Prediction from "./pages/Prediction/Prediction";
-import Telemetry from "./pages/Telemetry/Telemetry";
-import History from "./pages/History/History";
-import Analytics from "./pages/Analytics/Analytics";
-import Errors from "./pages/Errors/Errors";
-import About from "./pages/About/About";
-import Profile from "./pages/Profile/Profile";
-import Settings from "./pages/Settings/Settings";
-import Handbook from "./pages/Handbook/Handbook";
-import NotFound from "./pages/NotFound/NotFound";
+
+const Dashboard = lazy(() => import("./pages/Dashboard/Dashboard"));
+const BisStandards = lazy(() => import("./pages/BisStandards/BisStandards"));
+const Prediction = lazy(() => import("./pages/Prediction/Prediction"));
+const Telemetry = lazy(() => import("./pages/Telemetry/Telemetry"));
+const History = lazy(() => import("./pages/History/History"));
+const Analytics = lazy(() => import("./pages/Analytics/Analytics"));
+const Errors = lazy(() => import("./pages/Errors/Errors"));
+const About = lazy(() => import("./pages/About/About"));
+const Profile = lazy(() => import("./pages/Profile/Profile"));
+const Settings = lazy(() => import("./pages/Settings/Settings"));
+const Handbook = lazy(() => import("./pages/Handbook/Handbook"));
+const NotFound = lazy(() => import("./pages/NotFound/NotFound"));
+
+const RouteFallback = () => (
+  <div className="flex items-center justify-center min-h-[40vh] text-xs font-mono uppercase tracking-widest text-slate-400">
+    Loading module...
+  </div>
+);
 
 function App() {
   const location = useLocation();
@@ -60,22 +67,24 @@ function App() {
               path="/*"
               element={
                 <Layout>
-                  <AnimatePresence mode="wait">
-                    <Routes location={location} key={location.pathname}>
-                      <Route path="/" element={<Dashboard />} />
-                      <Route path="/bis-standards" element={<BisStandards />} />
-                      <Route path="/prediction" element={<Prediction />} />
-                      <Route path="/telemetry" element={<Telemetry />} />
-                      <Route path="/history" element={<History />} />
-                      <Route path="/analytics" element={<Analytics />} />
-                      <Route path="/errors" element={<Errors />} />
-                      <Route path="/about" element={<About />} />
-                      <Route path="/profile" element={<Profile />} />
-                      <Route path="/settings" element={<Settings />} />
-                      <Route path="/handbook" element={<Handbook />} />
-                      <Route path="*" element={<NotFound />} />
-                    </Routes>
-                  </AnimatePresence>
+                  <Suspense fallback={<RouteFallback />}>
+                    <AnimatePresence mode="wait">
+                      <Routes location={location} key={location.pathname}>
+                        <Route path="/" element={<Dashboard />} />
+                        <Route path="/bis-standards" element={<BisStandards />} />
+                        <Route path="/prediction" element={<Prediction />} />
+                        <Route path="/telemetry" element={<Telemetry />} />
+                        <Route path="/history" element={<History />} />
+                        <Route path="/analytics" element={<Analytics />} />
+                        <Route path="/errors" element={<Errors />} />
+                        <Route path="/about" element={<About />} />
+                        <Route path="/profile" element={<Profile />} />
+                        <Route path="/settings" element={<Settings />} />
+                        <Route path="/handbook" element={<Handbook />} />
+                        <Route path="*" element={<NotFound />} />
+                      </Routes>
+                    </AnimatePresence>
+                  </Suspense>
                 </Layout>
               }
             />

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Lock, Mail, Eye, EyeOff, User, UserPlus, LogIn, Sparkles, Droplets } from "lucide-react";
 import { useToast } from "../../context/ToastContext";
 import SocialButtons from "../../components/auth/SocialButtons";
+import { getApiBaseUrl } from "../../utils/apiConfig";
 
 const Login = ({ onLoginSuccess }) => {
   const toast = useToast();
@@ -26,7 +27,7 @@ const Login = ({ onLoginSuccess }) => {
       }
       setLoading(true);
       try {
-        const response = await fetch("http://localhost:8080/api/auth/register", {
+        const response = await fetch(`${getApiBaseUrl()}/auth/register`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ username, email, password })
@@ -53,7 +54,7 @@ const Login = ({ onLoginSuccess }) => {
       }
       setLoading(true);
       try {
-        const response = await fetch("http://localhost:8080/api/auth/login", {
+        const response = await fetch(`${getApiBaseUrl()}/auth/login`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email, password })

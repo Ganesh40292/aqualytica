@@ -19,6 +19,7 @@ import {
   TrendingUp
 } from "lucide-react";
 import StatusBadge from "../common/StatusBadge";
+import WaterUsageSuitabilityCard from "./WaterUsageSuitabilityCard";
 import { exportWaterQualityMonitoringReport } from "../../utils/exportUtils";
 
 /**
@@ -338,6 +339,9 @@ function PredictionResult({ result, parameters, processingTime }) {
           )}
         </div>
 
+        {/* ═══ Secondary Water Usage Suitability (Option 5) ═══ */}
+        <WaterUsageSuitabilityCard parameters={parameters} />
+
         {/* ═══ AI Explanation Section ═══ */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -487,6 +491,7 @@ function PredictionResult({ result, parameters, processingTime }) {
                   ...parameters,
                   prediction: result.prediction,
                   confidence: result.confidence,
+                  source: "Manual Laboratory Input",
                   isAnomaly: false,
                   anomalyReason: "None (Nominal Cluster)"
                 });

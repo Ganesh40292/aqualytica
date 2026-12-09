@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { Server, Database, Cpu, RefreshCw, Activity } from "lucide-react";
 import axios from "axios";
+import { getBackendOrigin, getMlOrigin } from "../../utils/apiConfig";
 
 /**
  * Concise Service Health & Integration Status
@@ -27,7 +28,7 @@ const SystemStatus = () => {
 
     try {
       const t0 = performance.now();
-      const backendRes = await axios.get("http://localhost:8080/api/health", { timeout: 3000 });
+      const backendRes = await axios.get(`${getBackendOrigin()}/api/health`, { timeout: 3000 });
       newLatencies.backend = Math.round(performance.now() - t0);
       if (backendRes.status === 200) {
         newStatus.backend = "online";
@@ -40,7 +41,7 @@ const SystemStatus = () => {
 
     try {
       const t0 = performance.now();
-      const pythonRes = await axios.get("http://localhost:5000/", { timeout: 3000 });
+      const pythonRes = await axios.get(`${getMlOrigin()}/`, { timeout: 3000 });
       newLatencies.python = Math.round(performance.now() - t0);
       if (pythonRes.status === 200) {
         newStatus.python = "online";

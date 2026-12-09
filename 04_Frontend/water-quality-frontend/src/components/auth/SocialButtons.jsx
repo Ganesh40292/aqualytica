@@ -1,4 +1,5 @@
 import { useEffect, useCallback, useState, useRef } from "react";
+import { getApiBaseUrl } from "../../utils/apiConfig";
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || "1095651319432-8bciubb89jokk3089ud622eh9rsiloc0.apps.googleusercontent.com";
 
@@ -10,7 +11,7 @@ const SocialButtons = ({ onSuccess, onError }) => {
   const handleGoogleToken = useCallback(async (idToken) => {
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:8080/api/auth/google", {
+      const res = await fetch(`${getApiBaseUrl()}/auth/google`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ idToken }),

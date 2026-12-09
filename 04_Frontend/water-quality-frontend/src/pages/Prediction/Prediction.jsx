@@ -3,12 +3,13 @@ import PageWrapper from "../../components/common/PageWrapper";
 import PredictionForm from "../../components/prediction/PredictionForm";
 import FeatureImportanceHUD from "../../components/prediction/FeatureImportanceHUD";
 import WaterTreatmentRemediationMatrix from "../../components/prediction/WaterTreatmentRemediationMatrix";
+import BatchCsvScreeningPanel from "../../components/prediction/BatchCsvScreeningPanel";
 import EvaluatorScenarioBar from "../../components/common/EvaluatorScenarioBar";
 import StatutoryComplianceMatrixHUD from "../../components/common/StatutoryComplianceMatrixHUD";
 import LabCertificateButton from "../../components/common/LabCertificateButton";
 import ExportButton from "../../components/common/ExportButton";
 import { exportExactPageToPDF } from "../../utils/exportUtils";
-import { Sparkles, Brain, Layers, SlidersHorizontal, ShieldCheck } from "lucide-react";
+import { Sparkles, Brain, Layers, SlidersHorizontal, ShieldCheck, FileSpreadsheet } from "lucide-react";
 
 /**
  * Water Quality Prediction & Analysis Page
@@ -118,6 +119,18 @@ const Prediction = () => {
             <Layers size={14} className={activeAnalysisView === "remediation" ? "text-cyan-400" : "text-slate-400"} />
             <span>4. Water Remediation Matrix</span>
           </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveAnalysisView("batch")}
+            className={`px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer rounded-none border ${activeAnalysisView === "batch"
+              ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/50 shadow-[0_0_12px_rgba(6,182,212,0.2)]"
+              : "bg-slate-950/40 text-slate-400 border-transparent hover:text-slate-200 hover:border-slate-800"
+              }`}
+          >
+            <FileSpreadsheet size={14} className={activeAnalysisView === "batch" ? "text-cyan-400" : "text-slate-400"} />
+            <span>5. Batch CSV Screening</span>
+          </button>
         </div>
 
         <span className="text-[11px] font-mono text-cyan-400 hidden lg:inline-block px-3">
@@ -163,6 +176,12 @@ const Prediction = () => {
       {activeAnalysisView === "remediation" && (
         <section className="w-full animate-in fade-in duration-300">
           <WaterTreatmentRemediationMatrix sampleData={currentSample} />
+        </section>
+      )}
+
+      {activeAnalysisView === "batch" && (
+        <section className="w-full animate-in fade-in duration-300">
+          <BatchCsvScreeningPanel />
         </section>
       )}
     </PageWrapper>

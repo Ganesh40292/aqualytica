@@ -22,6 +22,7 @@ import {
 import axios from "axios";
 import { useToast } from "../../context/ToastContext";
 import { playSplashChime } from "../../utils/audioHelper";
+import { getBackendOrigin, getMlOrigin } from "../../utils/apiConfig";
 
 /**
  * PipelineDiagnosticsStudioHUD
@@ -63,7 +64,7 @@ const PipelineDiagnosticsStudioHUD = () => {
     // 1. Spring Boot Health Probe
     try {
       const t0 = performance.now();
-      const res = await axios.get("http://localhost:8080/api/health", { timeout: 3000 });
+      const res = await axios.get(`${getBackendOrigin()}/api/health`, { timeout: 3000 });
       const t1 = performance.now();
       const rtt = Math.max(1, Math.round(t1 - t0));
       updated.springBoot = {
@@ -85,7 +86,7 @@ const PipelineDiagnosticsStudioHUD = () => {
     // 2. Python ML Flask Probe
     try {
       const t0 = performance.now();
-      const res = await axios.get("http://localhost:5000/", { timeout: 3000 });
+      const res = await axios.get(`${getMlOrigin()}/`, { timeout: 3000 });
       const t1 = performance.now();
       const rtt = Math.max(1, Math.round(t1 - t0));
       updated.pythonML = {
@@ -133,7 +134,7 @@ const PipelineDiagnosticsStudioHUD = () => {
       setBurstProgress(i);
       const t0 = performance.now();
       try {
-        await axios.get("http://localhost:8080/api/health", { timeout: 2500 });
+        await axios.get(`${getBackendOrigin()}/api/health`, { timeout: 2500 });
       } catch {
         // fallback
       }

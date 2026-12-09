@@ -17,6 +17,7 @@ import {
   Server,
   Gauge
 } from "lucide-react";
+import WaterUsageSuitabilityCard from "./WaterUsageSuitabilityCard";
 
 /**
  * Dedicated presentation component for displaying real-time physical IoT hardware telemetry
@@ -239,7 +240,7 @@ function HardwareTestResult({ result, onClear, onRetest, isRetesting }) {
               {result.ph !== null && result.ph !== undefined ? Number(result.ph).toFixed(2) : "N/A"}
             </div>
             <div className="text-[10px] font-semibold text-slate-500">
-              Safe: 6.5 - 8.5 pH
+              BIS: 6.5 – 8.5 pH
             </div>
           </div>
 
@@ -271,7 +272,7 @@ function HardwareTestResult({ result, onClear, onRetest, isRetesting }) {
                 : "N/A"}
             </div>
             <div className="text-[10px] font-semibold text-slate-500">
-              {result.temperatureValid === false ? "Probe Error (-127°C)" : "Safe: 15.0 - 25.0 °C"}
+              {result.temperatureValid === false ? "Probe Error (-127°C)" : "Ambient (No BIS limit)"}
             </div>
           </div>
 
@@ -287,7 +288,7 @@ function HardwareTestResult({ result, onClear, onRetest, isRetesting }) {
                 : "N/A"}
             </div>
             <div className="text-[10px] font-semibold text-slate-500">
-              Safe: &lt; 1.0 NTU
+              BIS: ≤ 1.0 NTU (Max 5.0)
             </div>
           </div>
 
@@ -303,7 +304,7 @@ function HardwareTestResult({ result, onClear, onRetest, isRetesting }) {
                 : "N/A"}
             </div>
             <div className="text-[10px] font-semibold text-slate-500">
-              Safe: &lt; 250 mg/L
+              BIS: ≤ 500 mg/L (Max 2000)
             </div>
           </div>
 
@@ -319,11 +320,18 @@ function HardwareTestResult({ result, onClear, onRetest, isRetesting }) {
                 : "N/A"}
             </div>
             <div className="text-[10px] font-semibold text-slate-500">
-              Safe: &lt; 400 µS/cm
+              Informational (No BIS limit)
             </div>
           </div>
         </div>
       </div>
+
+      {/* Secondary Water Usage Suitability (Option 5) */}
+      {!hasHardwareFault && (
+        <div className="mt-6">
+          <WaterUsageSuitabilityCard parameters={result} />
+        </div>
+      )}
 
       {/* Diagnostics and Pipeline Health Footer */}
       <div className="mt-6 pt-4 border-t border-slate-800/60 flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-500">

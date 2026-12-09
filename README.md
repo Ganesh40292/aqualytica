@@ -21,8 +21,8 @@ graph TD
     Mosquitto -->|Paho MQTT Client| SpringBoot
     SpringBoot -->|Hibernate JPA / HikariCP| Database[(Supabase PostgreSQL / MySQL)]
     SpringBoot -->|HTTP POST /predict| Flask[Flask ML API :5000]
-    Flask -->|Random Forest + WHO Hybrid Rules| SpringBoot
-    React[React 19 + Vite Frontend :5200] -->|REST & OAuth| SpringBoot
+    Flask -->|300-Tree RF + BIS/WHO Rules| SpringBoot
+    React[React 19 + Vite Frontend :5200] -->|REST, Realtime & OAuth| SpringBoot
     SpringBoot -->|MQTT Command Publish| Mosquitto
     Mosquitto -->|MQTT Command Subscription| ESP32
 ```
@@ -31,8 +31,8 @@ The Aqualytica architecture operates across five synchronized subsystems:
 1. **Hardware Layer (IoT & Embedded Firmware)**: An ESP32 microcontroller interfaces with diagnostic analog and digital water probes. Sensor signals undergo rolling-average digital noise filtering and outlier rejection before dispatching JSON payloads over MQTT (`aqualytica/sensors`) and HTTP REST.
 2. **Message Broker Layer (MQTT)**: An Eclipse Mosquitto broker facilitates bidirectional, low-latency communication between the physical hardware and the backend, supporting instantaneous hardware trigger commands (`aqualytica/device/command`).
 3. **Middleware Layer (Java Spring Boot 3)**: Coordinates data ingestion, OAuth2 authentication, rate limiting (1200ms throttle), PostgreSQL persistence via HikariCP, bidirectional MQTT bridging (`MqttHardwareService`), and inter-service dispatch to the ML engine.
-4. **Machine Learning Layer (Python Flask)**: Executes a 100-tree Random Forest classifier paired with a domain safety guardrail engine that deterministically overrides verdicts when chemical/physical limits violate WHO or BIS 10500 standards (classifying water as `Within BIS Limit` or `Above BIS Limit`).
-5. **Presentation Layer (React 19 + Vite)**: A responsive glassmorphic user interface with custom Three.js WebGL shaders, animated liquid wave fill cards, real-time telemetry simulation, hardware test monitors, and instant print-ready lab certificates.
+4. **Machine Learning Layer (Python Flask)**: Executes a 300-tree Random Forest classifier (`max_depth=16`) paired with a deterministic domain safety guardrail engine when chemical or physical limits violate WHO or BIS 10500 standards (classifying water as `Within BIS Limit` or `Above BIS Limit`).
+5. **Presentation Layer (React 19 + Vite)**: A clean glassmorphic user interface featuring a 3D Three.js WebGL entry screen, email/username and Google OAuth authentication with profile persistence, Supabase Realtime WebSocket streaming, live hardware test triggers, BIS-threshold-driven alerts, side-by-side sample comparison, and single-page print-ready Lab Test Certificates (`BIS IS 10500:2012`).
 
 ---
 
@@ -52,7 +52,7 @@ Major Project/
 │   ├── python-ml-api/           # Flask ML inference microservice & WHO rule engine
 │   └── README.md                # Backend architecture, gateways, and port mappings
 ├── 04_Frontend/
-│   ├── water-quality-frontend/  # React 18 / Vite / TailwindCSS / Three.js client application
+│   ├── water-quality-frontend/  # React 19 / Vite / TailwindCSS / Three.js client application
 │   └── README.md                # Component documentation, UI themes, and assets
 ├── 05_ESP32/
 │   ├── aqualytica_esp32_firmware/ # Production ESP32 Arduino firmware (.ino)
@@ -66,13 +66,14 @@ Major Project/
 │   └── README.md                # WHO & BIS reference standards, citations, and literature
 ├── 08_Documentation/
 │   ├── Figures/                 # High-resolution architecture charts and comparison plots
+│   ├── Screenshots/             # UI, ML service, and model artifact documentation figures
 │   ├── Tables/                  # Evaluation metrics and model benchmark tables
 │   └── README.md                # Project reports, block diagrams, and system specs
 ├── 09_Presentation/
 │   └── README.md                # Project slide decks, presentation outlines, and review notes
 ├── 10_Utilities/
 │   ├── mock_telemetry_sender.py # Hardware simulation and stress-testing utility
-│   └── README.md.txt            # Utility documentation and diagnostics guide
+│   └── README.md                # Utility documentation and diagnostics guide
 ├── start_aqualytica.bat         # Master 1-click startup script for all 4 microservices
 └── README.md                    # Root Documentation (This File)
 ```
@@ -113,12 +114,14 @@ The Aqualytica sensing node is built around an ESP32 microcontroller interfacing
 
 ### Hardware Connection & Pinout Table
 
-| Sensor Probe | Pin Name | ESP32 GPIO Port | Supply Voltage | Signal Type |
+| Sensor / Peripheral | Pin Name | ESP32 GPIO Port | Supply Voltage | Signal Type |
 | :--- | :--- | :--- | :--- | :--- |
 | **Analog pH Sensor** | Signal Out | `GPIO 34` (ADC1) | `3.3V` | Analog (0–3.3V) |
-| **Analog TDS Probe** | Signal Out | `GPIO 35` (ADC1) | `3.3V` | Analog (0–2.3V) |
-| **Turbidity Sensor** | Signal Out | `GPIO 32` (ADC1) | `5.0V` / Level Shifted | Analog (3.3–5.0V) |
+| **Turbidity Sensor** | Signal Out | `GPIO 35` (ADC1) | `5.0V` / Level Shifted | Analog (3.3–5.0V) |
+| **Analog TDS Probe** | Signal Out | `GPIO 32` (ADC1) | `3.3V` | Analog (0–2.3V; `EC = TDS × 2.0 µS/cm`) |
 | **DS18B20 Temp** | Data Out | `GPIO 4` (1-Wire + 4.7kΩ Pullup) | `3.3V` | Digital (1-Wire) |
+| **16×2 I2C LCD (`0x27`)** | SDA / SCL | `GPIO 21` / `GPIO 22` | `5.0V` / `3.3V` | Digital (I2C) |
+| **Status Indicator LEDs** | pH / Turb / Temp / TDS / Sys | `GPIO 12, 13, 14, 26, 27` | `3.3V` | Digital Out |
 
 ---
 
@@ -155,6 +158,14 @@ Logs inference records generated by the Random Forest Classifier and hybrid safe
 - `confidence` (DOUBLE PRECISION, Model probability confidence: `0.0` to `100.0`)
 - `predicted_at` (TIMESTAMP WITH TIME ZONE, Default CURRENT_TIMESTAMP)
 
+#### 3. Users Table (`users`)
+Stores registered application accounts with BCrypt-hashed passwords.
+- `id` (BIGINT, Primary Key, Auto Increment)
+- `username` (VARCHAR(50), Not Null, Unique)
+- `email` (VARCHAR(100), Not Null, Unique)
+- `password` (VARCHAR(100), Not Null, BCrypt hash)
+- `created_at` (TIMESTAMP WITH TIME ZONE, Default CURRENT_TIMESTAMP)
+
 ### DDL Schema Initialization (PostgreSQL / Supabase)
 ```sql
 CREATE TABLE IF NOT EXISTS sensor_data (
@@ -164,19 +175,27 @@ CREATE TABLE IF NOT EXISTS sensor_data (
     turbidity DOUBLE PRECISION NOT NULL,
     total_dissolved_solids DOUBLE PRECISION NOT NULL,
     conductivity DOUBLE PRECISION NOT NULL,
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS prediction_history (
     id BIGSERIAL PRIMARY KEY,
-    sensor_data_id BIGINT REFERENCES sensor_data(id) ON DELETE CASCADE,
+    sensor_data_id BIGINT UNIQUE REFERENCES sensor_data(id) ON DELETE CASCADE,
     prediction VARCHAR(50) NOT NULL,
     confidence DOUBLE PRECISION NOT NULL,
-    predicted_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+    predicted_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL
 );
 
-CREATE INDEX IF NOT EXISTS idx_sensor_created ON sensor_data(created_at DESC);
-CREATE INDEX IF NOT EXISTS idx_prediction_verdict ON prediction_history(prediction);
+CREATE TABLE IF NOT EXISTS users (
+    id BIGSERIAL PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(100) NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+ALTER PUBLICATION supabase_realtime ADD TABLE sensor_data;
+ALTER PUBLICATION supabase_realtime ADD TABLE prediction_history;
 ```
 
 ---
@@ -186,33 +205,35 @@ CREATE INDEX IF NOT EXISTS idx_prediction_verdict ON prediction_history(predicti
 The potability classification core utilizes a high-precision Random Forest ensemble combined with domain-specific drinking water guardrails.
 
 ### Model Evaluation Benchmark Matrix
-Models were evaluated on 16,000 ground-truth samples calibrated against WHO and Indian Standard BIS 10500 parameters using 10-fold stratified cross-validation:
+Models were trained and evaluated on 10,000 stratified ground-truth samples (`80% Train / 20% Independent Test`, Stratified 5-Fold Cross Validation) calibrated against WHO and Indian Standard BIS IS 10500:2012 limits:
 
-| Model Candidate | Accuracy | Precision | Recall | F1-Score | Inference Latency | Selection Status |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Logistic Regression** | `68.32%` | `0.672` | `0.638` | `0.654` | **1.2 ms** | Rejected (Linear boundary underfitting) |
-| **Decision Tree (CART)** | `76.12%` | `0.755` | `0.730` | `0.742` | `2.8 ms` | Rejected (High variance & overfitting) |
-| **Support Vector Classifier (RBF)** | `81.45%` | `0.820` | `0.783` | `0.801` | `18.5 ms` | Rejected (Excessive CPU compute overhead) |
-| **Random Forest (Production)** | **99.91%** | **0.999** | **0.999** | **0.999** | **3.8 ms** | **Approved (Calibrated WHO/BIS Ensemble)** |
+| Model Candidate | Accuracy | F1-Score | Selection Status |
+| :--- | :--- | :--- | :--- |
+| **Decision Tree (CART)** | `75.30%` | `0.820` | Rejected (Higher variance) |
+| **Logistic Regression** | `78.40%` | `0.852` | Rejected (Linear boundary underfitting) |
+| **Gaussian Naive Bayes** | `80.40%` | `0.865` | Rejected (Feature independence assumption) |
+| **K-Nearest Neighbors (KNN)** | `81.05%` | `0.871` | Rejected (Distance scaling latency) |
+| **Random Forest (Production)** | **82.60%** | **0.887** | **Approved (89.06% Precision, 88.36% Recall, 76.46% ROC-AUC)** |
 
 ### Production Random Forest Hyperparameters
-- **Estimators (`n_estimators`)**: `100` decision trees
-- **Maximum Depth (`max_depth`)**: `15` levels (mitigates variance and memorization)
+- **Estimators (`n_estimators`)**: `300` decision trees
+- **Maximum Depth (`max_depth`)**: `16` levels
 - **Split Quality Criterion**: `gini` impurity
 - **Class Weighting (`class_weight`)**: `balanced`
-- **Minimum Samples Split**: `2`
-- **Scaled Features (5 parameters)**: `ph`, `temperature`, `turbidity`, `totalDissolvedSolids`, `conductivity`
+- **Random Seed (`random_state`)**: `42`
+- **Scaled Features (5 parameters)**: `pH`, `Temperature`, `Turbidity`, `Total Dissolved Solids`, `Conductivity` (derived via `EC = TDS × 2.0 µS/cm`)
 
 ### 🛡️ Hybrid Safety Guardrail Engine
-To prevent false-positive classifications on chemically or biologically hazardous samples, incoming vectors pass through a deterministic two-stage evaluation pipeline:
-1. **Machine Learning Classifier**: Provides statistical potability classification based on complex multi-parameter interactions.
-2. **Domain-Rule Safety Overrides**: Hard physical-chemical limits defined by WHO & BIS 10500 standards:
+To prevent false-positive classifications on hazardous samples, incoming vectors pass through a deterministic two-stage evaluation pipeline:
+1. **Machine Learning Classifier**: Generates statistical classification probabilities from the 300-tree Random Forest ensemble.
+2. **Domain-Rule Safety Overrides**: Hard physical-chemical thresholds enforced in `app.py`:
    - Hazardous pH: $\text{pH} < 6.5$ or $\text{pH} > 8.5$
    - Critical Turbidity: $\text{Turbidity} > 5.0\text{ NTU}$
    - Excessive Dissolved Solids: $\text{TDS} > 1000.0\text{ mg/L}$
    - High Electrical Conductivity: $\text{Conductivity} > 1500.0\text{ µS/cm}$
+   - Out-of-Range Temperature: $T < 0.0^\circ\text{C}$ or $T > 50.0^\circ\text{C}$
 
-Any threshold breach deterministically triggers an **Above BIS Limit** verdict ($\ge 96.0\%$ confidence) and attaches a transparent safety explanation, ensuring water safety under all conditions.
+Any critical threshold breach overrides the verdict to **Above BIS Limit** with confidence $\ge 96.0\%$.
 
 ---
 
@@ -223,28 +244,26 @@ Built with React 19, Vite, and TailwindCSS, the Aqualytica portal offers a cyber
 ### 🌟 Interactive Front-End Features
 
 #### 1. 3D Hydrodynamic Entry Animation (`InitialLoader.jsx`)
-- Built using Three.js and custom GLSL vertex shaders.
-- Displays an interactive, pulsating fluid sphere displaced by sine algorithms, enveloped by dual glowing telemetry rings and particle streams.
-- Shows dynamic hardware telemetry diagnostics (Sensor Mesh, Analytics Core, Telemetry Uplink) with an animated branding badge and responsive user entry transitions.
+- Built using Three.js and custom GLSL vertex shaders with centered Aqualytica vector branding and dual orbiting telemetry rings.
+- Routes unauthenticated visitors via **`Enter Sign In / Workspace`** to `/login` (and authenticated users directly to the Workspace Dashboard).
 
-#### 2. Interactive Liquid Wave Fill Cards (`LiquidWaveCard.jsx`)
-- Dual-layered canvas sine waves ($y = A \sin(\omega x + \phi)$) dynamically filling metric containers to match sensor measurements.
-- Real-time color transitions: cyan/teal for compliant metrics, amber for borderline warnings, and crimson for hazardous levels.
+#### 2. Authentication, Google OAuth & Profile Persistence (`AuthPage.jsx`, `SocialButtons.jsx`, `Profile.jsx`)
+- Database-backed email/username login (`POST /api/auth/login`) and user registration (`POST /api/auth/register`) with BCrypt password hashing.
+- Google Identity Services Sign-In (`POST /api/auth/google`) with automatic origin check and contextual whitelisting notice when `window.location.origin` is unauthorized.
+- Dedicated Profile management (`PUT /api/auth/profile` & `PUT /api/auth/password`) for updating account username and changing passwords.
 
-#### 3. Real-Time Hardware Testing & Simulation (`HardwareTestResult.jsx`)
-- Dedicated hardware trigger console that initiates instantaneous multi-sensor tests on live ESP32 hardware via MQTT.
-- Displays comprehensive calibrated metrics alongside calculated physical parameters (Salinity, Hardness, and Carbonates).
+#### 3. Settings-Driven BIS Threshold Alerts & Live Stream (`Navbar.jsx`, `RegulatoryThresholdsTab.jsx`, `Telemetry.jsx`)
+- Evaluates incoming Supabase Realtime rows (`useSupabaseRealtime.js` with unique per-instance channels) and recent records against active `Strict Acceptable Limit Only` or `Dual-Tier BIS Limit` rules configured in Settings.
+- Surfaces live alerts inside the Navbar Notification Bell with severity indicators, optional Web Audio alert chimes, and Browser Notification support.
+- Live Telemetry (`/telemetry`) displays real-time Recharts stream graphs with `10px` axis ticks, calculated parameters, and hardware status.
 
-#### 4. Water Quality Health Gauge (WQS)
-- Composite algorithmic safety index (0–100%) computed in real time.
-- Animated neon SVG circular progress ring categorizing water as:
-  - **Extremely Good** ($\ge 85\%$)
-  - **Safe** ($70\% - 84\%$)
-  - **Warning Threshold** ($50\% - 69\%$)
-  - **Contaminated** ($< 50\%$)
+#### 4. Side-by-Side Sample Comparison & Modern Laboratory Test Certificate (`HistoryTable.jsx`, `SampleComparisonModal.jsx`, `exportUtils.js`)
+- Filterable Record Ledger (`/history`) allows selecting up to 2 samples to open an interactive comparison modal showing absolute delta (`B - A`), percentage change, BIS status checks, and water usage suitability shifts.
+- One-click **TEST CERTIFICATE** print export conforms to `BIS IS 10500:2012` with standardized `IS 3025` test protocols, single-page tabular layout, and laboratory sign-off blocks.
 
-#### 5. Laboratory PDF Export Utility
-- Standardized `@media print` layout formatting that converts any record into a formal water laboratory certification with validation seals, watermarks, checklist verification, and signature blocks.
+#### 5. Interactive Water Analysis, BIS Reference & Liquid Wave Cards (`Prediction.jsx`, `BisStandards.jsx`, `LiquidWaveCard.jsx`)
+- Dual-layered canvas sine wave cards dynamically reflect normalized sensor readings with status-based color transitions.
+- Live hardware trigger (`POST /api/telemetry/trigger-test`), `/model-info` 300-tree Random Forest diagnostics, and concise `BIS Standards`, `Analytics`, `Error Console`, `About System`, and `Handbook` pages.
 
 ---
 
@@ -292,9 +311,18 @@ Built with React 19, Vite, and TailwindCSS, the Aqualytica portal offers a cyber
   ```
 - **Response**: `200 OK` (Saved entity with database ID and timestamp)
 
-#### Fetch Historical Records Ledger
-- **Endpoint**: `GET /api/history`
-- **Response**: Array of historical telemetry records and ML potability classifications.
+#### Authentication & Profile Endpoints (`AuthController`)
+- `POST /api/auth/register` — Register a new user with username, email, and BCrypt-hashed password.
+- `POST /api/auth/login` — Authenticate via email or username and password.
+- `POST /api/auth/google` — Authenticate using Google Identity ID tokens.
+- `PUT /api/auth/profile` — Persist updated username for an existing account.
+- `PUT /api/auth/password` — Verify current password and update password hash.
+
+#### Batch Ingestion & Paginated History (`PredictionController`, `HistoryController`, `DashboardController`, `HealthController`)
+- `POST /api/telemetry/batch` — Ingest an array of telemetry readings in one call.
+- `GET /api/dashboard` — Fetch aggregated summary statistics and recent classifications.
+- `GET /api/history` / `GET /api/history/recent` / `GET /api/history/page` — Retrieve full, recent, or paginated history records.
+- `GET /api/health` — Backend API readiness check.
 
 #### Fetch ESP32 Hardware Status
 - **Endpoint**: `GET /api/esp32/status`
@@ -346,6 +374,10 @@ Built with React 19, Vite, and TailwindCSS, the Aqualytica portal offers a cyber
     "guardrail_applied": false
   }
   ```
+
+#### Model Info & Feature Importance Check
+- **Endpoint**: `GET /model-info`
+- **Response**: Active `RandomForestClassifier` metadata (`300` trees), live `feature_importances_`, evaluation metrics (`82.60%` accuracy), and hardware derivation notes (`EC = TDS * 2.0 uS/cm`).
 
 #### Health Status Check
 - **Endpoint**: `GET /health`
@@ -435,16 +467,20 @@ Aqualytica has recently received major structural, regulatory, and performance i
    - Integrated Eclipse Mosquitto broker configuration (`05_ESP32/mosquitto.conf`) and created `MqttHardwareService` in Spring Boot for bidirectional pub/sub communication with the ESP32 node on LAN IP (`10.46.212.112:1883`).
    - Built the `POST /api/telemetry/trigger-test` endpoint and `HardwareTestResult` React interface for instant on-demand hardware testing with automatic retry, timeout protection, and hardware fault isolation.
 4. **Interactive 3D WebGL Hydrodynamic Entry Animation**:
-   - Built custom Three.js WebGL canvas featuring interactive fluid particle displacement, dual orbiting telemetry rings, and animated diagnostic HUD indicators.
+   - Built a Three.js WebGL canvas featuring fluid particle displacement, dual orbiting telemetry rings, centered Aqualytica logo badge, and direct Sign-In / Workspace entry routing.
 5. **WHO/BIS-10500 Ground-Truth Model Retraining & Hybrid Safety Engine**:
-   - Calibrated 16,000 dataset samples against international drinking water safety parameters, eliminating upstream label corruptions and achieving 99.91% validation accuracy.
-   - Implemented hard domain-rule safety overrides enforcing strict WHO and BIS 10500 chemical limits.
-6. **Cloud Database Resilience (HikariCP Connection Pool)**:
-   - Configured high-reliability pool settings (`max-lifetime=60000`, `idle-timeout=30000`, `connection-timeout=20000`) for seamless connectivity to Supabase PostgreSQL.
-7. **Master 1-Click Launch Orchestration**:
-   - Created `start_aqualytica.bat` to automatically spin up Mosquitto, the Python ML server, Spring Boot backend, and Vite frontend simultaneously.
-8. **Unified Security & Sensitive Data Protection**:
-   - Configured repository-wide `.gitignore` rules shielding environment variables, local certificates, and firmware compilation artifacts while preserving all local developer environments.
+   - Calibrated 10,000 stratified ground-truth samples (`80% Train / 20% Independent Test`), achieving `82.60%` test accuracy (`89.06%` precision, `88.71%` F1-score) with a 300-tree `RandomForestClassifier` (`max_depth=16`).
+   - Implemented deterministic domain-rule safety overrides enforcing WHO and BIS IS 10500:2012 limits.
+6. **Real Backend Authentication, Google OAuth Fallback & Profile Persistence**:
+   - Connected `LoginForm.jsx`, `RegisterForm.jsx`, and `Profile.jsx` to Spring Boot `/api/auth/*` endpoints (`login`, `register`, `google`, `profile`, `password`) and added automatic `window.location.origin` fallback notices on Google OAuth errors.
+7. **BIS Threshold-Driven Alert Bell & Supabase Realtime Isolation**:
+   - Replaced static mock navbar logs with live BIS rule evaluation linked to Settings (`Strict Acceptable Limit Only` vs `Dual-Tier BIS Limit`) and isolated `useSupabaseRealtime.js` WebSocket channels per component instance using `useId()`.
+8. **Side-by-Side Sample Comparison & Modern Lab Test Certificate**:
+   - Added `SampleComparisonModal.jsx` in the Record Ledger to compare any two samples (`Delta (B - A)`, `% Change`, BIS compliance, suitability shift) and redesigned the print certificate as a crisp single-page `BIS IS 10500:2012` / `IS 3025` laboratory test report.
+9. **UI Decluttering, 3D Entry Refresh & Codebase Cleanup**:
+   - Streamlined Dashboard, BIS Standards, Settings, Water Analysis, Analytics, and 3D WebGL Intro (`Enter Sign In / Workspace`), upgraded Telemetry Recharts axis legibility (`10px`), and removed unreferenced frontend modules, starter template files, and temporary test artifacts.
+10. **Master 1-Click Launch Orchestration & Security Hygiene**:
+    - Provided `start_aqualytica.bat` for simultaneous microservice startup alongside repository-wide `.gitignore` protections for local `.env` files, credentials, and cache directories.
 
 ---
 
@@ -472,7 +508,7 @@ Before submitting a pull request:
 
 <p align="center">
   <img src="https://img.shields.io/badge/Aqualytica-Water_Quality_Intelligence-00f0ff?style=for-the-badge&logo=water&logoColor=white" alt="Aqualytica Badge" />
-  <img src="https://img.shields.io/badge/Built_With-Spring_Boot_3_%7C_React_18_%7C_MQTT_%7C_Python_ML-00e676?style=for-the-badge" alt="Tech Stack Badge" />
+  <img src="https://img.shields.io/badge/Built_With-Spring_Boot_3_%7C_React_19_%7C_MQTT_%7C_Python_ML-00e676?style=for-the-badge" alt="Tech Stack Badge" />
 </p>
 
 <p align="center">

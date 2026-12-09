@@ -51,6 +51,11 @@ function App() {
     if (userData) {
       localStorage.setItem("wqms-username", userData.username || userData.fullName || "Analyst");
       localStorage.setItem("wqms-email", userData.email || "");
+      if (userData.authProvider) {
+        localStorage.setItem("wqms-auth-provider", userData.authProvider);
+      } else {
+        localStorage.removeItem("wqms-auth-provider");
+      }
     }
     navigate("/");
   };

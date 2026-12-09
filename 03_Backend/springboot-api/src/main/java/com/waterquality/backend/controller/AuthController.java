@@ -35,38 +35,107 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody UserRegistrationDto registrationDto) {
-        if (userRepository.existsByEmail(registrationDto.getEmail())) {
+        String cleanEmail = registrationDto.getEmail() != null ? registrationDto.getEmail().trim().toLowerCase() : "";
+        String cleanUsername = registrationDto.getUsername() != null ? registrationDto.getUsername().trim() : "";
+
+        if (cleanEmail.isEmpty() || cleanUsername.isEmpty() || registrationDto.getPassword() == null || registrationDto.getPassword().length() < 6) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Valid name, email, and password (min 6 chars) are required."));
+        }
+        if (userRepository.existsByEmail(cleanEmail)) {
             return ResponseEntity.badRequest().body(Map.of("message", "Email is already registered."));
         }
-        if (userRepository.existsByUsername(registrationDto.getUsername())) {
+        if (userRepository.existsByUsername(cleanUsername)) {
             return ResponseEntity.badRequest().body(Map.of("message", "Username is already taken."));
         }
 
         User user = new User();
-        user.setUsername(registrationDto.getUsername());
-        user.setEmail(registrationDto.getEmail());
+        user.setUsername(cleanUsername);
+        user.setEmail(cleanEmail);
         user.setPassword(passwordEncoder.encode(registrationDto.getPassword()));
         user.setAuthProvider(User.AuthProvider.LOCAL);
 
         userRepository.save(user);
 
-        return ResponseEntity.ok(Map.of("message", "User registered successfully!"));
+        return ResponseEntity.ok(Map.of(
+                "message", "User registered successfully!",
+                "username", user.getUsername(),
+                "email", user.getEmail()
+        ));
     }
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody UserLoginDto loginDto) {
-        User user = userRepository.findByEmail(loginDto.getEmail())
-                .orElse(null);
+        String identifier = loginDto.getEmail() != null ? loginDto.getEmail().trim() : "";
+        User user = userRepository.findByEmail(identifier.toLowerCase())
+                .orElseGet(() -> userRepository.findByUsername(identifier).orElse(null));
 
         if (user != null && passwordEncoder.matches(loginDto.getPassword(), user.getPassword())) {
             Map<String, Object> response = new HashMap<>();
             response.put("message", "Login successful!");
             response.put("username", user.getUsername());
             response.put("email", user.getEmail());
+            response.put("authProvider", user.getAuthProvider().name());
+            if (user.getProfilePicture() != null) {
+                response.put("profilePicture", user.getProfilePicture());
+            }
             return ResponseEntity.ok(response);
         }
 
-        return ResponseEntity.status(401).body(Map.of("message", "Access Denied: Invalid email or security token."));
+        return ResponseEntity.status(401).body(Map.of("message", "Invalid email/username or password."));
+    }
+
+    @PutMapping("/profile")
+    public ResponseEntity<?> updateProfile(@RequestBody Map<String, String> body) {
+        String email = body.getOrDefault("email", "").trim().toLowerCase();
+        String newUsername = body.getOrDefault("username", "").trim();
+
+        if (email.isEmpty() || newUsername.isEmpty()) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Email and new username are required."));
+        }
+
+        User user = userRepository.findByEmail(email).orElse(null);
+        if (user == null) {
+            return ResponseEntity.status(404).body(Map.of("message", "Account not found for email: " + email));
+        }
+
+        User existingByName = userRepository.findByUsername(newUsername).orElse(null);
+        if (existingByName != null && !existingByName.getId().equals(user.getId())) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Username is already taken."));
+        }
+
+        user.setUsername(newUsername);
+        userRepository.save(user);
+
+        return ResponseEntity.ok(Map.of(
+                "message", "Username updated successfully.",
+                "username", user.getUsername(),
+                "email", user.getEmail()
+        ));
+    }
+
+    @PutMapping("/password")
+    public ResponseEntity<?> updatePassword(@RequestBody Map<String, String> body) {
+        String email = body.getOrDefault("email", "").trim().toLowerCase();
+        String currentPassword = body.getOrDefault("currentPassword", "");
+        String newPassword = body.getOrDefault("newPassword", "");
+
+        if (email.isEmpty() || currentPassword.isEmpty() || newPassword.length() < 6) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Current password and a new password (min 6 chars) are required."));
+        }
+
+        User user = userRepository.findByEmail(email).orElse(null);
+        if (user == null) {
+            return ResponseEntity.status(404).body(Map.of("message", "Account not found for email: " + email));
+        }
+
+        if (!passwordEncoder.matches(currentPassword, user.getPassword())) {
+            return ResponseEntity.status(401).body(Map.of("message", "Current password is incorrect."));
+        }
+
+        user.setPassword(passwordEncoder.encode(newPassword));
+        userRepository.save(user);
+
+        return ResponseEntity.ok(Map.of("message", "Password updated successfully."));
     }
 
     @PostMapping("/google")

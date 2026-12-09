@@ -5,6 +5,8 @@ import * as z from "zod";
 import { motion } from "framer-motion";
 import { Mail, Lock, Eye, EyeOff } from "lucide-react";
 import SocialButtons from "./SocialButtons";
+import api from "../../services/api";
+import { useToast } from "../../context/ToastContext";
 
 const loginSchema = z.object({
   email: z.string().nonempty("Username or Email is required"),
@@ -12,8 +14,10 @@ const loginSchema = z.object({
 });
 
 const LoginForm = ({ onSwitchToRegister, onLoginSuccess }) => {
+  const toast = useToast();
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmittingState, setIsSubmittingState] = useState(false);
+  const [authError, setAuthError] = useState("");
 
   const {
     register,
@@ -26,9 +30,26 @@ const LoginForm = ({ onSwitchToRegister, onLoginSuccess }) => {
 
   const onSubmit = async (data) => {
     setIsSubmittingState(true);
-    await new Promise((res) => setTimeout(res, 800));
-    setIsSubmittingState(false);
-    if (onLoginSuccess) onLoginSuccess(data);
+    setAuthError("");
+    try {
+      const response = await api.post("/auth/login", {
+        email: data.email.trim(),
+        password: data.password
+      });
+      const resData = response.data || {};
+      toast.showSuccess(`Welcome back, ${resData.username || data.email}!`);
+      if (onLoginSuccess) onLoginSuccess(resData);
+    } catch (err) {
+      const msg =
+        err.response?.data?.message ||
+        (err.code === "ERR_NETWORK"
+          ? "Cannot reach authentication server (port 8080)."
+          : "Invalid email/username or password.");
+      setAuthError(msg);
+      toast.showError(msg);
+    } finally {
+      setIsSubmittingState(false);
+    }
   };
 
   const inputStyle = {
@@ -57,6 +78,7 @@ const LoginForm = ({ onSwitchToRegister, onLoginSuccess }) => {
           <input
             {...register("email")}
             type="text"
+            autoComplete="username"
             placeholder="Enter your email or username"
             style={inputStyle}
             className={`w-full bg-[#060b16] border-2 ${
@@ -77,6 +99,7 @@ const LoginForm = ({ onSwitchToRegister, onLoginSuccess }) => {
           <input
             {...register("password")}
             type={showPassword ? "text" : "password"}
+            autoComplete="current-password"
             placeholder="Enter your password"
             style={{ ...inputStyle, paddingRight: "52px" }}
             className={`w-full bg-[#060b16] border-2 ${
@@ -106,6 +129,12 @@ const LoginForm = ({ onSwitchToRegister, onLoginSuccess }) => {
         </label>
       </div>
 
+      {authError && (
+        <div className="p-3 bg-red-950/60 border border-red-500/60 text-xs font-semibold text-red-300">
+          {authError}
+        </div>
+      )}
+
       {/* Sign In Button */}
       <div className="pt-1">
         <motion.button
@@ -133,7 +162,8 @@ const LoginForm = ({ onSwitchToRegister, onLoginSuccess }) => {
           if (onLoginSuccess) onLoginSuccess(data);
         }}
         onError={(msg) => {
-          console.error("Google login error:", msg);
+          setAuthError(msg);
+          toast.showError(msg);
         }}
       />
 

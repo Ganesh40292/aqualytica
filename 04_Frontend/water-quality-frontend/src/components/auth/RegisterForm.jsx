@@ -5,6 +5,8 @@ import * as z from "zod";
 import { motion, AnimatePresence } from "framer-motion";
 import { User, Mail, Lock, Eye, EyeOff, X } from "lucide-react";
 import SocialButtons from "./SocialButtons";
+import api from "../../services/api";
+import { useToast } from "../../context/ToastContext";
 
 const registerSchema = z
   .object({
@@ -20,9 +22,11 @@ const registerSchema = z
   });
 
 const RegisterForm = ({ onSwitchToLogin, onRegisterSuccess }) => {
+  const toast = useToast();
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmittingState, setIsSubmittingState] = useState(false);
   const [modalType, setModalType] = useState(null); // 'terms' or 'privacy'
+  const [registerError, setRegisterError] = useState("");
 
   const {
     register,
@@ -39,9 +43,32 @@ const RegisterForm = ({ onSwitchToLogin, onRegisterSuccess }) => {
 
   const onSubmit = async (data) => {
     setIsSubmittingState(true);
-    await new Promise((res) => setTimeout(res, 800));
-    setIsSubmittingState(false);
-    if (onRegisterSuccess) onRegisterSuccess(data);
+    setRegisterError("");
+    try {
+      const response = await api.post("/auth/register", {
+        username: data.fullName.trim(),
+        email: data.email.trim(),
+        password: data.password
+      });
+      const resData = response.data || {};
+      toast.showSuccess("Account created successfully!");
+      if (onRegisterSuccess) {
+        onRegisterSuccess({
+          username: resData.username || data.fullName.trim(),
+          email: resData.email || data.email.trim()
+        });
+      }
+    } catch (err) {
+      const msg =
+        err.response?.data?.message ||
+        (err.code === "ERR_NETWORK"
+          ? "Cannot reach registration server (port 8080)."
+          : "Registration failed. Please verify your details.");
+      setRegisterError(msg);
+      toast.showError(msg);
+    } finally {
+      setIsSubmittingState(false);
+    }
   };
 
   const inputStyle = {
@@ -112,6 +139,7 @@ const RegisterForm = ({ onSwitchToLogin, onRegisterSuccess }) => {
             <input
               {...register("fullName")}
               type="text"
+              autoComplete="name"
               placeholder="Enter your full name"
               style={inputStyle}
               className={inputClass(errors.fullName)}
@@ -130,6 +158,7 @@ const RegisterForm = ({ onSwitchToLogin, onRegisterSuccess }) => {
             <input
               {...register("email")}
               type="email"
+              autoComplete="email"
               placeholder="Enter your email address"
               style={inputStyle}
               className={inputClass(errors.email)}
@@ -148,6 +177,7 @@ const RegisterForm = ({ onSwitchToLogin, onRegisterSuccess }) => {
             <input
               {...register("password")}
               type={showPassword ? "text" : "password"}
+              autoComplete="new-password"
               placeholder="Create a strong password"
               style={{ ...inputStyle, paddingRight: "56px" }}
               className={inputClass(errors.password)}
@@ -173,6 +203,7 @@ const RegisterForm = ({ onSwitchToLogin, onRegisterSuccess }) => {
             <input
               {...register("confirmPassword")}
               type={showPassword ? "text" : "password"}
+              autoComplete="new-password"
               placeholder="Re-enter your password"
               style={inputStyle}
               className={inputClass(errors.confirmPassword)}
@@ -211,6 +242,12 @@ const RegisterForm = ({ onSwitchToLogin, onRegisterSuccess }) => {
           {errors.terms && <p className="text-xs text-red-400 font-semibold mt-1 pl-7">{errors.terms.message}</p>}
         </div>
 
+        {registerError && (
+          <div className="p-3 bg-red-950/60 border border-red-500/60 text-xs font-semibold text-red-300">
+            {registerError}
+          </div>
+        )}
+
         {/* Create Account Button */}
         <div className="pt-2">
           <motion.button
@@ -242,7 +279,8 @@ const RegisterForm = ({ onSwitchToLogin, onRegisterSuccess }) => {
             if (onRegisterSuccess) onRegisterSuccess(data);
           }}
           onError={(msg) => {
-            console.error("Google register error:", msg);
+            setRegisterError(msg);
+            toast.showError(msg);
           }}
         />
 

@@ -3,6 +3,7 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import PageWrapper from "../../components/common/PageWrapper";
 import { User, ShieldCheck, Mail, KeyRound, Eye, EyeOff, UserCheck } from "lucide-react";
 import { useToast } from "../../context/ToastContext";
+import api from "../../services/api";
 
 const Profile = () => {
   const toast = useToast();
@@ -16,12 +17,15 @@ const Profile = () => {
   
   const [editUsername, setEditUsername] = useState(username);
 
+  const storedEmail = localStorage.getItem("wqms-email") || "";
   const analyst = {
-    role: "Lead Chemist",
-    id: "ANALYST_04",
-    email: "a.sharma@aqualytica.org",
-    joined: "March 15, 2024"
+    role: localStorage.getItem("wqms-role") || "Operator / Analyst",
+    id: localStorage.getItem("wqms-auth-provider") === "GOOGLE" ? "GOOGLE_OAUTH" : "LOCAL_ACCOUNT",
+    email: storedEmail || "No email linked (sign in with registered account)",
+    joined: "Active Session"
   };
+  const [savingProfile, setSavingProfile] = useState(false);
+  const [savingPassword, setSavingPassword] = useState(false);
 
   // Change Password Form State
   const [passwords, setPasswords] = useState({
@@ -182,7 +186,7 @@ const Profile = () => {
     setPasswords((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handlePasswordSubmit = (e) => {
+  const handlePasswordSubmit = async (e) => {
     e.preventDefault();
     if (!passwords.current || !passwords.new || !passwords.confirm) {
       toast.showWarning("Please fill in all password fields.");
@@ -196,24 +200,52 @@ const Profile = () => {
       toast.showWarning("New password must be at least 6 characters long.");
       return;
     }
+    if (!storedEmail) {
+      toast.showError("No registered email linked to this session.");
+      return;
+    }
 
-    toast.showSuccess("Credentials updated. Security key saved.");
-    setPasswords({ current: "", new: "", confirm: "" });
+    setSavingPassword(true);
+    try {
+      await api.put("/auth/password", {
+        email: storedEmail,
+        currentPassword: passwords.current,
+        newPassword: passwords.new
+      });
+      toast.showSuccess("Password updated successfully.");
+      setPasswords({ current: "", new: "", confirm: "" });
+    } catch (err) {
+      toast.showError(err.response?.data?.message || "Failed to update password.");
+    } finally {
+      setSavingPassword(false);
+    }
   };
 
-  const handleUsernameSubmit = (e) => {
+  const handleUsernameSubmit = async (e) => {
     e.preventDefault();
-    if (!editUsername.trim()) {
+    const nextName = editUsername.trim();
+    if (!nextName) {
       toast.showWarning("Username cannot be empty.");
       return;
     }
-    
-    localStorage.setItem("wqms-username", editUsername.trim());
-    setUsername(editUsername.trim());
-    toast.showSuccess("Username updated successfully.");
-    
-    // Broadcast event to update sidebar instantly
-    window.dispatchEvent(new Event("storage"));
+
+    setSavingProfile(true);
+    try {
+      if (storedEmail) {
+        await api.put("/auth/profile", {
+          email: storedEmail,
+          username: nextName
+        });
+      }
+      localStorage.setItem("wqms-username", nextName);
+      setUsername(nextName);
+      toast.showSuccess("Username updated successfully.");
+      window.dispatchEvent(new Event("storage"));
+    } catch (err) {
+      toast.showError(err.response?.data?.message || "Failed to update username.");
+    } finally {
+      setSavingProfile(false);
+    }
   };
 
   const toggleShowPass = (field) => {
@@ -314,9 +346,10 @@ const Profile = () => {
 
               <button
                 type="submit"
-                className="sm:w-44 bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs uppercase tracking-wider rounded-none px-5 py-3.5 transition-colors cursor-pointer"
+                disabled={savingProfile}
+                className="sm:w-44 bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 text-white font-bold text-xs uppercase tracking-wider rounded-none px-5 py-3.5 transition-colors cursor-pointer"
               >
-                Save Username
+                {savingProfile ? "Saving..." : "Save Username"}
               </button>
             </form>
           </div>
@@ -339,6 +372,7 @@ const Profile = () => {
                     <input
                       type={showPass.current ? "text" : "password"}
                       name="current"
+                      autoComplete="current-password"
                       value={passwords.current}
                       onChange={handleChange}
                       placeholder="••••••••"
@@ -361,6 +395,7 @@ const Profile = () => {
                     <input
                       type={showPass.new ? "text" : "password"}
                       name="new"
+                      autoComplete="new-password"
                       value={passwords.new}
                       onChange={handleChange}
                       placeholder="Min 6 chars"
@@ -383,6 +418,7 @@ const Profile = () => {
                     <input
                       type={showPass.confirm ? "text" : "password"}
                       name="confirm"
+                      autoComplete="new-password"
                       value={passwords.confirm}
                       onChange={handleChange}
                       placeholder="••••••••"
@@ -401,9 +437,10 @@ const Profile = () => {
 
               <button
                 type="submit"
-                className="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs uppercase tracking-wider rounded-none py-3.5 transition-colors cursor-pointer"
+                disabled={savingPassword}
+                className="w-full bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 text-white font-bold text-xs uppercase tracking-wider rounded-none py-3.5 transition-colors cursor-pointer"
               >
-                Update Password Key
+                {savingPassword ? "Updating..." : "Update Password Key"}
               </button>
             </form>
           </div>

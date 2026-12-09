@@ -1,7 +1,8 @@
 import React, { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, RefreshCw, ChevronLeft, ChevronRight, ArrowUpDown, Printer, ChevronDown, ChevronUp, Clock, Shield, Lightbulb, SlidersHorizontal, AlertTriangle } from "lucide-react";
+import { Search, RefreshCw, ChevronLeft, ChevronRight, ArrowUpDown, Printer, ChevronDown, ChevronUp, Clock, Shield, Lightbulb, SlidersHorizontal, AlertTriangle, GitCompare } from "lucide-react";
 import StatusBadge from "../common/StatusBadge";
+import SampleComparisonModal from "./SampleComparisonModal";
 
 import ExportButton from "../common/ExportButton";
 import { exportToCSV, exportExactPageToPDF, exportWaterQualityMonitoringReport } from "../../utils/exportUtils";
@@ -62,6 +63,20 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
   const [endDate, setEndDate] = useState("");
   const [anomaliesOnly, setAnomaliesOnly] = useState(false);
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
+  const [compareIds, setCompareIds] = useState([]);
+  const [showCompareModal, setShowCompareModal] = useState(false);
+
+  const toggleCompareId = (id) => {
+    setCompareIds((prev) => {
+      if (prev.includes(id)) return prev.filter((x) => x !== id);
+      if (prev.length >= 2) return [prev[1], id];
+      return [...prev, id];
+    });
+  };
+
+  const compareSamples = useMemo(() => {
+    return compareIds.map((cid) => history.find((h) => h.id === cid)).filter(Boolean);
+  }, [compareIds, history]);
 
   // Quick Date Preset handler
   const handleDatePreset = (preset) => {
@@ -296,6 +311,40 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
             />
           </div>
         </div>
+
+        {/* Comparison Selection Bar */}
+        {compareIds.length > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 bg-cyan-950/30 border border-cyan-500/40 text-xs">
+            <div className="flex items-center gap-2 text-cyan-200 font-semibold">
+              <GitCompare size={14} className="text-cyan-400" />
+              <span>
+                {compareIds.length === 1
+                  ? `1 sample selected (#${compareIds[0]}). Select 1 more row to compare side-by-side.`
+                  : `2 samples selected (#${compareIds[0]} & #${compareIds[1]}) ready for comparison.`}
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                disabled={compareSamples.length !== 2}
+                onClick={() => setShowCompareModal(true)}
+                className="px-3 py-1.5 bg-cyan-600 hover:bg-cyan-500 disabled:opacity-40 text-white font-bold uppercase text-[11px] tracking-wider cursor-pointer disabled:cursor-not-allowed"
+              >
+                Compare Selected
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setCompareIds([]);
+                  setShowCompareModal(false);
+                }}
+                className="px-2.5 py-1.5 bg-slate-900 border border-slate-700 text-slate-300 hover:text-white text-[11px] font-bold cursor-pointer"
+              >
+                Clear
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Slide-down Advanced Filters Panel */}
@@ -406,6 +455,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="border-b border-slate-800 bg-slate-900/30 text-slate-400 text-[11px] font-bold uppercase tracking-wider">
+              <th className="px-3 py-3 text-center whitespace-nowrap" title="Select up to 2 samples to compare">Cmp</th>
               <th className="px-3 py-3 whitespace-nowrap">#</th>
               <th className="px-3 py-3 whitespace-nowrap cursor-pointer hover:text-slate-200" onClick={() => handleSort("ph")}>
                 pH <ArrowUpDown className="w-3 h-3 inline ml-0.5" />
@@ -437,7 +487,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
           <tbody className="divide-y divide-slate-800/40 text-sm font-medium text-slate-300">
             {paginatedHistory.length === 0 ? (
               <tr>
-                <td colSpan={10} className="p-8 text-center text-slate-500 font-semibold">
+                <td colSpan={11} className="p-8 text-center text-slate-500 font-semibold">
                   No evaluation records match the filter query
                 </td>
               </tr>
@@ -462,6 +512,15 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                       className={`hover:bg-slate-800/30 transition-colors cursor-pointer text-xs ${isExpanded ? "bg-slate-800/40" : ""}`}
                       onClick={() => toggleExpandRow(item.id)}
                     >
+                      <td className="px-3 py-3 text-center" onClick={(e) => e.stopPropagation()}>
+                        <input
+                          type="checkbox"
+                          checked={compareIds.includes(item.id)}
+                          onChange={() => toggleCompareId(item.id)}
+                          aria-label={`Select record ${item.id} for comparison`}
+                          className="w-3.5 h-3.5 accent-cyan-500 cursor-pointer"
+                        />
+                      </td>
                       <td className="px-3 py-3 text-xs font-bold text-slate-400 whitespace-nowrap">
                         <span className="inline-flex items-center gap-1.5">
                           {isExpanded ? <ChevronUp size={12} className="text-cyan-400" /> : <ChevronDown size={12} />}
@@ -503,7 +562,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                     <AnimatePresence>
                       {isExpanded && (
                         <tr>
-                          <td colSpan={10} className="p-0 bg-slate-950/45 border-t border-b border-slate-900">
+                          <td colSpan={11} className="p-0 bg-slate-950/45 border-t border-b border-slate-900">
                             <motion.div
                               initial={{ height: 0, opacity: 0 }}
                               animate={{ height: "auto", opacity: 1 }}
@@ -645,6 +704,14 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
             </button>
           </div>
         </div>
+      )}
+
+      {showCompareModal && compareSamples.length === 2 && (
+        <SampleComparisonModal
+          sampleA={compareSamples[0]}
+          sampleB={compareSamples[1]}
+          onClose={() => setShowCompareModal(false)}
+        />
       )}
     </div>
   );

@@ -174,7 +174,7 @@ const Telemetry = () => {
             </div>
           ) : (
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={historyData} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
+              <AreaChart data={historyData} margin={{ top: 5, right: 5, left: -14, bottom: 0 }}>
                 <defs>
                   <linearGradient id={`grad-${dataKey}`} x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor={color.hex} stopOpacity={0.25} />
@@ -186,11 +186,11 @@ const Telemetry = () => {
                   tickFormatter={(val) =>
                     val ? new Date(val).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : ""
                   }
-                  stroke="#475569"
-                  fontSize={8}
+                  stroke="#64748b"
+                  fontSize={10}
                   tickLine={false}
                 />
-                <YAxis stroke="#475569" fontSize={8} domain={domain} tickLine={false} />
+                <YAxis stroke="#64748b" fontSize={10} domain={domain} tickLine={false} />
                 <Tooltip content={<GlassmorphicTooltip unit={unit} />} />
                 <Area
                   type="monotone"

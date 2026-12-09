@@ -17,8 +17,13 @@ const RegulatoryThresholdsTab = () => {
     localStorage.setItem("wqms-threshold-strict", String(strictMode));
     localStorage.setItem("wqms-alert-audio", String(alertAudio));
     localStorage.setItem("wqms-alert-banner", String(alertBanner));
+    window.dispatchEvent(new Event("aqualytica:thresholds-updated"));
 
-    playSplashChime();
+    if (alertBanner && typeof Notification !== "undefined" && Notification.permission === "default") {
+      Notification.requestPermission().catch(() => {});
+    }
+
+    if (alertAudio) playSplashChime();
     toast.showSuccess("BIS threshold and alert rules saved");
   };
 
@@ -30,6 +35,7 @@ const RegulatoryThresholdsTab = () => {
     localStorage.removeItem("wqms-threshold-strict");
     localStorage.removeItem("wqms-alert-audio");
     localStorage.removeItem("wqms-alert-banner");
+    window.dispatchEvent(new Event("aqualytica:thresholds-updated"));
 
     toast.showInfo("Restored standard BIS IS 10500:2012 profile");
   };

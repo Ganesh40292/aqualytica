@@ -1,25 +1,42 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { 
-  Bell, 
-  Volume2, 
-  VolumeX, 
-  AlertTriangle, 
-  AlertOctagon, 
-  ShieldAlert, 
-  Cpu, 
-  X, 
-  CheckCircle2, 
+import {
+  Bell,
+  Volume2,
+  VolumeX,
+  AlertTriangle,
+  ShieldAlert,
+  Cpu,
+  X,
+  CheckCircle2,
   Info,
   Clock
 } from "lucide-react";
+import { useToast } from "../../context/ToastContext";
 
 export default function SystemAlertAnnunciator({ activeRecord, esp32Connected }) {
-  const [audioEnabled, setAudioEnabled] = useState(false);
+  const toast = useToast();
+  const [strictMode, setStrictMode] = useState(() => localStorage.getItem("wqms-threshold-strict") === "true");
+  const [alertBanner, setAlertBanner] = useState(() => localStorage.getItem("wqms-alert-banner") !== "false");
+  const [audioEnabled, setAudioEnabled] = useState(() => localStorage.getItem("wqms-alert-audio") !== "false");
   const [activeAlerts, setActiveAlerts] = useState([]);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const audioContextRef = useRef(null);
   const lastAlertKeyRef = useRef("");
+
+  useEffect(() => {
+    const syncRules = () => {
+      setStrictMode(localStorage.getItem("wqms-threshold-strict") === "true");
+      setAlertBanner(localStorage.getItem("wqms-alert-banner") !== "false");
+      setAudioEnabled(localStorage.getItem("wqms-alert-audio") !== "false");
+    };
+    window.addEventListener("storage", syncRules);
+    window.addEventListener("aqualytica:thresholds-updated", syncRules);
+    return () => {
+      window.removeEventListener("storage", syncRules);
+      window.removeEventListener("aqualytica:thresholds-updated", syncRules);
+    };
+  }, []);
 
   // Synthesize acoustic chime using browser's built-in Web Audio API (Zero external assets needed)
   const playAlertSound = useCallback((type = "warning") => {
@@ -85,6 +102,32 @@ export default function SystemAlertAnnunciator({ activeRecord, esp32Connected })
       });
     }
 
+    // 1b. Parameter-level threshold check honoring Settings mode (Strict Acceptable vs Dual-Tier BIS)
+    const phVal = activeRecord.ph !== undefined && activeRecord.ph !== null ? Number(activeRecord.ph) : null;
+    const turbVal = activeRecord.turbidity !== undefined && activeRecord.turbidity !== null ? Number(activeRecord.turbidity) : null;
+    const tdsVal = activeRecord.totalDissolvedSolids !== undefined && activeRecord.totalDissolvedSolids !== null ? Number(activeRecord.totalDissolvedSolids) : null;
+    const breaches = [];
+    if (phVal !== null && (phVal < 6.5 || phVal > 8.5)) {
+      breaches.push(`pH ${phVal.toFixed(2)} (BIS: 6.5–8.5)`);
+    }
+    if (turbVal !== null && turbVal > (strictMode ? 1.0 : 5.0)) {
+      breaches.push(`Turbidity ${turbVal.toFixed(2)} NTU (${strictMode ? "Strict <= 1.0" : "Max <= 5.0"})`);
+    }
+    if (tdsVal !== null && tdsVal > (strictMode ? 500 : 2000)) {
+      breaches.push(`TDS ${Math.round(tdsVal)} mg/L (${strictMode ? "Strict <= 500" : "Max <= 2000"})`);
+    }
+    if (breaches.length > 0 && isSafe) {
+      newAlerts.push({
+        id: `thresh-${activeRecord.id || Date.now()}-${strictMode ? "strict" : "std"}`,
+        level: "WARNING",
+        title: strictMode ? "Strict BIS Target Exceeded" : "BIS Threshold Breach",
+        detail: `Parameter limit alert (${strictMode ? "Strict Mode" : "Dual-Tier"}): ${breaches.join(", ")}.`,
+        time: timestampStr,
+        icon: ShieldAlert,
+        color: "text-amber-400 border-amber-600/50 bg-amber-950/40"
+      });
+    }
+
     // 2. Check Anomaly detection
     if (activeRecord.isAnomaly) {
       newAlerts.push({
@@ -135,15 +178,34 @@ export default function SystemAlertAnnunciator({ activeRecord, esp32Connected })
           return [...additions, ...prev].slice(0, 8); // Keep top 8
         });
 
+        const criticalAlert = newAlerts.find(a => a.level === "CRITICAL");
+        const warningAlert = newAlerts.find(a => a.level === "WARNING");
+        const primaryAlert = criticalAlert || warningAlert;
+
+        if (primaryAlert && alertBanner) {
+          if (criticalAlert) {
+            toast.showError(`${criticalAlert.title}: ${criticalAlert.detail}`);
+          } else if (warningAlert) {
+            toast.showWarning(`${warningAlert.title}: ${warningAlert.detail}`);
+          }
+          if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+            try {
+              new Notification(`Aqualytica Alert: ${primaryAlert.title}`, { body: primaryAlert.detail });
+            } catch {
+              // Ignore notification failures on restricted contexts
+            }
+          }
+        }
+
         // Trigger chime if critical
-        if (newAlerts.some(a => a.level === "CRITICAL")) {
+        if (criticalAlert) {
           playAlertSound("critical");
-        } else {
+        } else if (warningAlert) {
           playAlertSound("warning");
         }
       }
     }
-  }, [activeRecord, esp32Connected, playAlertSound]);
+  }, [activeRecord, esp32Connected, playAlertSound, strictMode, alertBanner, toast]);
 
   const dismissAlert = (id) => {
     setActiveAlerts(prev => prev.filter(a => a.id !== id));
@@ -187,11 +249,18 @@ export default function SystemAlertAnnunciator({ activeRecord, esp32Connected })
           </div>
         </div>
 
-        {/* Acoustic Chime Toggle */}
+        {/* Rule Profile & Acoustic Chime Toggle */}
         <div className="flex items-center gap-2 text-xs">
+          <span className="hidden md:inline-block px-2 py-1 border border-slate-800 bg-slate-950 text-[10px] font-bold uppercase text-slate-400">
+            {strictMode ? "Strict BIS" : "Dual-Tier BIS"}
+          </span>
           <button
             type="button"
-            onClick={() => setAudioEnabled(!audioEnabled)}
+            onClick={() => {
+              const next = !audioEnabled;
+              setAudioEnabled(next);
+              localStorage.setItem("wqms-alert-audio", String(next));
+            }}
             className={`flex items-center gap-1.5 px-2.5 py-1 border rounded-none cursor-pointer text-[11px] font-bold transition-all ${
               audioEnabled 
                 ? "bg-cyan-950/60 border-cyan-500/60 text-cyan-300 shadow-[0_0_8px_rgba(6,182,212,0.2)]" 

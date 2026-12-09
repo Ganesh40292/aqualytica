@@ -6,6 +6,7 @@ const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || "1095651319432
 const SocialButtons = ({ onSuccess, onError }) => {
   const [loading, setLoading] = useState(false);
   const [gsiReady, setGsiReady] = useState(false);
+  const [oauthNotice, setOauthNotice] = useState("");
   const isGsiInitialized = useRef(false);
 
   const handleGoogleToken = useCallback(async (idToken) => {
@@ -76,6 +77,9 @@ const SocialButtons = ({ onSuccess, onError }) => {
                 handleGoogleToken(response.credential);
               }
             },
+            error_callback: () => {
+              setOauthNotice(`Authorize ${window.location.origin} in Google Cloud Console OAuth origins, or sign in with email.`);
+            }
           });
           isGsiInitialized.current = true;
         }
@@ -90,6 +94,7 @@ const SocialButtons = ({ onSuccess, onError }) => {
         });
       } catch (e) {
         console.error("GSI render error:", e);
+        setOauthNotice("Google Sign-In unavailable in this browser session. Use Email/Password login above.");
       }
     }
   }, [handleGoogleToken]);
@@ -154,6 +159,11 @@ const SocialButtons = ({ onSuccess, onError }) => {
       )}
 
       {loading && <p className="text-xs font-bold text-cyan-400 mt-2">Authenticating with Google...</p>}
+      {oauthNotice && (
+        <p className="text-[11px] text-amber-300/90 mt-2 text-center leading-snug max-w-sm">
+          {oauthNotice}
+        </p>
+      )}
     </div>
   );
 };

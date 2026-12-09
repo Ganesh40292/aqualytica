@@ -125,7 +125,7 @@ export default function FeatureImportanceHUD() {
             </span>
             <span className="px-3 py-1 rounded-none bg-slate-800/90 border border-slate-700/80 text-slate-200 text-xs font-semibold flex items-center gap-1.5">
               <Layers size={13} className="text-emerald-400" />
-              scikit-learn Random Forest (100 Trees)
+              scikit-learn Random Forest ({modelInfo?.n_estimators || 300} Trees)
             </span>
             <span className="px-2.5 py-1 rounded-none bg-emerald-950/60 border border-emerald-800/60 text-emerald-400 text-[11px] font-mono font-bold flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-none bg-emerald-400 animate-pulse" />
@@ -269,7 +269,7 @@ export default function FeatureImportanceHUD() {
               <div className="p-2.5 rounded-none bg-slate-900/70 border border-slate-800/80">
                 <span className="text-[10px] font-bold text-slate-400 uppercase block">5 Model Inputs</span>
                 <span className="text-xs font-mono font-bold text-emerald-300 mt-1 block">Full Feature Vector</span>
-                <span className="text-[9px] text-slate-500 font-mono">Random Forest 100D</span>
+                <span className="text-[9px] text-slate-500 font-mono">Random Forest ({modelInfo?.n_estimators || 300} Trees)</span>
               </div>
             </div>
           </div>

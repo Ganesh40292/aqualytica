@@ -1,14 +1,56 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { Bell, User } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSimulation } from "../../context/SimulationContext";
+import { useToast } from "../../context/ToastContext";
+import { useSupabaseRealtime } from "../../hooks/useSupabaseRealtime";
+import { getRecentHistory } from "../../services/historyService";
+import { playWarningChime } from "../../utils/audioHelper";
 import HardwareHeartbeatHUD from "./HardwareHeartbeatHUD";
+
+const evaluateRecordAlerts = (record, strictMode) => {
+  if (!record) return [];
+  const alerts = [];
+  const ph = record.ph !== undefined && record.ph !== null ? Number(record.ph) : null;
+  const turb = record.turbidity !== undefined && record.turbidity !== null ? Number(record.turbidity) : null;
+  const tds = record.totalDissolvedSolids !== undefined && record.totalDissolvedSolids !== null ? Number(record.totalDissolvedSolids) : null;
+  const temp = record.temperature !== undefined && record.temperature !== null ? Number(record.temperature) : null;
+
+  if (temp !== null && temp < 0) {
+    alerts.push({ severity: "critical", text: "Hardware probe disconnected (DS18B20 reporting < 0°C)" });
+  }
+  const breaches = [];
+  if (ph !== null && (ph < 6.5 || ph > 8.5)) {
+    breaches.push(`pH ${ph.toFixed(2)}`);
+  }
+  if (turb !== null && turb > (strictMode ? 1.0 : 5.0)) {
+    breaches.push(`Turbidity ${turb.toFixed(2)} NTU`);
+  }
+  if (tds !== null && tds > (strictMode ? 500 : 2000)) {
+    breaches.push(`TDS ${Math.round(tds)} mg/L`);
+  }
+
+  if (breaches.length > 0) {
+    const isCritical =
+      (ph !== null && (ph < 6.5 || ph > 8.5)) ||
+      (turb !== null && turb > 5.0) ||
+      (tds !== null && tds > 2000);
+    alerts.push({
+      severity: isCritical ? "critical" : "warning",
+      text: `${strictMode ? "Strict BIS" : "BIS Limit"} breach (#${record.id || "Live"}): ${breaches.join(", ")}`
+    });
+  }
+  return alerts;
+};
 
 const Navbar = () => {
   const location = useLocation();
+  const toast = useToast();
   const [showNotifications, setShowNotifications] = useState(false);
   const { isSimulating, activePreset, returnToLiveHardware } = useSimulation();
+  const [strictMode, setStrictMode] = useState(() => localStorage.getItem("wqms-threshold-strict") === "true");
+  const lastAlertKeyRef = useRef("");
 
   // Dynamic Page Titles Mapper
   const getPageTitle = (path) => {
@@ -42,38 +84,101 @@ const Navbar = () => {
 
   const pageTitle = getPageTitle(location.pathname);
 
-  // Stateful live logs notification registry
+  // Live notification registry (driven by BIS thresholds & incoming telemetry)
   const [notifications, setNotifications] = useState([
-    { id: 1, text: "BIS IS 10500:2012 physicochemical compliance rules active", time: "1 min ago", read: false },
-    { id: 2, text: "Telemetry gateway connected to Mosquitto MQTT broker (Port 1883)", time: "3 min ago", read: false },
-    { id: 3, text: "PostgreSQL water quality ledger synchronized", time: "5 min ago", read: true }
+    { id: 1, severity: "info", text: "BIS IS 10500:2012 physicochemical monitoring active", time: "Active", read: true }
   ]);
 
-  // Periodically insert live system verification logs
+  const checkSampleAgainstRules = useCallback((record, announceToast = false) => {
+    if (!record) return;
+    const isStrict = localStorage.getItem("wqms-threshold-strict") === "true";
+    const bannerOn = localStorage.getItem("wqms-alert-banner") !== "false";
+    const audioOn = localStorage.getItem("wqms-alert-audio") !== "false";
+    setStrictMode(isStrict);
+
+    const detected = evaluateRecordAlerts(record, isStrict);
+    if (detected.length === 0) return;
+
+    const sig = `${record.id || "live"}-${isStrict ? "strict" : "std"}-${detected.map((d) => d.text).join("|")}`;
+    if (sig === lastAlertKeyRef.current) return;
+    lastAlertKeyRef.current = sig;
+
+    const timeStr = record.predictedAt
+      ? new Date(record.predictedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      : "Just now";
+
+    setNotifications((prev) => [
+      ...detected.map((d, idx) => ({
+        id: `${Date.now()}-${idx}`,
+        severity: d.severity,
+        text: d.text,
+        time: timeStr,
+        read: false
+      })),
+      ...prev.slice(0, 8)
+    ]);
+
+    if (announceToast && bannerOn) {
+      const top = detected[0];
+      if (top.severity === "critical") {
+        toast.showError(top.text);
+      } else {
+        toast.showWarning(top.text);
+      }
+      if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+        try {
+          new Notification("Aqualytica Threshold Alert", { body: top.text });
+        } catch {
+          // Ignore browser notification restrictions
+        }
+      }
+      if (audioOn) {
+        playWarningChime();
+      }
+    }
+  }, [toast]);
+
+  // Evaluate latest sample when settings change or on initial mount
   useEffect(() => {
-    const logs = [
-      "Spring Boot REST service health check: OK (Port 8080)",
-      "Water potability analysis API check: OK (Port 5000)",
-      "PostgreSQL database transaction ledger synchronized",
-      "Calculated Conductivity check: EC = TDS × 2.0 µS/cm",
-      "BIS IS 10500:2012 parameter bounds active across 5 sensors"
-    ];
+    let active = true;
+    const evaluateLatest = async (announceToast) => {
+      try {
+        const recent = await getRecentHistory();
+        if (active && Array.isArray(recent) && recent.length > 0) {
+          checkSampleAgainstRules(recent[0], announceToast);
+        }
+      } catch {
+        // Silent when backend is temporarily unreachable
+      }
+    };
 
-    const interval = setInterval(() => {
-      const randomLog = logs[Math.floor(Math.random() * logs.length)];
-      setNotifications((prev) => [
-        {
-          id: Date.now(),
-          text: randomLog,
-          time: "Just now",
-          read: false
-        },
-        ...prev.slice(0, 9) // Limit to 10 recent entries
-      ]);
-    }, 20000); // Push a new log entry every 20 seconds
+    const timer = setTimeout(() => evaluateLatest(false), 1200);
+    const handleRuleChange = () => {
+      lastAlertKeyRef.current = "";
+      evaluateLatest(true);
+    };
 
-    return () => clearInterval(interval);
-  }, []);
+    window.addEventListener("storage", handleRuleChange);
+    window.addEventListener("aqualytica:thresholds-updated", handleRuleChange);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+      window.removeEventListener("storage", handleRuleChange);
+      window.removeEventListener("aqualytica:thresholds-updated", handleRuleChange);
+    };
+  }, [checkSampleAgainstRules]);
+
+  // Listen for live Supabase telemetry arrivals
+  useSupabaseRealtime(
+    useCallback(
+      (payload) => {
+        if (payload && payload.ph !== undefined) {
+          checkSampleAgainstRules(payload, true);
+        }
+      },
+      [checkSampleAgainstRules]
+    )
+  );
 
   const unreadCount = notifications.filter((n) => !n.read).length;
 
@@ -149,8 +254,13 @@ const Navbar = () => {
                 transition={{ duration: 0.15 }}
                 className="absolute right-0 mt-3 w-80 bg-slate-900/95 backdrop-blur-2xl border border-slate-800 rounded-none p-4 shadow-[0_10px_30px_rgba(0,0,0,0.5)] z-50 space-y-3"
               >
-                <div className="flex justify-between items-center border-b border-slate-800 pb-2">
-                  <h4 className="text-xs font-black uppercase tracking-wider text-slate-300">System Notifications</h4>
+                <div className="flex justify-between items-center border-b border-slate-800 pb-2 gap-2">
+                  <div className="flex items-center gap-2">
+                    <h4 className="text-xs font-black uppercase tracking-wider text-slate-300">System Notifications</h4>
+                    <span className={`text-[9px] font-bold px-1.5 py-0.5 border uppercase ${strictMode ? "text-amber-300 border-amber-600/50 bg-amber-950/50" : "text-cyan-300 border-cyan-700/50 bg-cyan-950/40"}`}>
+                      {strictMode ? "Strict BIS" : "Dual-Tier"}
+                    </span>
+                  </div>
                   <div className="flex items-center gap-2">
                     {unreadCount > 0 && (
                       <button 
@@ -185,8 +295,8 @@ const Navbar = () => {
                         }`}
                       >
                         <div className="relative flex h-2 w-2 shrink-0 mt-1.5">
-                          {!alert.read && <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>}
-                          <span className={`relative inline-flex rounded-full h-2 w-2 ${alert.read ? "bg-slate-700" : "bg-cyan-500"}`}></span>
+                          {!alert.read && <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${alert.severity === "critical" ? "bg-rose-400" : alert.severity === "warning" ? "bg-amber-400" : "bg-cyan-400"}`}></span>}
+                          <span className={`relative inline-flex rounded-full h-2 w-2 ${alert.read ? "bg-slate-700" : alert.severity === "critical" ? "bg-rose-500" : alert.severity === "warning" ? "bg-amber-500" : "bg-cyan-500"}`}></span>
                         </div>
                         <div className="space-y-0.5 min-w-0">
                           <p className={`text-[10px] leading-normal ${alert.read ? "font-medium text-slate-500" : "font-semibold text-slate-300"}`}>{alert.text}</p>

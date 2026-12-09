@@ -4,13 +4,13 @@ import AqualyticaLogo from "./AqualyticaLogo";
 
 const QUOTES = [
   "“Safe water is the fundamental foundation of life, health, and human dignity.”",
-  "“AI-powered real-time water quality intelligence at your fingertips.”",
-  "“Precision hardware sensing & machine learning predictions for a sustainable future.”",
-  "“Continuous monitoring, immediate alerts, and uncompromised potability verification.”",
-  "“Empowering communities with transparent water safety analytics.”",
+  "“Real-time physicochemical water monitoring aligned with BIS IS 10500:2012.”",
+  "“Calibrated ESP32 sensor telemetry paired with deterministic safety checks.”",
+  "“Continuous monitoring, rapid alerts, and reliable potability verification.”",
+  "“Transparent water quality metrics for clean and safe drinking supplies.”",
   "“Pure water is the world's first and foremost medicine.” — Slovak Proverb",
-  "“Instant telemetry diagnostics backed by Random Forest ML classification.”",
-  "“Transforming environmental telemetry into actionable potability insights.”"
+  "“Instant telemetry diagnostics with Random Forest potability screening.”",
+  "“Turning in-situ sensor measurements into actionable water safety reports.”"
 ];
 
 const AISceneLeft = ({ activeTab = "login" }) => {

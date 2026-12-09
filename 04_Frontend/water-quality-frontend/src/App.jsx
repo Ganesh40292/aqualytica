@@ -27,10 +27,17 @@ const RouteFallback = () => (
 function App() {
   const location = useLocation();
   const navigate = useNavigate();
-  const [initializing, setInitializing] = useState(true);
+  const [initializing, setInitializing] = useState(() => {
+    return sessionStorage.getItem("wqms-intro-seen") !== "true";
+  });
   const [isLoggedIn, setIsLoggedIn] = useState(() => {
     return localStorage.getItem("wqms-logged-in") === "true";
   });
+
+  const handleIntroComplete = () => {
+    sessionStorage.setItem("wqms-intro-seen", "true");
+    setInitializing(false);
+  };
 
   useEffect(() => {
     if (!initializing && isLoggedIn && (location.pathname === "/login" || location.pathname === "/auth")) {
@@ -56,7 +63,7 @@ function App() {
           <InitialLoader
             key="boot-loader"
             isLoggedIn={isLoggedIn}
-            onComplete={() => setInitializing(false)}
+            onComplete={handleIntroComplete}
           />
         )}
       </AnimatePresence>

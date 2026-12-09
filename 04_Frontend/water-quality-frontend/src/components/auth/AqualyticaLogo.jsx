@@ -114,7 +114,7 @@ const AqualyticaLogo = ({ className = "w-64 h-64", showText = true }) => {
       {showText && (
         <div className="text-center mt-6 space-y-2">
           {/* Logo Brand Title */}
-          <h1 className="text-4xl font-extrabold tracking-tight text-white flex items-center justify-center gap-1">
+          <h1 className="text-4xl font-extrabold tracking-tight text-white flex items-center justify-center whitespace-nowrap">
             <span className="text-white">Aqualy</span>
             <span className="bg-gradient-to-r from-cyan-400 via-sky-400 to-emerald-400 bg-clip-text text-transparent">
               tica
@@ -125,7 +125,7 @@ const AqualyticaLogo = ({ className = "w-64 h-64", showText = true }) => {
           <div className="flex items-center justify-center gap-3 pt-1">
             <div className="h-[1px] w-8 bg-cyan-500/50" />
             <span className="text-xs font-semibold text-cyan-300 tracking-wider">
-              AI Water Quality Intelligence Platform
+              Water Quality Monitoring Platform
             </span>
             <div className="h-[1px] w-8 bg-emerald-500/50" />
           </div>

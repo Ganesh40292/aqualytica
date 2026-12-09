@@ -302,82 +302,82 @@ const Telemetry = () => {
       {recentData && (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 items-stretch">
           {/* pH */}
-          <div className="p-4 rounded-none bg-slate-900/40 border border-slate-800/60 hover:border-cyan-500/30 transition-all flex flex-col justify-between h-full min-h-[115px]">
-            <div className="flex items-center justify-between text-slate-400">
+          <div className="p-4 rounded-none bg-slate-950/80 backdrop-blur-xl border border-slate-800/80 hover:border-cyan-500/40 transition-all flex flex-col justify-between h-full min-h-[115px] shadow-lg">
+            <div className="flex items-center justify-between text-slate-300">
               <span className="text-xs font-bold">pH Level</span>
               <Activity className="w-4 h-4 text-cyan-400" />
             </div>
-            <div className="text-2xl font-black text-slate-100 font-mono my-1">
+            <div className="text-2xl font-black text-white font-mono my-1">
               {recentData.ph !== null && recentData.ph !== undefined ? Number(recentData.ph).toFixed(2) : "N/A"}
             </div>
-            <div className="text-[10px] text-slate-500 flex justify-between">
-              <span>Standard: 6.5–8.5</span>
-              <span className={recentData.ph >= 6.5 && recentData.ph <= 8.5 ? "text-green-400" : "text-amber-400"}>
+            <div className="text-[11px] text-slate-400 flex justify-between pt-1 border-t border-slate-800/60">
+              <span>BIS: 6.5–8.5</span>
+              <span className={recentData.ph >= 6.5 && recentData.ph <= 8.5 ? "text-emerald-400 font-semibold" : "text-amber-400 font-semibold"}>
                 {recentData.ph >= 6.5 && recentData.ph <= 8.5 ? "Normal" : "Alert"}
               </span>
             </div>
           </div>
 
           {/* Temperature */}
-          <div className="p-4 rounded-none bg-slate-900/40 border border-slate-800/60 hover:border-rose-500/30 transition-all flex flex-col justify-between h-full min-h-[115px]">
-            <div className="flex items-center justify-between text-slate-400">
+          <div className="p-4 rounded-none bg-slate-950/80 backdrop-blur-xl border border-slate-800/80 hover:border-sky-500/40 transition-all flex flex-col justify-between h-full min-h-[115px] shadow-lg">
+            <div className="flex items-center justify-between text-slate-300">
               <span className="text-xs font-bold">Temperature</span>
-              <Thermometer className="w-4 h-4 text-rose-400" />
+              <Thermometer className="w-4 h-4 text-sky-400" />
             </div>
-            <div className="text-2xl font-black text-slate-100 font-mono my-1">
+            <div className="text-2xl font-black text-white font-mono my-1">
               {recentData.temperature !== null && recentData.temperature !== undefined
                 ? `${Number(recentData.temperature).toFixed(1)}°C`
                 : "N/A"}
             </div>
-            <div className="text-[10px] text-slate-500 flex justify-between">
-              <span>Ideal: 15–25°C</span>
-              <span className="text-slate-400">DS18B20 OneWire</span>
+            <div className="text-[11px] text-slate-400 flex justify-between pt-1 border-t border-slate-800/60">
+              <span>Ambient</span>
+              <span className="text-slate-300">DS18B20</span>
             </div>
           </div>
 
           {/* Turbidity */}
-          <div className="p-4 rounded-none bg-slate-900/40 border border-slate-800/60 hover:border-teal-500/30 transition-all flex flex-col justify-between h-full min-h-[115px]">
-            <div className="flex items-center justify-between text-slate-400">
+          <div className="p-4 rounded-none bg-slate-950/80 backdrop-blur-xl border border-slate-800/80 hover:border-teal-500/40 transition-all flex flex-col justify-between h-full min-h-[115px] shadow-lg">
+            <div className="flex items-center justify-between text-slate-300">
               <span className="text-xs font-bold">Turbidity</span>
               <Wind className="w-4 h-4 text-teal-400" />
             </div>
-            <div className="text-2xl font-black text-slate-100 font-mono my-1">
+            <div className="text-2xl font-black text-white font-mono my-1">
               {recentData.turbidity !== null && recentData.turbidity !== undefined
                 ? `${Number(recentData.turbidity).toFixed(2)}`
                 : "N/A"}{" "}
               <span className="text-xs text-slate-400">NTU</span>
             </div>
-            <div className="text-[10px] text-slate-500 flex justify-between">
-              <span>Safe: &lt; 1.0 NTU</span>
-              <span className={recentData.turbidity <= 1.0 ? "text-green-400" : "text-amber-400"}>
-                {recentData.turbidity <= 1.0 ? "Pristine" : "Cloudy"}
+            <div className="text-[11px] text-slate-400 flex justify-between pt-1 border-t border-slate-800/60">
+              <span>BIS: ≤ 1.0 NTU</span>
+              <span className={recentData.turbidity <= 1.0 ? "text-emerald-400 font-semibold" : "text-amber-400 font-semibold"}>
+                {recentData.turbidity <= 1.0 ? "Clear" : "Elevated"}
               </span>
             </div>
           </div>
 
           {/* TDS */}
-          <div className="p-4 rounded-none bg-slate-900/40 border border-slate-800/60 hover:border-blue-500/30 transition-all flex flex-col justify-between h-full min-h-[115px]">
-            <div className="flex items-center justify-between text-slate-400">
+          <div className="p-4 rounded-none bg-slate-950/80 backdrop-blur-xl border border-slate-800/80 hover:border-blue-500/40 transition-all flex flex-col justify-between h-full min-h-[115px] shadow-lg">
+            <div className="flex items-center justify-between text-slate-300">
               <span className="text-xs font-bold">Dissolved Solids</span>
               <Layers className="w-4 h-4 text-blue-400" />
             </div>
-            <div className="text-2xl font-black text-slate-100 font-mono my-1">
+            <div className="text-2xl font-black text-white font-mono my-1">
               {recentData.totalDissolvedSolids !== null && recentData.totalDissolvedSolids !== undefined
                 ? Number(recentData.totalDissolvedSolids).toFixed(1)
                 : "N/A"}{" "}
               <span className="text-xs text-slate-400">ppm</span>
             </div>
-            <div className="text-[10px] text-slate-500 flex justify-between">
-              <span>Safe: &lt; 300 ppm</span>
-              <span className={recentData.totalDissolvedSolids <= 300 ? "text-green-400" : "text-amber-400"}>
-                {recentData.totalDissolvedSolids <= 300 ? "Optimal" : "Elevated"}
+            <div className="text-[11px] text-slate-400 flex justify-between pt-1 border-t border-slate-800/60">
+              <span>BIS: ≤ 500 ppm</span>
+              <span className={recentData.totalDissolvedSolids <= 500 ? "text-emerald-400 font-semibold" : "text-amber-400 font-semibold"}>
+                {recentData.totalDissolvedSolids <= 500 ? "Optimal" : "Elevated"}
               </span>
             </div>
           </div>
 
           {/* Conductivity (Calculated) */}
-          <div className="p-4 rounded-none bg-slate-900/40 border border-emerald-500/30 hover:border-emerald-500/50 transition-all flex flex-col justify-between h-full min-h-[115px]">
-            <div className="flex items-center justify-between text-slate-400">
+          <div className="p-4 rounded-none bg-slate-950/80 backdrop-blur-xl border border-emerald-500/35 hover:border-emerald-500/60 transition-all flex flex-col justify-between h-full min-h-[115px] shadow-lg">
+            <div className="flex items-center justify-between text-slate-300">
               <span className="text-xs font-bold text-emerald-300">Conductivity</span>
               <Zap className="w-4 h-4 text-emerald-400" />
             </div>
@@ -387,9 +387,9 @@ const Telemetry = () => {
                 : "N/A"}{" "}
               <span className="text-xs text-emerald-300/80">µS/cm</span>
             </div>
-            <div className="text-[10px] text-emerald-400/70 flex justify-between font-mono">
+            <div className="text-[11px] text-emerald-300/80 flex justify-between font-mono pt-1 border-t border-slate-800/60">
               <span>EC = TDS × 2.0</span>
-              <span>Calculated</span>
+              <span>Derived</span>
             </div>
           </div>
         </div>

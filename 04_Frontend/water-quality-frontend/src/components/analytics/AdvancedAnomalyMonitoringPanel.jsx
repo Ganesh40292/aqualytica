@@ -144,7 +144,7 @@ export default function AdvancedAnomalyMonitoringPanel({ history = [] }) {
           <div className="text-2xl font-black font-mono text-purple-400">
             {anomalyRate}%
           </div>
-          <p className="text-[10px] text-slate-500">Contamination contamination sensitivity: 0.05</p>
+          <p className="text-[10px] text-slate-400">Contamination sensitivity: 0.05</p>
         </div>
 
         <div className="p-3.5 bg-slate-950/70 border border-emerald-500/40 rounded-none space-y-1">
@@ -242,40 +242,29 @@ export default function AdvancedAnomalyMonitoringPanel({ history = [] }) {
         )}
       </div>
 
-      {/* Conceptual Distinction Matrix (Mandatory Phase 3 Requirement) */}
-      <div className="p-4 sm:p-5 bg-slate-950/90 border border-slate-800 rounded-none space-y-3 font-mono">
-        <div className="flex items-center gap-2 text-cyan-400 text-xs sm:text-sm font-bold uppercase tracking-wider">
-          <Info size={16} />
-          <span>Scientific Differentiation: What Each Metric Means</span>
+      {/* Concise Metric Definitions */}
+      <div className="p-4 bg-slate-950/90 border border-slate-800 rounded-none space-y-3">
+        <div className="flex items-center gap-2 text-cyan-400 text-xs font-bold uppercase tracking-wider">
+          <Info size={15} />
+          <span>Diagnostic Classification Basis</span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="p-3.5 bg-slate-900/50 border border-slate-800 rounded-none space-y-1.5 flex flex-col justify-between h-full">
-            <span className="text-cyan-400 font-bold block text-xs uppercase tracking-wide">1. Water Potability</span>
-            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-normal">
-              Random Forest classification of water drinkability based on 5 physical-chemical features evaluated against statutory potability baselines.
-            </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs text-slate-300">
+          <div className="p-3 bg-slate-900/60 border border-slate-800 rounded-none space-y-1">
+            <span className="text-cyan-400 font-bold block uppercase">1. Potability</span>
+            <p>Random Forest classification checked against BIS IS 10500:2012 limits.</p>
           </div>
-
-          <div className="p-3.5 bg-slate-900/50 border border-slate-800 rounded-none space-y-1.5 flex flex-col justify-between h-full">
-            <span className="text-purple-400 font-bold block text-xs uppercase tracking-wide">2. Model Confidence</span>
-            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-normal">
-              Tree ensemble consensus vote margin (e.g. 89.1% trees agree on class assignment). Reflects estimator agreement, not overall test accuracy.
-            </p>
+          <div className="p-3 bg-slate-900/60 border border-slate-800 rounded-none space-y-1">
+            <span className="text-purple-400 font-bold block uppercase">2. Confidence</span>
+            <p>Tree-vote agreement across the classifier ensemble for the predicted label.</p>
           </div>
-
-          <div className="p-3.5 bg-slate-900/50 border border-slate-800 rounded-none space-y-1.5 flex flex-col justify-between h-full">
-            <span className="text-amber-400 font-bold block text-xs uppercase tracking-wide">3. Anomaly Detection</span>
-            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-normal">
-              Isolation Forest spatial distance check flagging outlier sensor spikes or atypical contamination profiles in multi-dimensional feature space.
-            </p>
+          <div className="p-3 bg-slate-900/60 border border-slate-800 rounded-none space-y-1">
+            <span className="text-amber-400 font-bold block uppercase">3. Anomaly Check</span>
+            <p>Isolation Forest flags sudden spikes or abnormal sensor combinations.</p>
           </div>
-
-          <div className="p-3.5 bg-slate-900/50 border border-slate-800 rounded-none space-y-1.5 flex flex-col justify-between h-full">
-            <span className="text-rose-400 font-bold block text-xs uppercase tracking-wide">4. Hardware Fault</span>
-            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-normal">
-              Physical probe disconnection or electrical open-circuit (e.g. DS18B20 reporting -127°C due to severed 1-Wire pull-up resistor line).
-            </p>
+          <div className="p-3 bg-slate-900/60 border border-slate-800 rounded-none space-y-1">
+            <span className="text-rose-400 font-bold block uppercase">4. Hardware Fault</span>
+            <p>Flags disconnected or shorted probes (such as DS18B20 reporting -127&deg;C).</p>
           </div>
         </div>
       </div>

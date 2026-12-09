@@ -10,6 +10,7 @@ const LiquidWaveCard = ({
   maxVal, // Max full scale
   safeMin, // BIS safe min
   safeMax, // BIS safe max
+  rangeLabel = null,
   themeColor = "cyan",
   history = [] // Recent readings array for sparkline trend
 }) => {
@@ -154,7 +155,7 @@ const LiquidWaveCard = ({
       }}
       whileHover={{ y: -5, transition: { duration: 0.2 } }}
       onClick={handleCardClick}
-      className={`h-full bg-slate-900/60 backdrop-blur-2xl rounded-none p-5 shadow-2xl border transition-all duration-300 relative overflow-hidden flex flex-col items-center justify-between text-center min-h-[195px] cursor-pointer group ${cardBorderColor} before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent`}
+      className={`h-full bg-slate-950/75 backdrop-blur-2xl rounded-none p-5 shadow-2xl border transition-all duration-300 relative overflow-hidden flex flex-col items-center justify-between text-center min-h-[195px] cursor-pointer group ${cardBorderColor} before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent`}
     >
       {/* Wave Background Canvas */}
       <canvas
@@ -164,7 +165,7 @@ const LiquidWaveCard = ({
 
       {/* Top Bar: Title & Status Indicator */}
       <div className="w-full flex items-center justify-between z-10 relative">
-        <span className="text-[11px] font-bold text-slate-300 uppercase tracking-wider text-left line-clamp-1">{title}</span>
+        <span className="text-[10.5px] font-bold text-slate-300 uppercase tracking-wider text-left whitespace-nowrap">{title}</span>
         <div className="flex items-center gap-1.5 shrink-0 ml-2">
           {isSafe ? (
             <CheckCircle2 className="w-4 h-4 text-emerald-400" />
@@ -227,7 +228,7 @@ const LiquidWaveCard = ({
           {isSafe ? "Within Limit" : "Limit Breached"}
         </span>
         <span className="text-[10px] font-mono text-slate-400">
-          BIS: {safeMin}–{safeMax}
+          {rangeLabel || `BIS: ${safeMin}–${safeMax}`}
         </span>
       </div>
     </motion.div>

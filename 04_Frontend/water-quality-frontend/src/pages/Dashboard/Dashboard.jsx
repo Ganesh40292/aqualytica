@@ -248,13 +248,14 @@ function Dashboard() {
                 history={recentHistory.map((h) => Number(h.turbidity) || 0)}
               />
               <LiquidWaveCard
-                title="Total Dissolved Solids"
+                title="TDS (Dissolved)"
                 value={activeRecord ? activeRecord.totalDissolvedSolids : 180}
                 unit="mg/L"
                 minVal={0}
                 maxVal={1000}
                 safeMin={0}
                 safeMax={500}
+                rangeLabel="BIS: ≤ 500"
                 themeColor="green"
                 history={recentHistory.map((h) => Number(h.totalDissolvedSolids) || 0)}
               />
@@ -266,7 +267,8 @@ function Dashboard() {
                 maxVal={50}
                 safeMin={20}
                 safeMax={30}
-                themeColor="orange"
+                rangeLabel="Ambient: 20–30"
+                themeColor="teal"
                 history={recentHistory.map((h) => Number(h.temperature || h.temp) || 25.0)}
               />
               <LiquidWaveCard
@@ -277,6 +279,7 @@ function Dashboard() {
                 maxVal={2000}
                 safeMin={0}
                 safeMax={1000}
+                rangeLabel="Info: ≤ 1000"
                 themeColor="cyan"
                 history={recentHistory.map((h) => Number(h.conductivity || (h.totalDissolvedSolids * 2.0)) || 0)}
               />

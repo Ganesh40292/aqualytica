@@ -221,187 +221,194 @@ const Profile = () => {
   };
 
   return (
-    <PageWrapper className="flex flex-col items-center gap-8 py-6 relative overflow-hidden">
-      
-      {/* Centered 3D Parallax Profile Card */}
-      <motion.div
-        ref={cardRef}
-        onMouseMove={handleMouseMoveCard}
-        onMouseLeave={handleMouseLeaveCard}
-        style={{
-          rotateX,
-          rotateY,
-          transformStyle: "preserve-3d"
-        }}
-        className="w-full max-w-md aspect-square bg-slate-900/30 backdrop-blur-3xl border border-slate-800/40 rounded-none p-8 shadow-2xl relative overflow-hidden flex flex-col items-center justify-center text-center z-10 perspective-[1000px] select-none"
-      >
-        {/* Background Interactive Floating Water Droplets Canvas (Inside Card) */}
-        <canvas 
-          ref={canvasRef} 
-          className="absolute inset-0 pointer-events-none z-0" 
-        />
-
-        <div 
-          style={{ transform: "translateZ(20px)" }}
-          className="absolute top-0 right-0 w-48 h-48 bg-cyan-500/5 rounded-none blur-2xl pointer-events-none" 
-        />
-        
-        {/* Avatar ring */}
-        <div 
-          style={{ transform: "translateZ(70px)" }}
-          className="relative w-32 h-32 rounded-none p-[3px] bg-gradient-to-tr from-cyan-500 to-teal-400 shrink-0 shadow-[0_0_25px_rgba(6,182,212,0.25)] mb-6 z-10"
-        >
-          <div className="w-full h-full rounded-none bg-slate-900 flex items-center justify-center border border-slate-950">
-            <User className="w-14 h-14 text-slate-400" />
-          </div>
-          <span className="absolute bottom-1.5 right-1.5 w-6.5 h-6.5 rounded-none bg-green-500 border-4 border-slate-900" />
-        </div>
-
-        <h3 
-          style={{ transform: "translateZ(40px)" }}
-          className="text-3xl font-black text-slate-100 flex items-center gap-2 justify-center z-10"
-        >
-          {username}
-          <ShieldCheck className="w-7 h-7 text-cyan-400 shrink-0" />
-        </h3>
-      </motion.div>
-
-      {/* Personal Details Section */}
-      <div className="w-full max-w-md bg-slate-900/30 backdrop-blur-3xl border border-slate-800/40 rounded-none p-8 shadow-2xl space-y-6 z-10">
-        <h4 className="text-xl font-bold text-slate-100 uppercase tracking-wider border-b border-slate-800 pb-3 text-center">
-          Personal Details
-        </h4>
-
-        <div className="grid grid-cols-1 gap-6 text-base font-semibold">
-          <div className="flex items-center gap-4 p-5 rounded-none bg-slate-950/20 border border-slate-800">
-            <Mail className="w-6 h-6 text-cyan-400 shrink-0" />
-            <div className="text-left">
-              <p className="text-xs text-slate-500 uppercase tracking-widest font-black">Email Address</p>
-              <p className="text-slate-200 mt-1 text-base font-bold">{localStorage.getItem("wqms-email") || analyst.email}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Change Username Block */}
-      <div className="w-full max-w-md bg-slate-900/30 backdrop-blur-3xl border border-slate-800/40 rounded-none p-8 shadow-2xl space-y-6 z-10">
-        <div className="flex items-center gap-3 border-b border-slate-800 pb-3">
-          <UserCheck className="w-6 h-6 text-cyan-400 shrink-0" />
-          <h4 className="text-xl font-bold text-slate-100 uppercase tracking-wider">
-            Change Account Username
-          </h4>
-        </div>
-
-        <form onSubmit={handleUsernameSubmit} className="space-y-4">
-          <div className="flex flex-col gap-2">
-            <label className="text-xs text-slate-400 font-bold uppercase tracking-wider">New Username</label>
-            <input
-              type="text"
-              value={editUsername}
-              onChange={(e) => setEditUsername(e.target.value)}
-              placeholder="Enter username"
-              className="w-full bg-slate-950/60 border border-slate-800 rounded-none px-4 py-3.5 text-base text-slate-200 placeholder-slate-800 focus:outline-none focus:border-cyan-500/45 transition-colors"
+    <PageWrapper className="max-w-6xl mx-auto py-4">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Left Column: 3D Identity & Account Email */}
+        <div className="lg:col-span-5 space-y-6">
+          {/* 3D Parallax Profile Card */}
+          <motion.div
+            ref={cardRef}
+            onMouseMove={handleMouseMoveCard}
+            onMouseLeave={handleMouseLeaveCard}
+            style={{
+              rotateX,
+              rotateY,
+              transformStyle: "preserve-3d"
+            }}
+            className="w-full bg-slate-950/75 backdrop-blur-2xl border border-slate-800/70 rounded-none p-8 shadow-2xl relative overflow-hidden flex flex-col items-center justify-center text-center z-10 perspective-[1000px] select-none min-h-[290px]"
+          >
+            {/* Floating Water Droplets Canvas */}
+            <canvas
+              ref={canvasRef}
+              className="absolute inset-0 pointer-events-none z-0"
             />
+
+            <div
+              style={{ transform: "translateZ(20px)" }}
+              className="absolute top-0 right-0 w-48 h-48 bg-cyan-500/5 rounded-none blur-2xl pointer-events-none"
+            />
+
+            {/* Avatar ring */}
+            <div
+              style={{ transform: "translateZ(70px)" }}
+              className="relative w-28 h-28 rounded-none p-[3px] bg-gradient-to-tr from-cyan-500 to-teal-400 shrink-0 shadow-[0_0_25px_rgba(6,182,212,0.25)] mb-5 z-10"
+            >
+              <div className="w-full h-full rounded-none bg-slate-900 flex items-center justify-center border border-slate-950">
+                <User className="w-12 h-12 text-slate-300" />
+              </div>
+              <span className="absolute bottom-1.5 right-1.5 w-5 h-5 rounded-none bg-green-500 border-4 border-slate-900" />
+            </div>
+
+            <h3
+              style={{ transform: "translateZ(40px)" }}
+              className="text-2xl font-black text-slate-100 flex items-center gap-2 justify-center z-10"
+            >
+              {username}
+              <ShieldCheck className="w-6 h-6 text-cyan-400 shrink-0" />
+            </h3>
+            <p className="text-xs font-mono uppercase tracking-widest text-cyan-400/90 mt-1.5 z-10">
+              {analyst.role} &bull; {analyst.id}
+            </p>
+          </motion.div>
+
+          {/* Personal Details Section */}
+          <div className="w-full bg-slate-950/75 backdrop-blur-2xl border border-slate-800/70 rounded-none p-6 shadow-2xl space-y-4">
+            <h4 className="text-sm font-bold text-slate-100 uppercase tracking-wider border-b border-slate-800 pb-3">
+              Account Details
+            </h4>
+
+            <div className="flex items-center gap-4 p-4 rounded-none bg-slate-900/60 border border-slate-800">
+              <Mail className="w-5 h-5 text-cyan-400 shrink-0" />
+              <div className="min-w-0">
+                <p className="text-[11px] text-slate-400 uppercase tracking-wider font-bold">Email Address</p>
+                <p className="text-slate-100 mt-0.5 text-sm font-semibold truncate">
+                  {localStorage.getItem("wqms-email") || analyst.email}
+                </p>
+              </div>
+            </div>
           </div>
-
-          <button
-            type="submit"
-            className="w-full bg-cyan-600 hover:bg-cyan-500 text-slate-100 font-black text-sm uppercase tracking-widest rounded-none py-4 transition-colors cursor-pointer shadow-md hover:shadow-cyan-500/10"
-          >
-            Save Username
-          </button>
-        </form>
-      </div>
-
-      {/* Change Password Block */}
-      <div className="w-full max-w-md bg-slate-900/30 backdrop-blur-3xl border border-slate-800/40 rounded-none p-8 shadow-2xl space-y-6 z-10">
-        <div className="flex items-center gap-3 border-b border-slate-800 pb-3">
-          <KeyRound className="w-6 h-6 text-cyan-400 shrink-0" />
-          <h4 className="text-xl font-bold text-slate-100 uppercase tracking-wider">
-            Update Security Credentials
-          </h4>
         </div>
 
-        <form onSubmit={handlePasswordSubmit} className="space-y-5">
-          <div className="flex flex-col gap-5">
-            
-            {/* Current Password */}
-            <div className="flex flex-col gap-2">
-              <label className="text-xs text-slate-400 font-bold uppercase tracking-wider">Current Password</label>
-              <div className="relative flex items-center">
-                <input
-                  type={showPass.current ? "text" : "password"}
-                  name="current"
-                  value={passwords.current}
-                  onChange={handleChange}
-                  placeholder="••••••••"
-                  className="w-full bg-slate-950/60 border border-slate-800 rounded-none px-4 py-3.5 text-base text-slate-200 placeholder-slate-800 focus:outline-none focus:border-cyan-500/45 transition-colors"
-                />
-                <button
-                  type="button"
-                  onClick={() => toggleShowPass("current")}
-                  className="absolute right-3 text-slate-600 hover:text-slate-400 cursor-pointer border-none bg-transparent"
-                >
-                  {showPass.current ? <EyeOff size={18} /> : <Eye size={18} />}
-                </button>
-              </div>
+        {/* Right Column: Account Settings Forms */}
+        <div className="lg:col-span-7 space-y-6">
+          {/* Change Username Block */}
+          <div className="w-full bg-slate-950/75 backdrop-blur-2xl border border-slate-800/70 rounded-none p-6 sm:p-7 shadow-2xl space-y-5">
+            <div className="flex items-center gap-3 border-b border-slate-800 pb-3">
+              <UserCheck className="w-5 h-5 text-cyan-400 shrink-0" />
+              <h4 className="text-sm font-bold text-slate-100 uppercase tracking-wider">
+                Display Name
+              </h4>
             </div>
 
-            {/* New Password */}
-            <div className="flex flex-col gap-2">
-              <label className="text-xs text-slate-400 font-bold uppercase tracking-wider">New Password</label>
-              <div className="relative flex items-center">
+            <form onSubmit={handleUsernameSubmit} className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
+              <div className="flex-1 flex flex-col gap-1.5">
+                <label className="text-xs text-slate-400 font-bold uppercase tracking-wider">New Username</label>
                 <input
-                  type={showPass.new ? "text" : "password"}
-                  name="new"
-                  value={passwords.new}
-                  onChange={handleChange}
-                  placeholder="Min 6 chars"
-                  className="w-full bg-slate-950/60 border border-slate-800 rounded-none px-4 py-3.5 text-base text-slate-200 placeholder-slate-800 focus:outline-none focus:border-cyan-500/45 transition-colors"
+                  type="text"
+                  value={editUsername}
+                  onChange={(e) => setEditUsername(e.target.value)}
+                  placeholder="Enter username"
+                  className="w-full bg-slate-900/80 border border-slate-800 rounded-none px-4 py-3 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-cyan-500/60 transition-colors"
                 />
-                <button
-                  type="button"
-                  onClick={() => toggleShowPass("new")}
-                  className="absolute right-3 text-slate-600 hover:text-slate-400 cursor-pointer border-none bg-transparent"
-                >
-                  {showPass.new ? <EyeOff size={18} /> : <Eye size={18} />}
-                </button>
               </div>
-            </div>
 
-            {/* Confirm Password */}
-            <div className="flex flex-col gap-2">
-              <label className="text-xs text-slate-400 font-bold uppercase tracking-wider">Confirm New Password</label>
-              <div className="relative flex items-center">
-                <input
-                  type={showPass.confirm ? "text" : "password"}
-                  name="confirm"
-                  value={passwords.confirm}
-                  onChange={handleChange}
-                  placeholder="••••••••"
-                  className="w-full bg-slate-950/60 border border-slate-800 rounded-none px-4 py-3.5 text-base text-slate-200 placeholder-slate-800 focus:outline-none focus:border-cyan-500/45 transition-colors"
-                />
-                <button
-                  type="button"
-                  onClick={() => toggleShowPass("confirm")}
-                  className="absolute right-3 text-slate-600 hover:text-slate-400 cursor-pointer border-none bg-transparent"
-                >
-                  {showPass.confirm ? <EyeOff size={18} /> : <Eye size={18} />}
-                </button>
-              </div>
-            </div>
-
+              <button
+                type="submit"
+                className="sm:w-44 bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs uppercase tracking-wider rounded-none px-5 py-3.5 transition-colors cursor-pointer"
+              >
+                Save Username
+              </button>
+            </form>
           </div>
 
-          <button
-            type="submit"
-            className="w-full bg-cyan-600 hover:bg-cyan-500 text-slate-100 font-black text-sm uppercase tracking-widest rounded-none py-4 transition-colors cursor-pointer shadow-md hover:shadow-cyan-500/10"
-          >
-            Update Password Key
-          </button>
-        </form>
-      </div>
+          {/* Change Password Block */}
+          <div className="w-full bg-slate-950/75 backdrop-blur-2xl border border-slate-800/70 rounded-none p-6 sm:p-7 shadow-2xl space-y-5">
+            <div className="flex items-center gap-3 border-b border-slate-800 pb-3">
+              <KeyRound className="w-5 h-5 text-cyan-400 shrink-0" />
+              <h4 className="text-sm font-bold text-slate-100 uppercase tracking-wider">
+                Update Security Credentials
+              </h4>
+            </div>
 
+            <form onSubmit={handlePasswordSubmit} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {/* Current Password */}
+                <div className="sm:col-span-2 flex flex-col gap-1.5">
+                  <label className="text-xs text-slate-400 font-bold uppercase tracking-wider">Current Password</label>
+                  <div className="relative flex items-center">
+                    <input
+                      type={showPass.current ? "text" : "password"}
+                      name="current"
+                      value={passwords.current}
+                      onChange={handleChange}
+                      placeholder="••••••••"
+                      className="w-full bg-slate-900/80 border border-slate-800 rounded-none px-4 py-3 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-cyan-500/60 transition-colors"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => toggleShowPass("current")}
+                      className="absolute right-3 text-slate-500 hover:text-slate-300 cursor-pointer border-none bg-transparent"
+                    >
+                      {showPass.current ? <EyeOff size={17} /> : <Eye size={17} />}
+                    </button>
+                  </div>
+                </div>
+
+                {/* New Password */}
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs text-slate-400 font-bold uppercase tracking-wider">New Password</label>
+                  <div className="relative flex items-center">
+                    <input
+                      type={showPass.new ? "text" : "password"}
+                      name="new"
+                      value={passwords.new}
+                      onChange={handleChange}
+                      placeholder="Min 6 chars"
+                      className="w-full bg-slate-900/80 border border-slate-800 rounded-none px-4 py-3 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-cyan-500/60 transition-colors"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => toggleShowPass("new")}
+                      className="absolute right-3 text-slate-500 hover:text-slate-300 cursor-pointer border-none bg-transparent"
+                    >
+                      {showPass.new ? <EyeOff size={17} /> : <Eye size={17} />}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Confirm Password */}
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs text-slate-400 font-bold uppercase tracking-wider">Confirm Password</label>
+                  <div className="relative flex items-center">
+                    <input
+                      type={showPass.confirm ? "text" : "password"}
+                      name="confirm"
+                      value={passwords.confirm}
+                      onChange={handleChange}
+                      placeholder="••••••••"
+                      className="w-full bg-slate-900/80 border border-slate-800 rounded-none px-4 py-3 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-cyan-500/60 transition-colors"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => toggleShowPass("confirm")}
+                      className="absolute right-3 text-slate-500 hover:text-slate-300 cursor-pointer border-none bg-transparent"
+                    >
+                      {showPass.confirm ? <EyeOff size={17} /> : <Eye size={17} />}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                className="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs uppercase tracking-wider rounded-none py-3.5 transition-colors cursor-pointer"
+              >
+                Update Password Key
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
     </PageWrapper>
   );
 };

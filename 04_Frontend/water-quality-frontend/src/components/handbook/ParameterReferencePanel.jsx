@@ -42,10 +42,10 @@ const parameterData = [
   {
     name: "Water Temperature",
     icon: Thermometer,
-    safeRange: "15°C – 25°C Ideal",
+    safeRange: "Ambient (15–30°C)",
     unit: "°C",
-    badgeCls: "text-rose-400 bg-rose-950/60 border-rose-800/60",
-    barColor: "bg-rose-500",
+    badgeCls: "text-sky-400 bg-sky-950/60 border-sky-800/60",
+    barColor: "bg-sky-400",
     barWidth: "w-[70%]",
     description:
       "Ambient sample temperature. Crucial for thermal compensation of pH and TDS analog probe calibration curves."
@@ -53,10 +53,10 @@ const parameterData = [
   {
     name: "Electrical Conductivity (EC)",
     icon: Zap,
-    safeRange: "< 400 µS/cm",
+    safeRange: "Informational",
     unit: "µS/cm",
-    badgeCls: "text-amber-400 bg-amber-950/60 border-amber-800/60",
-    barColor: "bg-amber-400",
+    badgeCls: "text-emerald-400 bg-emerald-950/60 border-emerald-800/60",
+    barColor: "bg-emerald-400",
     barWidth: "w-[60%]",
     description:
       "Electric current conductance from dissolved ions. Functionally estimated as EC ≈ TDS × 2.0 µS/cm."

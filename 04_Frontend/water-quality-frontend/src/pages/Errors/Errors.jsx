@@ -70,6 +70,7 @@ const Errors = () => {
       checkState.db = "offline";
       addLog("error", `REST API offline: Connection refused at ${backendUrl}/api/health. Cause: ${e.message}`);
     }
+    setStatus({ ...checkState });
 
     // 2. Check Python ML
     try {
@@ -84,6 +85,7 @@ const Errors = () => {
       checkState.python = "offline";
       addLog("error", `Python ML API offline: Connection refused at ${mlUrl}/. Cause: ${e.message}`);
     }
+    setStatus({ ...checkState });
 
     // 3. Check Hardware status from latest database telemetry timestamp
     try {
@@ -187,52 +189,58 @@ const Errors = () => {
       {/* Subsystem Health Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 items-stretch">
         {/* Backend status card */}
-        <div className={`p-5 rounded-none border flex items-center justify-between h-full min-h-[88px] transition-all duration-300 ${statusIcons[status.backend]}`}>
-          <div className="flex items-center gap-3">
-            <Server className="w-6 h-6 shrink-0" />
-            <div>
-              <h4 className="text-sm font-bold text-slate-200">Spring Boot API</h4>
-              <p className="text-[10px] text-slate-400 uppercase font-semibold mt-0.5">Port 8080 Active</p>
+        <div className={`p-5 rounded-none border bg-slate-950/80 backdrop-blur-xl flex items-center justify-between gap-3 h-full min-h-[88px] transition-all duration-300 ${statusIcons[status.backend]}`}>
+          <div className="flex items-center gap-3 min-w-0">
+            <Server className="w-5 h-5 shrink-0" />
+            <div className="min-w-0">
+              <h4 className="text-sm font-bold text-slate-200 truncate">Spring Boot API</h4>
+              <p className="text-[10px] text-slate-400 uppercase font-semibold mt-0.5 truncate">Port 8080 REST</p>
             </div>
           </div>
-          <span className="text-xs font-bold uppercase">{status.backend === "online" ? "Online" : "Offline"}</span>
+          <span className="text-[10px] font-bold uppercase shrink-0 px-2 py-0.5 border border-current/30 bg-slate-950/60">
+            {status.backend === "online" ? "Online" : status.backend === "checking" ? "Checking" : "Offline"}
+          </span>
         </div>
 
         {/* DB status card */}
-        <div className={`p-5 rounded-none border flex items-center justify-between h-full min-h-[88px] transition-all duration-300 ${statusIcons[status.db]}`}>
-          <div className="flex items-center gap-3">
-            <Database className="w-6 h-6 shrink-0" />
-            <div>
-              <h4 className="text-sm font-bold text-slate-200">Supabase PostgreSQL</h4>
-              <p className="text-[10px] text-slate-400 uppercase font-semibold mt-0.5">Cloud Database</p>
+        <div className={`p-5 rounded-none border bg-slate-950/80 backdrop-blur-xl flex items-center justify-between gap-3 h-full min-h-[88px] transition-all duration-300 ${statusIcons[status.db]}`}>
+          <div className="flex items-center gap-3 min-w-0">
+            <Database className="w-5 h-5 shrink-0" />
+            <div className="min-w-0">
+              <h4 className="text-sm font-bold text-slate-200 truncate">PostgreSQL DB</h4>
+              <p className="text-[10px] text-slate-400 uppercase font-semibold mt-0.5 truncate">Supabase Storage</p>
             </div>
           </div>
-          <span className="text-xs font-bold uppercase">{status.db === "online" ? "Connected" : "Disconnected"}</span>
+          <span className="text-[10px] font-bold uppercase shrink-0 px-2 py-0.5 border border-current/30 bg-slate-950/60">
+            {status.db === "online" ? "Connected" : status.db === "checking" ? "Checking" : "Offline"}
+          </span>
         </div>
 
         {/* Python ML status card */}
-        <div className={`p-5 rounded-none border flex items-center justify-between h-full min-h-[88px] transition-all duration-300 ${statusIcons[status.python]}`}>
-          <div className="flex items-center gap-3">
-            <Brain className="w-6 h-6 shrink-0" />
-            <div>
-              <h4 className="text-sm font-bold text-slate-200">Random Forest API</h4>
-              <p className="text-[10px] text-slate-400 uppercase font-semibold mt-0.5">Flask Port 5000</p>
+        <div className={`p-5 rounded-none border bg-slate-950/80 backdrop-blur-xl flex items-center justify-between gap-3 h-full min-h-[88px] transition-all duration-300 ${statusIcons[status.python]}`}>
+          <div className="flex items-center gap-3 min-w-0">
+            <Brain className="w-5 h-5 shrink-0" />
+            <div className="min-w-0">
+              <h4 className="text-sm font-bold text-slate-200 truncate">ML Engine</h4>
+              <p className="text-[10px] text-slate-400 uppercase font-semibold mt-0.5 truncate">Flask Port 5000</p>
             </div>
           </div>
-          <span className="text-xs font-bold uppercase">{status.python === "online" ? "Online" : "Offline"}</span>
+          <span className="text-[10px] font-bold uppercase shrink-0 px-2 py-0.5 border border-current/30 bg-slate-950/60">
+            {status.python === "online" ? "Online" : status.python === "checking" ? "Checking" : "Offline"}
+          </span>
         </div>
 
         {/* Hardware telemetry status card */}
-        <div className={`p-5 rounded-none border flex items-center justify-between h-full min-h-[88px] transition-all duration-300 ${statusIcons[status.hardware]}`}>
-          <div className="flex items-center gap-3">
-            <Cpu className="w-6 h-6 shrink-0" />
-            <div>
-              <h4 className="text-sm font-bold text-slate-200">ESP32 & Mosquitto</h4>
-              <p className="text-[10px] text-slate-400 uppercase font-semibold mt-0.5">MQTT TCP :1883</p>
+        <div className={`p-5 rounded-none border bg-slate-950/80 backdrop-blur-xl flex items-center justify-between gap-3 h-full min-h-[88px] transition-all duration-300 ${statusIcons[status.hardware]}`}>
+          <div className="flex items-center gap-3 min-w-0">
+            <Cpu className="w-5 h-5 shrink-0" />
+            <div className="min-w-0">
+              <h4 className="text-sm font-bold text-slate-200 truncate">ESP32 &amp; MQTT</h4>
+              <p className="text-[10px] text-slate-400 uppercase font-semibold mt-0.5 truncate">Broker TCP :1883</p>
             </div>
           </div>
-          <span className="text-xs font-bold uppercase">
-            {status.hardware === "online" ? "Streaming" : status.hardware === "idle" ? "Idle" : "Standby"}
+          <span className="text-[10px] font-bold uppercase shrink-0 px-2 py-0.5 border border-current/30 bg-slate-950/60">
+            {status.hardware === "online" ? "Active" : status.hardware === "idle" ? "Idle" : status.hardware === "checking" ? "Checking" : "Standby"}
           </span>
         </div>
       </div>

@@ -2,15 +2,15 @@ import { useRef, useEffect, useState, useCallback } from "react";
 import * as THREE from "three";
 import { motion } from "framer-motion";
 
-const DURATION = 6.5;
-const STAGE_BOUNDARIES = [0, 1.1, 2.6, 4.1, DURATION];
+const DURATION = 6.0;
+const STAGE_BOUNDARIES = [0, 1.0, 2.3, 3.7, DURATION];
 const STAGE_NAMES = [
-  "Sensor Genesis",
+  "Sensor Acquisition",
   "Molecular Assembly",
-  "Water Convergence",
-  "Intelligence Reveal",
+  "Sample Convergence",
+  "Portal Ready",
 ];
-const TAGLINE = "REAL-TIME WATER QUALITY INTELLIGENCE";
+const TAGLINE = "WATER QUALITY MONITORING & POTABILITY ANALYSIS";
 
 const clamp = (value, minimum = 0, maximum = 1) =>
   Math.min(maximum, Math.max(minimum, value));
@@ -207,7 +207,8 @@ function DataPulseIcon() {
   );
 }
 
-const InitialLoader = ({ onComplete }) => {
+const InitialLoader = ({ onComplete, isLoggedIn = false }) => {
+  const ctaLabel = isLoggedIn ? "Enter Dashboard" : "Enter Sign-In Page";
   const mountReference = useRef(null);
   const animationApi = useRef({});
   const audioContextReference = useRef(null);
@@ -247,7 +248,10 @@ const InitialLoader = ({ onComplete }) => {
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     const canvasHost = query("#cv");
-    if (canvasHost) canvasHost.appendChild(renderer.domElement);
+    if (canvasHost) {
+      canvasHost.innerHTML = "";
+      canvasHost.appendChild(renderer.domElement);
+    }
 
     const scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(0x030a16, 0.032);
@@ -561,7 +565,7 @@ const InitialLoader = ({ onComplete }) => {
       baseCameraZ = visibleHeight / 2 / Math.tan(Math.PI / 8);
       spread = Math.min(1, aspect * 0.9);
       fontSize = Math.min(visibleHeight * 0.11, 0.95);
-      brandY = (0.5 - 0.335) * visibleHeight;
+      brandY = (0.5 - 0.30) * visibleHeight;
 
       if (ringElement) {
         const ringSize = ((fontSize * 2 * 1.75) / visibleHeight) * height;
@@ -1063,54 +1067,55 @@ const InitialLoader = ({ onComplete }) => {
       });
     };
 
+    let autoEnterTimer = null;
     const updateInterface = (time) => {
-      const technicalTagOpacity = smoothstep(1.9, 2.3, time) * (1 - smoothstep(3.1, 3.4, time));
+      const technicalTagOpacity = smoothstep(1.6, 2.0, time) * (1 - smoothstep(2.9, 3.2, time));
       if (technicalTag) technicalTag.style.opacity = technicalTagOpacity;
 
-      const ringOpacity = smoothstep(4.2, 4.8, time);
+      const ringOpacity = smoothstep(3.8, 4.4, time);
       if (ringElement) {
         ringElement.style.opacity = ringOpacity;
         ringElement.style.transform = `translate(-50%, -50%) scale(${
-          0.92 + 0.08 * smoothstep(4.2, 5, time)
+          0.92 + 0.08 * smoothstep(3.8, 4.6, time)
         })`;
       }
       if (logoBadge) {
-        const logoProgress = smoothstep(3.8, 4.7, time);
+        const logoProgress = smoothstep(3.6, 4.3, time);
         logoBadge.style.opacity = logoProgress;
-        const logoScale = 0.75 + 0.25 * easeInOutCubic(logoProgress);
+        const logoScale = 0.78 + 0.22 * easeInOutCubic(logoProgress);
         logoBadge.style.transform = `translate(-50%, -50%) scale(${logoScale})`;
       }
-      if (arc) arc.setAttribute("stroke-dashoffset", 528 * (1 - smoothstep(4.4, 5.7, time)));
+      if (arc) arc.setAttribute("stroke-dashoffset", 528 * (1 - smoothstep(4.0, 5.2, time)));
       if (orb) orb.setAttribute("transform", `rotate(${time * 35})`);
 
       letters.forEach((letter, index) => {
-        const progress = easeInOutCubic(clamp((time - 4.65 - index * 0.05) / 0.55));
+        const progress = easeInOutCubic(clamp((time - 4.15 - index * 0.045) / 0.5));
         letter.style.opacity = progress;
         letter.style.transform = `translateY(${(1 - progress) * 16}px)`;
         letter.style.filter = `blur(${(1 - progress) * 8}px)`;
       });
 
-      const taglineProgress = smoothstep(5.05, 5.55, time);
+      const taglineProgress = smoothstep(4.5, 5.05, time);
       if (tagline) {
         tagline.style.opacity = taglineProgress;
         tagline.style.transform = `translateY(${(1 - taglineProgress) * 8}px)`;
       }
 
       features.forEach((feature, index) => {
-        const progress = smoothstep(5.25 + index * 0.15, 5.4 + index * 0.15, time);
-        feature.style.opacity = 0.28 + 0.72 * progress;
-        feature.style.color = progress > 0.5 ? "#bff6ff" : "";
+        const progress = smoothstep(4.7 + index * 0.14, 4.95 + index * 0.14, time);
+        feature.style.opacity = 0.35 + 0.65 * progress;
+        feature.style.color = progress > 0.5 ? "#cffafe" : "";
         const indicator = feature.firstElementChild;
         if (indicator) {
-          indicator.style.background = progress > 0.5 ? "#5fe3f2" : "";
-          indicator.style.boxShadow = progress > 0.5 ? "0 0 8px #5fe3f2" : "none";
+          indicator.style.background = progress > 0.5 ? "#22d3ee" : "";
+          indicator.style.boxShadow = progress > 0.5 ? "0 0 8px #22d3ee" : "none";
         }
       });
 
-      if (status) status.style.opacity = smoothstep(5.6, 5.85, time);
+      if (status) status.style.opacity = smoothstep(5.05, 5.35, time);
 
       if (cta) {
-        const ctaProgress = smoothstep(6.05, 6.45, time);
+        const ctaProgress = smoothstep(5.2, 5.65, time);
         cta.style.opacity = ctaProgress;
         cta.style.pointerEvents = ctaProgress > 0.5 ? "auto" : "none";
         cta.style.transform = `translateY(${(1 - ctaProgress) * 10}px)`;
@@ -1131,6 +1136,11 @@ const InitialLoader = ({ onComplete }) => {
       if (time >= DURATION && !state.finished) {
         state.finished = true;
         setFinished(true);
+        if (!autoEnterTimer) {
+          autoEnterTimer = setTimeout(() => {
+            enterDashboard();
+          }, 3200);
+        }
       }
     };
 
@@ -1198,8 +1208,8 @@ const InitialLoader = ({ onComplete }) => {
 
     let animationFrame;
     const loop = (now) => {
-      const rawDelta = (now - state.last) / 1000;
-      const delta = Math.min(0.05, rawDelta);
+      const rawDelta = Math.max(0, (now - state.last) / 1000);
+      const delta = Math.min(0.35, rawDelta);
       state.last = now;
 
       state.frameSamples.push(rawDelta);
@@ -1243,13 +1253,8 @@ const InitialLoader = ({ onComplete }) => {
     };
     window.addEventListener("keydown", handleKeyDown);
 
-    // Auto-enter dashboard after 7.4 seconds
-    const autoEnterTimer = setTimeout(() => {
-      enterDashboard();
-    }, 7400);
-
     return () => {
-      clearTimeout(autoEnterTimer);
+      if (autoEnterTimer) clearTimeout(autoEnterTimer);
       cancelAnimationFrame(animationFrame);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", handlePointerMove);
@@ -1264,6 +1269,9 @@ const InitialLoader = ({ onComplete }) => {
       }
 
       renderer.dispose();
+      if (renderer.domElement && renderer.domElement.parentNode) {
+        renderer.domElement.parentNode.removeChild(renderer.domElement);
+      }
       backgroundTexture.dispose();
       glowTexture.dispose();
       sphereGeometry.dispose();
@@ -1335,11 +1343,14 @@ const InitialLoader = ({ onComplete }) => {
         #cv {
           position: absolute;
           inset: 0;
+          z-index: 1;
+          pointer-events: none;
         }
         #cv canvas {
           display: block;
           width: 100%;
           height: 100%;
+          pointer-events: none;
         }
         .vignette {
           position: absolute;
@@ -1405,8 +1416,9 @@ const InitialLoader = ({ onComplete }) => {
         .telemetry-ring {
           position: absolute;
           left: 50%;
-          top: 33%;
+          top: 30%;
           transform: translate(-50%, -50%);
+          z-index: 20;
           opacity: 0;
           pointer-events: none;
           box-shadow: none !important;
@@ -1426,8 +1438,8 @@ const InitialLoader = ({ onComplete }) => {
           left: 50%;
           top: 50%;
           transform: translate(-50%, -50%) scale(0.8);
-          width: 66%;
-          height: 66%;
+          width: 58%;
+          height: 58%;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -1436,32 +1448,32 @@ const InitialLoader = ({ onComplete }) => {
         }
         .logo-glow-back {
           position: absolute;
-          inset: 6%;
+          inset: 4%;
           border-radius: 50%;
-          background: radial-gradient(circle, rgba(95, 227, 242, 0.48) 0%, rgba(14, 165, 233, 0.22) 50%, transparent 75%);
-          filter: blur(14px);
+          background: radial-gradient(circle, rgba(34, 211, 238, 0.34) 0%, rgba(14, 165, 233, 0.14) 55%, transparent 78%);
+          filter: blur(12px);
           animation: logo-pulse 3s ease-in-out infinite;
         }
         @keyframes logo-pulse {
-          0%, 100% { opacity: 0.65; transform: scale(0.96); }
-          50% { opacity: 1; transform: scale(1.06); }
+          0%, 100% { opacity: 0.7; transform: scale(0.97); }
+          50% { opacity: 1; transform: scale(1.04); }
         }
-        .logo-img {
+        .logo-vector {
           position: relative;
-          width: 82%;
-          height: 82%;
-          object-fit: contain;
-          filter: drop-shadow(0 0 16px rgba(95, 227, 242, 0.65)) drop-shadow(0 0 32px rgba(14, 165, 233, 0.4));
+          width: 72%;
+          height: 72%;
+          filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.55));
           z-index: 2;
         }
         .brand {
           position: absolute;
           left: 0;
           right: 0;
-          top: 54%;
+          top: 51%;
           text-align: center;
           pointer-events: none;
           padding: 0 4vw;
+          z-index: 30;
         }
         .logo {
           display: flex;
@@ -1523,75 +1535,89 @@ const InitialLoader = ({ onComplete }) => {
           display: flex;
           justify-content: center;
           align-items: center;
-          gap: clamp(10px, 2.4vw, 28px);
-          margin-top: 4.2vh;
+          gap: clamp(12px, 2.5vw, 30px);
+          margin-top: 3.2vh;
           font-family: 'JetBrains Mono', ui-monospace, monospace;
-          font-size: clamp(7.5px, 1vw, 10px);
-          letter-spacing: 0.22em;
-          color: var(--mute);
+          font-size: clamp(8px, 1vw, 10.5px);
+          letter-spacing: 0.2em;
+          color: #94a3b8;
           flex-wrap: wrap;
         }
         .feature {
           display: flex;
           align-items: center;
-          gap: 8px;
-          opacity: 0.28;
+          gap: 7px;
+          opacity: 0.35;
         }
         .feature i {
           width: 5px;
           height: 5px;
           border-radius: 50%;
-          background: #2a4452;
+          background: #334155;
           transition: 0.3s ease;
         }
         .system-status {
-          margin-top: 2.4vh;
+          margin-top: 2vh;
           display: flex;
           justify-content: center;
           align-items: center;
-          gap: 12px;
+          gap: 10px;
           font-family: 'JetBrains Mono', ui-monospace, monospace;
-          font-size: clamp(9px, 1.15vw, 11.5px);
-          letter-spacing: 0.4em;
-          padding-left: 0.4em;
-          color: #bff6ff;
+          font-size: clamp(9px, 1.05vw, 11px);
+          letter-spacing: 0.32em;
+          padding-left: 0.32em;
+          color: #99f6e4;
           opacity: 0;
         }
         .system-status i {
           width: 6px;
           height: 6px;
           border-radius: 50%;
-          background: #2dd4bf;
-          box-shadow: 0 0 10px #2dd4bf;
+          background: #14b8a6;
+          box-shadow: 0 0 8px #14b8a6;
         }
         .cta {
-          margin-top: 3.2vh;
+          position: relative;
+          z-index: 40;
+          margin-top: 3vh;
           opacity: 0;
           pointer-events: none;
           transform: translateY(10px);
         }
-        .cta button {
+        .cta button,
+        .fallback-button button {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
           font-family: 'JetBrains Mono', ui-monospace, monospace;
-          font-size: 11px;
-          letter-spacing: 0.18em;
+          font-size: 11.5px;
+          font-weight: 700;
+          letter-spacing: 0.16em;
           text-transform: uppercase;
-          color: #04121a;
-          background: linear-gradient(90deg, #5fe3f2, #2dd4bf);
-          border: 0;
-          padding: 13px 30px;
-          border-radius: 999px;
+          color: #f0fdfa;
+          background: rgba(8, 51, 68, 0.72);
+          border: 1px solid rgba(34, 211, 238, 0.65);
+          padding: 13px 28px;
+          border-radius: 2px;
+          backdrop-filter: blur(10px);
           cursor: pointer;
           box-shadow:
-            0 0 24px rgba(95, 227, 242, 0.26),
-            0 12px 32px rgba(0, 0, 0, 0.35);
-          transition: 0.25s ease;
+            0 0 22px rgba(6, 182, 212, 0.28),
+            inset 0 1px 0 rgba(165, 243, 252, 0.2);
+          transition: 0.2s ease;
         }
         .cta button:hover,
-        .cta button:focus-visible {
+        .cta button:focus-visible,
+        .fallback-button button:hover,
+        .fallback-button button:focus-visible {
           transform: translateY(-1px);
+          background: rgba(14, 116, 144, 0.85);
+          border-color: #67e8f9;
+          color: #ffffff;
           box-shadow:
-            0 0 36px rgba(95, 227, 242, 0.45),
-            0 14px 36px rgba(0, 0, 0, 0.4);
+            0 0 32px rgba(34, 211, 238, 0.45),
+            0 10px 28px rgba(0, 0, 0, 0.45);
           outline: none;
         }
         .controls {
@@ -1686,7 +1712,7 @@ const InitialLoader = ({ onComplete }) => {
       </div>
 
       <div id="technical-tag" className="mono technical-tag">
-        SENSOR MESH · DATA STREAM · AI ANALYSIS
+        ESP32 SENSORS &middot; BIS IS 10500:2012 &middot; LIVE TELEMETRY
       </div>
 
       <div id="telemetry-ring" className="telemetry-ring">
@@ -1717,10 +1743,49 @@ const InitialLoader = ({ onComplete }) => {
           </g>
         </svg>
 
-        {/* Dynamic Glowing Aqualytica Central Logo Emblem */}
+        {/* Crisp Vector Aqualytica Brand Mark */}
         <div id="logo-badge" className="logo-badge">
           <div className="logo-glow-back" />
-          <img src="/logo_loader.png" alt="Aqualytica Logo Emblem" className="logo-img" />
+          <svg
+            viewBox="0 0 80 80"
+            className="logo-vector"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-label="Aqualytica Brand Emblem"
+          >
+            <defs>
+              <linearGradient id="introDropFill" x1="18" y1="8" x2="62" y2="72" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#67e8f9" stopOpacity="0.42" />
+                <stop offset="55%" stopColor="#06b6d4" stopOpacity="0.22" />
+                <stop offset="100%" stopColor="#0d9488" stopOpacity="0.38" />
+              </linearGradient>
+              <linearGradient id="introDropStroke" x1="18" y1="8" x2="62" y2="72" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#a5f3fc" />
+                <stop offset="100%" stopColor="#2dd4bf" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M40 8C40 8 18 32.5 18 48.5C18 60.65 27.85 70.5 40 70.5C52.15 70.5 62 60.65 62 48.5C62 32.5 40 8 40 8Z"
+              fill="url(#introDropFill)"
+              stroke="url(#introDropStroke)"
+              strokeWidth="2.8"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M25 50C29 46 33 46 37 50C41 54 45 54 49 50C51.5 47.5 53.5 47 55.5 48"
+              stroke="#a5f3fc"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+            />
+            <path
+              d="M27.5 57.5C31.5 55.2 35.5 55.2 40 57.5C44.5 59.8 48.5 59.8 52.5 57.5"
+              stroke="#5eead4"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeOpacity="0.85"
+            />
+            <circle cx="33" cy="34.5" r="2.8" fill="#cffafe" />
+          </svg>
         </div>
       </div>
 
@@ -1736,7 +1801,7 @@ const InitialLoader = ({ onComplete }) => {
           <DataPulseIcon />
         </div>
         <div className="features">
-          {["Sensor Mesh", "Analytics Core", "Telemetry"].map((label) => (
+          {["ESP32 Sensors", "BIS IS 10500:2012", "Live Telemetry"].map((label) => (
             <div key={label} className="feature mono">
               <i />
               {label.toUpperCase()}
@@ -1745,10 +1810,16 @@ const InitialLoader = ({ onComplete }) => {
         </div>
         <div id="system-status" className="system-status mono">
           <i />
-          SYSTEM INITIALIZED
+          MONITORING SYSTEM READY
         </div>
         <div id="cta" className="cta">
-          <button onClick={enterDashboard}>Enter Dashboard</button>
+          <button type="button" onClick={enterDashboard}>
+            <span>{ctaLabel}</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
         </div>
       </div>
 
@@ -1756,12 +1827,13 @@ const InitialLoader = ({ onComplete }) => {
 
       <div className="controls">
         <button
+          type="button"
           onClick={() => animationApi.current.toggleSound?.()}
           title="Press 'M' to toggle sound"
         >
           {soundEnabled ? "Sound On" : "Sound Off"}
         </button>
-        <button onClick={enterDashboard} title="Skip Intro (Esc / Space)">
+        <button type="button" onClick={enterDashboard} title="Skip Intro (Esc / Space)">
           Skip Intro
         </button>
       </div>
@@ -1771,7 +1843,7 @@ const InitialLoader = ({ onComplete }) => {
           <div className="fallback-logo">AQUALYTICA</div>
           <div className="fallback-tagline mono">{TAGLINE}</div>
           <div className="fallback-button">
-            <button onClick={enterDashboard}>Enter Dashboard</button>
+            <button type="button" onClick={enterDashboard}>{ctaLabel}</button>
           </div>
         </div>
       </div>

@@ -53,7 +53,11 @@ function App() {
       {/* Initial Boot Loader */}
       <AnimatePresence mode="wait">
         {initializing && (
-          <InitialLoader key="boot-loader" onComplete={() => setInitializing(false)} />
+          <InitialLoader
+            key="boot-loader"
+            isLoggedIn={isLoggedIn}
+            onComplete={() => setInitializing(false)}
+          />
         )}
       </AnimatePresence>
 

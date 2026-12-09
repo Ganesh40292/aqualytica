@@ -20,7 +20,7 @@ function ExportButton({ onExportCSV, onExportPDF, label = "Export Report" }) {
     <div className="relative inline-block text-left" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-4.5 py-3 rounded-none bg-slate-900/40 hover:bg-slate-900 border border-slate-800/80 hover:border-slate-750 text-slate-300 hover:text-slate-100 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer shadow-md"
+        className="flex items-center gap-2 px-4.5 py-3 rounded-none bg-slate-900/40 hover:bg-slate-900 border border-slate-800/80 hover:border-slate-700 text-slate-300 hover:text-slate-100 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer shadow-md"
       >
         <Download className="w-4 h-4 text-cyan-400" />
         <span>{label}</span>
@@ -42,7 +42,7 @@ function ExportButton({ onExportCSV, onExportPDF, label = "Export Report" }) {
                   onExportCSV();
                   setIsOpen(false);
                 }}
-                className="w-full flex items-center gap-2.5 px-3 py-2 rounded-none text-left text-xs font-bold text-slate-350 hover:text-slate-100 hover:bg-slate-855 transition-colors cursor-pointer"
+                className="w-full flex items-center gap-2.5 px-3 py-2 rounded-none text-left text-xs font-bold text-slate-300 hover:text-slate-100 hover:bg-slate-800 transition-colors cursor-pointer"
               >
                 <FileSpreadsheet className="w-4 h-4 text-emerald-450" />
                 <span>Export CSV</span>
@@ -55,7 +55,7 @@ function ExportButton({ onExportCSV, onExportPDF, label = "Export Report" }) {
                   onExportPDF();
                   setIsOpen(false);
                 }}
-                className="w-full flex items-center gap-2.5 px-3 py-2 rounded-none text-left text-xs font-bold text-slate-350 hover:text-slate-100 hover:bg-slate-855 transition-colors cursor-pointer"
+                className="w-full flex items-center gap-2.5 px-3 py-2 rounded-none text-left text-xs font-bold text-slate-300 hover:text-slate-100 hover:bg-slate-800 transition-colors cursor-pointer"
               >
                 <FileText className="w-4 h-4 text-cyan-400" />
                 <span>Export PDF</span>

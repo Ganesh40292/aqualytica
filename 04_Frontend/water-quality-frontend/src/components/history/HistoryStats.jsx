@@ -11,7 +11,7 @@ const HistoryStats = ({ history = [] }) => {
   const notPotableCount = total - potableCount;
   
   const averageConfidence = total > 0
-    ? Math.round(history.reduce((acc, h) => acc + h.confidence, 0) / total)
+    ? Math.round(history.reduce((acc, h) => acc + (Number(h.confidence) || 0), 0) / total)
     : 0;
 
   return (

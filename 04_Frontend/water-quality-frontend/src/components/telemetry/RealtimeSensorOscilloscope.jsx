@@ -334,7 +334,7 @@ export default function RealtimeSensorOscilloscope({
           <div className={`p-3.5 rounded-none border transition-all ${
             channels.ch1.enabled 
               ? "bg-slate-950/60 border-cyan-800/60 shadow-[0_0_15px_rgba(6,182,212,0.1)]" 
-              : "bg-slate-950/20 border-slate-850 opacity-60"
+              : "bg-slate-950/20 border-slate-800 opacity-60"
           }`}>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -362,7 +362,7 @@ export default function RealtimeSensorOscilloscope({
           <div className={`p-3.5 rounded-none border transition-all ${
             channels.ch2.enabled 
               ? "bg-slate-950/60 border-teal-800/60 shadow-[0_0_15px_rgba(20,184,166,0.1)]" 
-              : "bg-slate-950/20 border-slate-850 opacity-60"
+              : "bg-slate-950/20 border-slate-800 opacity-60"
           }`}>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -390,7 +390,7 @@ export default function RealtimeSensorOscilloscope({
           <div className={`p-3.5 rounded-none border transition-all ${
             channels.ch3.enabled 
               ? "bg-slate-950/60 border-emerald-800/60 shadow-[0_0_15px_rgba(16,185,129,0.1)]" 
-              : "bg-slate-950/20 border-slate-850 opacity-60"
+              : "bg-slate-950/20 border-slate-800 opacity-60"
           }`}>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -426,7 +426,7 @@ export default function RealtimeSensorOscilloscope({
             Oscilloscope waveforms map incoming ESP32 telemetry packets to physical transducer voltages at calibrated 5-second sampling intervals.
           </span>
         </div>
-        <span className="text-[10px] font-mono px-2 py-0.5 rounded-none bg-slate-850 border border-slate-700 text-slate-300 shrink-0">
+        <span className="text-[10px] font-mono px-2 py-0.5 rounded-none bg-slate-800 border border-slate-700 text-slate-300 shrink-0">
           ROLLING BUFFER: {maxBufferPoints} SAMPLES
         </span>
       </div>

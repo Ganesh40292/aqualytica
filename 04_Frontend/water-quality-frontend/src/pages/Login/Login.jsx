@@ -107,7 +107,7 @@ const Login = ({ onLoginSuccess }) => {
           <h2 className="text-3xl font-black uppercase tracking-wider text-white">
             {isRegistering ? "Create Account" : "Log In"}
           </h2>
-          <p className="text-sm font-semibold text-slate-350 leading-relaxed max-w-md mx-auto">
+          <p className="text-sm font-semibold text-slate-300 leading-relaxed max-w-md mx-auto">
             {isRegistering 
               ? "Sign up to start monitoring water quality parameters." 
               : "Welcome back! Enter your credentials below to log into the monitor dashboard."

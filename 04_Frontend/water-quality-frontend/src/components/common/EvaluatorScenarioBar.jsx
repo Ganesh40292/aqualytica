@@ -5,8 +5,7 @@ import { playSplashChime, playWarningChime } from "../../utils/audioHelper";
 
 /**
  * EvaluatorScenarioBar
- * One-click evaluator demonstration toolbar for live presentation.
- * Allows instant sample switching without typing or struggling with cups during viva.
+ * One-click water sample presets for quick evaluation.
  */
 export default function EvaluatorScenarioBar({ onSelectScenario, activeScenarioId = null }) {
   const toast = useToast();
@@ -28,12 +27,12 @@ export default function EvaluatorScenarioBar({ onSelectScenario, activeScenarioI
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/80 pb-2.5">
         <div className="flex items-center gap-2">
           <Sparkles size={14} className="text-cyan-400" />
-          <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-white">
-            Viva Evaluator Demo Toolbar &bull; One-Click Test Scenarios
+          <h4 className="text-xs font-bold uppercase tracking-wider text-white">
+            Quick Sample Presets
           </h4>
         </div>
-        <span className="text-[11px] font-mono text-slate-400">
-          Click any preset to simulate instant laboratory water profiles
+        <span className="text-xs text-slate-400">
+          Select a preset to prefill laboratory parameter values
         </span>
       </div>
 
@@ -47,23 +46,23 @@ export default function EvaluatorScenarioBar({ onSelectScenario, activeScenarioI
               key={scenario.id}
               type="button"
               onClick={() => handleSelect(scenario)}
-              className={`p-3 text-left rounded-none border transition-all cursor-pointer ${
+              className={`p-3.5 text-left rounded-none border transition-all cursor-pointer flex flex-col justify-between gap-2 min-h-[82px] ${
                 isSelected
                   ? "bg-cyan-950/80 border-cyan-400 text-cyan-200 shadow-[0_0_15px_rgba(6,182,212,0.25)]"
                   : "bg-slate-950/70 border-slate-800 text-slate-300 hover:text-white hover:border-slate-700"
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold font-mono uppercase truncate text-white">
+                <span className="text-xs font-bold uppercase truncate text-white">
                   {scenario.label}
                 </span>
-                <Icon size={14} className={isSelected ? "text-cyan-400" : "text-slate-400"} />
+                <Icon size={14} className={`shrink-0 ${isSelected ? "text-cyan-400" : "text-slate-400"}`} />
               </div>
-              <div className="mt-1 flex items-center justify-between">
-                <span className={`px-2 py-0.5 rounded-none text-[10px] font-mono font-bold uppercase border ${scenario.badgeColor}`}>
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <span className={`px-2 py-0.5 rounded-none text-[10px] font-mono font-bold uppercase border whitespace-nowrap ${scenario.badgeColor}`}>
                   {scenario.category}
                 </span>
-                <span className="text-[10px] font-mono text-slate-400">
+                <span className="text-[11px] font-mono text-slate-400 whitespace-nowrap">
                   pH {scenario.data.ph} &bull; {scenario.data.totalDissolvedSolids} ppm
                 </span>
               </div>

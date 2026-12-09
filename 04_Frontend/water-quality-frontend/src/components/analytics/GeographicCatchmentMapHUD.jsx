@@ -247,7 +247,7 @@ const GeographicCatchmentMapHUD = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left 2 Cols: Vector Topological Catchment Canvas */}
         <div className="lg:col-span-2 bg-slate-950/80 border border-slate-800 p-5 rounded-none space-y-4 relative overflow-hidden">
-          <div className="flex items-center justify-between text-xs font-mono text-slate-400 border-b border-slate-850 pb-2">
+          <div className="flex items-center justify-between text-xs font-mono text-slate-400 border-b border-slate-800 pb-2">
             <span className="uppercase font-bold text-slate-300 flex items-center gap-1.5">
               <MapPin size={13} className="text-cyan-400" />
               Catchment Topological Network Schematic
@@ -256,7 +256,7 @@ const GeographicCatchmentMapHUD = () => {
           </div>
 
           {/* SVG Network Schematic */}
-          <div className="relative w-full h-[320px] bg-slate-900/50 border border-slate-850 rounded-none overflow-hidden flex items-center justify-center">
+          <div className="relative w-full h-[320px] bg-slate-900/50 border border-slate-800 rounded-none overflow-hidden flex items-center justify-center">
             {/* Grid background lines */}
             <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b15_1px,transparent_1px),linear-gradient(to_bottom,#1e293b15_1px,transparent_1px)] bg-[size:24px_24px]" />
 
@@ -355,15 +355,15 @@ const GeographicCatchmentMapHUD = () => {
 
           {/* Network Transit Schedule */}
           <div className="grid grid-cols-3 gap-2 font-mono text-[11px]">
-            <div className="bg-slate-900/80 p-2 border border-slate-850">
+            <div className="bg-slate-900/80 p-2 border border-slate-800">
               <span className="text-[10px] text-slate-500 block">Intake $\to$ WTP Transit</span>
               <span className="text-cyan-300 font-bold">38 min (Hydraulic delay)</span>
             </div>
-            <div className="bg-slate-900/80 p-2 border border-slate-850">
+            <div className="bg-slate-900/80 p-2 border border-slate-800">
               <span className="text-[10px] text-slate-500 block">WTP $\to$ Ridge Reservoir</span>
               <span className="text-teal-300 font-bold">18 min (Pumping main)</span>
             </div>
-            <div className="bg-slate-900/80 p-2 border border-slate-850">
+            <div className="bg-slate-900/80 p-2 border border-slate-800">
               <span className="text-[10px] text-slate-500 block">Ridge $\to$ Sector 12</span>
               <span className="text-emerald-300 font-bold">25 min (Gravity flow)</span>
             </div>
@@ -399,26 +399,26 @@ const GeographicCatchmentMapHUD = () => {
 
             {/* Hydraulic Parameters Strip */}
             <div className="grid grid-cols-2 gap-2 text-xs font-mono">
-              <div className="bg-slate-900/90 p-2.5 border border-slate-850">
+              <div className="bg-slate-900/90 p-2.5 border border-slate-800">
                 <span className="text-[10px] text-slate-500 block uppercase">Hydraulic Elevation</span>
                 <span className="font-bold text-slate-200">{activeStation.elevation}</span>
               </div>
-              <div className="bg-slate-900/90 p-2.5 border border-slate-850">
+              <div className="bg-slate-900/90 p-2.5 border border-slate-800">
                 <span className="text-[10px] text-slate-500 block uppercase">Network Distance</span>
                 <span className="font-bold text-slate-200">{activeStation.distance}</span>
               </div>
-              <div className="bg-slate-900/90 p-2.5 border border-slate-850">
+              <div className="bg-slate-900/90 p-2.5 border border-slate-800">
                 <span className="text-[10px] text-slate-500 block uppercase">Network Line Flow</span>
                 <span className="font-bold text-cyan-300">{activeStation.flowRate}</span>
               </div>
-              <div className="bg-slate-900/90 p-2.5 border border-slate-850">
+              <div className="bg-slate-900/90 p-2.5 border border-slate-800">
                 <span className="text-[10px] text-slate-500 block uppercase">Mains Pressure</span>
                 <span className="font-bold text-teal-300">{activeStation.pressure}</span>
               </div>
             </div>
 
             {/* Water Quality Telemetry Values */}
-            <div className="bg-slate-900/90 border border-slate-850 p-3 space-y-2 font-mono text-xs">
+            <div className="bg-slate-900/90 border border-slate-800 p-3 space-y-2 font-mono text-xs">
               <span className="text-[10px] text-slate-500 uppercase tracking-wider font-bold block">
                 Water Quality Telemetry Profile
               </span>

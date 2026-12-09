@@ -147,7 +147,7 @@ export default function FeatureImportanceHUD() {
             type="button"
             onClick={fetchModelInfo}
             disabled={isRefreshing}
-            className="px-3.5 py-1.5 rounded-none bg-slate-800 hover:bg-slate-750 border border-slate-700/80 text-slate-200 text-xs font-bold flex items-center gap-2 transition-all cursor-pointer shadow-sm hover:border-cyan-500/40"
+            className="px-3.5 py-1.5 rounded-none bg-slate-800 hover:bg-slate-700 border border-slate-700/80 text-slate-200 text-xs font-bold flex items-center gap-2 transition-all cursor-pointer shadow-sm hover:border-cyan-500/40"
             title="Refetch model inspection parameters"
           >
             <RefreshCw size={12} className={isRefreshing ? "animate-spin text-cyan-400" : "text-slate-400"} />
@@ -166,7 +166,7 @@ export default function FeatureImportanceHUD() {
               <Sparkles size={13} className="text-cyan-400" />
               Feature Predictive Weights
             </span>
-            <span className="text-[11px] font-mono text-slate-400 bg-slate-950 px-2 py-0.5 rounded-none border border-slate-850">
+            <span className="text-[11px] font-mono text-slate-400 bg-slate-950 px-2 py-0.5 rounded-none border border-slate-800">
               Normalized Sum: 100.0%
             </span>
           </div>
@@ -186,7 +186,7 @@ export default function FeatureImportanceHUD() {
               return (
                 <div 
                   key={index}
-                  className="p-3.5 rounded-none bg-slate-950/60 border border-slate-850/80 hover:border-slate-700/80 transition-all space-y-2 group"
+                  className="p-3.5 rounded-none bg-slate-950/60 border border-slate-800/80 hover:border-slate-700/80 transition-all space-y-2 group"
                 >
                   {/* Top row: Rank, Name, Badges, Percentage */}
                   <div className="flex items-center justify-between gap-3 text-xs">
@@ -279,8 +279,8 @@ export default function FeatureImportanceHUD() {
         <div className="lg:col-span-5 flex flex-col justify-between space-y-4">
           
           {/* Verified Evaluation Metrics Card */}
-          <div className="p-5 rounded-none bg-slate-950/60 border border-slate-850/80 space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-850 pb-3">
+          <div className="p-5 rounded-none bg-slate-950/60 border border-slate-800/80 space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div>
                 <span className="text-[10px] text-slate-500 font-bold uppercase tracking-widest block">
                   Model Validation
@@ -339,7 +339,7 @@ export default function FeatureImportanceHUD() {
               <span className="text-amber-400 font-black">{metrics.roc_auc ? `${metrics.roc_auc}%` : "76.46%"}</span>
             </div>
 
-            <p className="text-[10px] text-slate-400 font-medium leading-relaxed border-t border-slate-850 pt-3">
+            <p className="text-[10px] text-slate-400 font-medium leading-relaxed border-t border-slate-800 pt-3">
               Validation Protocol: <strong>Stratified 5-Fold Cross Validation</strong> on an 80% Train / 20% Independent Test split from genuine physical-chemical water laboratory trials.
             </p>
           </div>

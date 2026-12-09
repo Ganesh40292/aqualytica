@@ -237,68 +237,68 @@ function PredictionResult({ result, parameters, processingTime }) {
       {/* Premium Assessment KPI Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         {/* KPI 1: Prediction Verdict */}
-        <div className="p-4.5 rounded-none bg-slate-950/45 border border-slate-850 space-y-2 relative group hover:border-slate-800 transition-colors">
-          <span className="text-[9px] text-slate-500 font-bold uppercase tracking-wider block">Verdict</span>
+        <div className="p-4 rounded-none bg-slate-950/45 border border-slate-800 space-y-1.5 relative group hover:border-slate-700 transition-colors">
+          <span className="text-[11px] text-slate-400 font-bold uppercase tracking-wider block">Verdict</span>
           <div className="flex items-center gap-2">
             <span className="text-xl leading-none">{isPotable ? "💧" : "⚠️"}</span>
             <span className={`text-base font-black uppercase ${isPotable ? "text-green-400" : "text-red-400"}`}>
               {result.prediction}
             </span>
           </div>
-          <span className="text-[10px] text-slate-400 block font-semibold">
+          <span className="text-xs text-slate-400 block font-medium">
             {isPotable ? "Within BIS Limit" : "Above BIS Limit"}
           </span>
         </div>
 
         {/* KPI 2: Water Quality Index */}
-        <div className="p-4.5 rounded-none bg-slate-950/45 border border-slate-850 space-y-2 hover:border-slate-800 transition-colors">
-          <span className="text-[9px] text-slate-500 font-bold uppercase tracking-wider block">Water Quality Index (WQI)</span>
+        <div className="p-4 rounded-none bg-slate-950/45 border border-slate-800 space-y-1.5 hover:border-slate-700 transition-colors">
+          <span className="text-[11px] text-slate-400 font-bold uppercase tracking-wider block">Water Quality Index (WQI)</span>
           <div className="flex items-baseline gap-1.5">
             <span className={`text-xl font-black ${isPotable ? "text-green-400" : "text-red-400"}`}>
               {wqi}
             </span>
-            <span className="text-[10px] text-slate-500 font-bold">/ 100</span>
+            <span className="text-xs text-slate-400 font-bold">/ 100</span>
           </div>
-          <span className="text-[10px] text-slate-400 block font-semibold">
+          <span className="text-xs text-slate-400 block font-medium">
             Status: {wqi >= 80 ? "Excellent" : wqi >= 60 ? "Good" : wqi >= 50 ? "Fair" : "Poor"}
           </span>
         </div>
 
         {/* KPI 3: Risk Level */}
-        <div className="p-4.5 rounded-none bg-slate-950/45 border border-slate-850 space-y-2 hover:border-slate-800 transition-colors">
-          <span className="text-[9px] text-slate-500 font-bold uppercase tracking-wider block">Risk Level</span>
+        <div className="p-4 rounded-none bg-slate-950/45 border border-slate-800 space-y-1.5 hover:border-slate-700 transition-colors">
+          <span className="text-[11px] text-slate-400 font-bold uppercase tracking-wider block">Risk Level</span>
           <div className="flex items-center">
             <span className={`text-xs font-black uppercase px-2 py-0.5 rounded-none border ${riskBadgeColor[riskLevel]}`}>
               {riskLevel}
             </span>
           </div>
-          <span className="text-[10px] text-slate-400 block font-semibold">
+          <span className="text-xs text-slate-400 block font-medium">
             {riskLevel === "Low" ? "Negligible risk" : riskLevel === "Medium" ? "Elevated concern" : "Critical danger"}
           </span>
         </div>
 
         {/* KPI 4: WHO Compliance */}
-        <div className="p-4.5 rounded-none bg-slate-950/45 border border-slate-850 space-y-2 hover:border-slate-800 transition-colors">
-          <span className="text-[9px] text-slate-500 font-bold uppercase tracking-wider block">WHO Compliance</span>
+        <div className="p-4 rounded-none bg-slate-950/45 border border-slate-800 space-y-1.5 hover:border-slate-700 transition-colors">
+          <span className="text-[11px] text-slate-400 font-bold uppercase tracking-wider block">BIS Compliance</span>
           <div className="flex items-center">
-            <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-none border ${whoCompliance.style}`}>
+            <span className={`text-xs font-black uppercase px-2 py-0.5 rounded-none border ${whoCompliance.style}`}>
               {whoCompliance.label}
             </span>
           </div>
-          <span className="text-[10px] text-slate-400 block font-semibold">
-            Standards guidelines status
+          <span className="text-xs text-slate-400 block font-medium">
+            Standard drinking water benchmark
           </span>
         </div>
       </div>
 
       <div className="space-y-4">
         {/* Confidence progress */}
-        <div className="space-y-2 p-4.5 rounded-none bg-slate-950/40 border border-slate-850/60">
+        <div className="space-y-2 p-4.5 rounded-none bg-slate-950/40 border border-slate-800/60">
           <div className="flex justify-between text-xs font-bold">
             <span className="text-slate-400 flex items-center gap-1.5"><TrendingUp size={14} className="text-cyan-400" /> Analysis Confidence</span>
             <span className={`font-black ${isPotable ? "text-green-400" : "text-red-400"}`}>{result.confidence}%</span>
           </div>
-          <div className="h-2 w-full bg-slate-950 border border-slate-850 rounded-none overflow-hidden mt-1">
+          <div className="h-2 w-full bg-slate-950 border border-slate-800 rounded-none overflow-hidden mt-1">
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: `${result.confidence}%` }}
@@ -309,7 +309,7 @@ function PredictionResult({ result, parameters, processingTime }) {
         </div>
 
         {/* ═══ Affected Parameters Section ═══ */}
-        <div className="p-4.5 rounded-none bg-slate-950/40 border border-slate-850/60 space-y-3">
+        <div className="p-4.5 rounded-none bg-slate-950/40 border border-slate-800/60 space-y-3">
           <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider flex items-center gap-1.5">
             <AlertTriangle size={12} className="text-yellow-400" /> Out of Range Parameters ({affectedParams.length})
           </span>
@@ -343,12 +343,12 @@ function PredictionResult({ result, parameters, processingTime }) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
-          className="rounded-none border border-slate-850 bg-slate-950/30 overflow-hidden"
+          className="rounded-none border border-slate-800 bg-slate-950/30 overflow-hidden"
         >
-          <div className="px-5 py-3.5 border-b border-slate-850 bg-slate-950/40">
+          <div className="px-5 py-3.5 border-b border-slate-800 bg-slate-950/40">
             <h4 className="text-xs font-black text-slate-200 uppercase tracking-wider flex items-center gap-2">
               <Sparkles size={14} className="text-cyan-400" />
-              AI Explanation — Diagnostic Details
+              Diagnostic Summary
             </h4>
           </div>
 
@@ -390,31 +390,31 @@ function PredictionResult({ result, parameters, processingTime }) {
           transition={{ delay: 0.3 }}
           className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4"
         >
-          <div className="p-3 rounded-none bg-slate-950/45 border border-slate-850 space-y-1">
+          <div className="p-3 rounded-none bg-slate-950/45 border border-slate-800 space-y-1">
             <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider flex items-center gap-1.5">
               <Brain size={11} /> AI Model
             </span>
             <p className="text-xs font-bold text-slate-300">Random Forest</p>
           </div>
-          <div className="p-3 rounded-none bg-slate-950/45 border border-slate-850 space-y-1">
+          <div className="p-3 rounded-none bg-slate-950/45 border border-slate-800 space-y-1">
             <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider flex items-center gap-1.5">
               <Clock size={11} /> Processing Time
             </span>
             <p className="text-xs font-bold text-cyan-400">{processingTime ? `${processingTime} ms` : "N/A"}</p>
           </div>
-          <div className="p-3 rounded-none bg-slate-950/45 border border-slate-850 space-y-1">
+          <div className="p-3 rounded-none bg-slate-950/45 border border-slate-800 space-y-1">
             <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider flex items-center gap-1.5">
               <Cpu size={11} /> Model Version
             </span>
             <p className="text-xs font-bold text-slate-300">v2.1.0</p>
           </div>
-          <div className="p-3 rounded-none bg-slate-950/45 border border-slate-850 space-y-1">
+          <div className="p-3 rounded-none bg-slate-950/45 border border-slate-800 space-y-1">
             <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider flex items-center gap-1.5">
               <Hash size={11} /> Prediction ID
             </span>
             <p className="text-xs font-bold text-slate-300 truncate">{predictionId}</p>
           </div>
-          <div className="p-3 rounded-none bg-slate-950/45 border border-slate-850 space-y-1 sm:col-span-2">
+          <div className="p-3 rounded-none bg-slate-950/45 border border-slate-800 space-y-1 sm:col-span-2">
             <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider flex items-center gap-1.5">
               <Calendar size={11} /> Prediction Timestamp
             </span>
@@ -424,7 +424,7 @@ function PredictionResult({ result, parameters, processingTime }) {
 
         {/* Diagnostics Checklist */}
         {parameters && (
-          <div className="border border-slate-850 rounded-none overflow-hidden mt-4 bg-slate-950/20">
+          <div className="border border-slate-800 rounded-none overflow-hidden mt-4 bg-slate-950/20">
             <button
               onClick={() => setShowAdvisor(!showAdvisor)}
               className="w-full flex items-center justify-between px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-slate-300 hover:text-slate-100 hover:bg-slate-950/45 transition-all cursor-pointer"
@@ -439,7 +439,7 @@ function PredictionResult({ result, parameters, processingTime }) {
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  className="overflow-hidden border-t border-slate-850 px-5 py-4 space-y-2.5 text-xs text-slate-400 leading-relaxed bg-slate-950/30"
+                  className="overflow-hidden border-t border-slate-800 px-5 py-4 space-y-2.5 text-xs text-slate-400 leading-relaxed bg-slate-950/30"
                 >
                   {paramDiagnostics.map((diag, index) => {
                     const isCrit = diag.status === "critical";
@@ -460,7 +460,7 @@ function PredictionResult({ result, parameters, processingTime }) {
                             </div>
                             <span className="font-bold text-slate-200 text-xs">{diag.param}</span>
                           </div>
-                          <span className="text-[10px] text-slate-400 font-mono bg-slate-950 px-2 py-0.5 rounded-none border border-slate-850">{diag.value}</span>
+                          <span className="text-[10px] text-slate-400 font-mono bg-slate-950 px-2 py-0.5 rounded-none border border-slate-800">{diag.value}</span>
                         </div>
                         <p className="text-slate-400 text-xs font-semibold pl-8 leading-relaxed">
                           {diag.note}

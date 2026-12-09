@@ -53,7 +53,7 @@ export default function HardwareHeartbeatHUD() {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-3 py-1.5 bg-slate-900/70 hover:bg-slate-850 border border-slate-800 text-xs font-mono transition-all cursor-pointer rounded-none shadow-sm hover:border-cyan-500/40"
+        className="flex items-center gap-2 px-3 py-1.5 bg-slate-900/70 hover:bg-slate-800 border border-slate-800 text-xs font-mono transition-all cursor-pointer rounded-none shadow-sm hover:border-cyan-500/40"
         title="Click to view hardware telemetry heartbeats and connection diagnostics"
       >
         <span className={`w-2 h-2 rounded-full ${isConnected ? "bg-emerald-400 shadow-[0_0_8px_#10b981] animate-pulse" : "bg-amber-400"}`} />
@@ -108,7 +108,7 @@ export default function HardwareHeartbeatHUD() {
             {/* Diagnostic Grid */}
             <div className="space-y-2.5 text-xs font-mono">
               {/* Row 1: Node State */}
-              <div className="flex items-center justify-between p-2.5 bg-slate-900/60 border border-slate-850 rounded-none">
+              <div className="flex items-center justify-between p-2.5 bg-slate-900/60 border border-slate-800 rounded-none">
                 <span className="text-slate-400 flex items-center gap-1.5">
                   <Cpu size={13} className="text-cyan-400" /> ESP32 Device Node
                 </span>
@@ -118,7 +118,7 @@ export default function HardwareHeartbeatHUD() {
               </div>
 
               {/* Row 2: Connection Status */}
-              <div className="flex items-center justify-between p-2.5 bg-slate-900/60 border border-slate-850 rounded-none">
+              <div className="flex items-center justify-between p-2.5 bg-slate-900/60 border border-slate-800 rounded-none">
                 <span className="text-slate-400 flex items-center gap-1.5">
                   <Radio size={13} className={isConnected ? "text-emerald-400" : "text-amber-400"} /> Node Telemetry State
                 </span>
@@ -132,7 +132,7 @@ export default function HardwareHeartbeatHUD() {
               </div>
 
               {/* Row 3: Wi-Fi RSSI */}
-              <div className="flex items-center justify-between p-2.5 bg-slate-900/60 border border-slate-850 rounded-none">
+              <div className="flex items-center justify-between p-2.5 bg-slate-900/60 border border-slate-800 rounded-none">
                 <span className="text-slate-400 flex items-center gap-1.5">
                   <Wifi size={13} className="text-cyan-400" /> Wi-Fi RSSI Strength
                 </span>
@@ -144,7 +144,7 @@ export default function HardwareHeartbeatHUD() {
               </div>
 
               {/* Row 4: MQTT & Broker */}
-              <div className="flex items-center justify-between p-2.5 bg-slate-900/60 border border-slate-850 rounded-none">
+              <div className="flex items-center justify-between p-2.5 bg-slate-900/60 border border-slate-800 rounded-none">
                 <span className="text-slate-400 flex items-center gap-1.5">
                   <Server size={13} className="text-cyan-400" /> Mosquitto Broker
                 </span>
@@ -154,7 +154,7 @@ export default function HardwareHeartbeatHUD() {
               </div>
 
               {/* Row 5: Backend REST API */}
-              <div className="flex items-center justify-between p-2.5 bg-slate-900/60 border border-slate-850 rounded-none">
+              <div className="flex items-center justify-between p-2.5 bg-slate-900/60 border border-slate-800 rounded-none">
                 <span className="text-slate-400 flex items-center gap-1.5">
                   <CheckCircle2 size={13} className="text-emerald-400" /> Spring Boot REST
                 </span>
@@ -164,7 +164,7 @@ export default function HardwareHeartbeatHUD() {
               </div>
 
               {/* Row 6: ML Inference Microservice */}
-              <div className="flex items-center justify-between p-2.5 bg-slate-900/60 border border-slate-850 rounded-none">
+              <div className="flex items-center justify-between p-2.5 bg-slate-900/60 border border-slate-800 rounded-none">
                 <span className="text-slate-400 flex items-center gap-1.5">
                   <Layers size={13} className="text-cyan-400" /> Python Flask ML
                 </span>
@@ -174,7 +174,7 @@ export default function HardwareHeartbeatHUD() {
               </div>
 
               {/* Row 7: Last Telemetry Timestamp */}
-              <div className="flex items-center justify-between p-2.5 bg-slate-900/60 border border-slate-850 rounded-none">
+              <div className="flex items-center justify-between p-2.5 bg-slate-900/60 border border-slate-800 rounded-none">
                 <span className="text-slate-400 flex items-center gap-1.5">
                   <Clock size={13} className="text-cyan-400" /> Last Telemetry Received
                 </span>
@@ -190,19 +190,19 @@ export default function HardwareHeartbeatHUD() {
                 Active Physical Sensor Probes
               </span>
               <div className="grid grid-cols-2 gap-2 text-[10px] font-mono">
-                <div className="p-1.5 bg-slate-900 border border-slate-850 text-slate-300 flex justify-between">
+                <div className="p-1.5 bg-slate-900 border border-slate-800 text-slate-300 flex justify-between">
                   <span>pH Probe</span>
                   <span className="text-cyan-400 font-bold">GPIO 34</span>
                 </div>
-                <div className="p-1.5 bg-slate-900 border border-slate-850 text-slate-300 flex justify-between">
+                <div className="p-1.5 bg-slate-900 border border-slate-800 text-slate-300 flex justify-between">
                   <span>Turbidity</span>
                   <span className="text-teal-400 font-bold">GPIO 35</span>
                 </div>
-                <div className="p-1.5 bg-slate-900 border border-slate-850 text-slate-300 flex justify-between">
+                <div className="p-1.5 bg-slate-900 border border-slate-800 text-slate-300 flex justify-between">
                   <span>TDS Sensor</span>
                   <span className="text-emerald-400 font-bold">GPIO 32</span>
                 </div>
-                <div className="p-1.5 bg-slate-900 border border-slate-850 text-slate-300 flex justify-between">
+                <div className="p-1.5 bg-slate-900 border border-slate-800 text-slate-300 flex justify-between">
                   <span>DS18B20 Temp</span>
                   <span className="text-orange-400 font-bold">GPIO 4</span>
                 </div>

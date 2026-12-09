@@ -143,7 +143,7 @@ const About = () => {
                 Conventional water potability verification depends on manual sample collection and lab-based chemical titration requiring 24 to 72 hours. This delay makes timely detection of sudden industrial leaks, agricultural runoff, or sewage intrusion virtually impossible.
               </p>
               <p>
-                <strong className="text-white font-bold">Aqualytica</strong> solves this with continuous, autonomous in-situ measurement. Submersible probes measure 5 core physicochemical indicators, stream telemetry packets via MQTT over Wi-Fi, validate physical limits, and evaluate potability in 0.03 ms using a trained Random Forest classifier.
+                <strong className="text-white font-bold">Aqualytica</strong> solves this with continuous, autonomous in-situ measurement. Submersible probes measure 5 core physicochemical indicators, stream telemetry packets via MQTT over Wi-Fi, validate physical limits, and evaluate potability using a trained Random Forest classifier.
               </p>
             </div>
 

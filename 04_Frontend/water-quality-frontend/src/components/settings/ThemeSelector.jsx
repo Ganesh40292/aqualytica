@@ -56,7 +56,7 @@ const ThemeSelector = () => {
                 className={`flex flex-col text-left p-6 rounded-none border transition-all cursor-pointer relative group min-h-[120px] justify-center ${
                   isActive
                     ? "bg-slate-950/80 border-cyan-500/50 shadow-[0_0_20px_rgba(6,182,212,0.15)] text-slate-200"
-                    : "bg-slate-950/30 border-slate-850 hover:border-slate-700/50 text-slate-400"
+                    : "bg-slate-950/30 border-slate-800 hover:border-slate-700/50 text-slate-400"
                 }`}
               >
                 {isActive && (

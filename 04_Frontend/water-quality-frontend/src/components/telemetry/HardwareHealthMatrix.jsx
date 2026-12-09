@@ -148,7 +148,7 @@ export default function HardwareHealthMatrix({ latestRecord, isSimulating }) {
           <button
             type="button"
             onClick={fetchStatus}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-950/80 hover:bg-slate-850 border border-slate-800 text-slate-300 rounded-none cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-950/80 hover:bg-slate-800 border border-slate-800 text-slate-300 rounded-none cursor-pointer"
             title="Query Spring Boot /api/esp32/status"
           >
             <RefreshCw size={12} className={loading ? "animate-spin text-cyan-400" : "text-slate-400"} />
@@ -189,7 +189,7 @@ export default function HardwareHealthMatrix({ latestRecord, isSimulating }) {
               <th className="p-3">Verification Basis</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-850">
+          <tbody className="divide-y divide-slate-800">
             {hardwareRows.map((row, i) => (
               <tr key={i} className="hover:bg-slate-900/40 transition-colors">
                 <td className="p-3 font-bold text-white flex items-center gap-2">

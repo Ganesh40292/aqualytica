@@ -32,21 +32,23 @@
   border-radius: 9999px !important;
 }
 
-/* Global Reset & Base Styling */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* Global Reset & Base Styling (layered so Tailwind v4 utilities take precedence) */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
-button,
-input,
-optgroup,
-select,
-textarea {
-  border-style: solid;
-  border-width: 0;
-  border-color: transparent;
+  button,
+  input,
+  optgroup,
+  select,
+  textarea {
+    border-style: solid;
+    border-width: 0;
+    border-color: transparent;
+  }
 }
 
 html,

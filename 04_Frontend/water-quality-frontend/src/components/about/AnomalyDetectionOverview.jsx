@@ -17,7 +17,7 @@ const AnomalyDetectionOverview = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Layer 1: Rule-based Sensor Bounds Engine */}
-        <div className="p-6 rounded-none bg-slate-950/60 border border-slate-850 space-y-4">
+        <div className="p-6 rounded-none bg-slate-950/60 border border-slate-800 space-y-4">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-none bg-amber-950/40 border border-amber-800/40 text-amber-400">
               <Cpu size={22} />
@@ -54,7 +54,7 @@ const AnomalyDetectionOverview = () => {
         </div>
 
         {/* Layer 2: Random Forest Multivariate Potability */}
-        <div className="p-6 rounded-none bg-slate-950/60 border border-slate-850 space-y-4">
+        <div className="p-6 rounded-none bg-slate-950/60 border border-slate-800 space-y-4">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-none bg-cyan-950/40 border border-cyan-800/40 text-cyan-400">
               <Brain size={22} />

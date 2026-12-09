@@ -116,7 +116,7 @@ const ArchitectureFlowchart = () => {
               ].map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div key={item.step} className="p-4 rounded-none bg-slate-950/50 border border-slate-850 flex flex-col justify-between hover:border-slate-700 transition-all">
+                  <div key={item.step} className="p-4 rounded-none bg-slate-950/50 border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition-all">
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
                         <span className="text-[10px] font-bold text-slate-500 font-mono uppercase">{item.step}</span>
@@ -181,7 +181,7 @@ const ArchitectureFlowchart = () => {
                   detail: "Renders 5 calibrated parameters, anomaly alert, ML verdict & confidence badge."
                 }
               ].map((s) => (
-                <div key={s.step} className="p-4 rounded-none bg-slate-950/50 border border-slate-850 flex flex-col justify-between">
+                <div key={s.step} className="p-4 rounded-none bg-slate-950/50 border border-slate-800 flex flex-col justify-between">
                   <div>
                     <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider">{s.step}</span>
                     <h5 className="text-xs font-bold text-slate-200 mt-1">{s.title}</h5>
@@ -233,7 +233,7 @@ const ArchitectureFlowchart = () => {
                   desc: "Persists records to Supabase PostgreSQL and displays safety verdict."
                 }
               ].map((s) => (
-                <div key={s.step} className="p-4 rounded-none bg-slate-950/50 border border-slate-850 flex flex-col justify-between">
+                <div key={s.step} className="p-4 rounded-none bg-slate-950/50 border border-slate-800 flex flex-col justify-between">
                   <div>
                     <span className="text-[10px] font-bold text-green-400 uppercase tracking-wider">{s.step}</span>
                     <h5 className="text-xs font-bold text-slate-200 mt-1">{s.title}</h5>

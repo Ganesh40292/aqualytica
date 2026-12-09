@@ -58,12 +58,12 @@ const InteractivePreferences = () => {
           className={`flex text-left p-6 rounded-none border transition-all cursor-pointer relative items-center gap-5 justify-between ${
             audioEnabled
               ? "bg-slate-950/80 border-cyan-500/50 shadow-[0_0_20px_rgba(6,182,212,0.12)]"
-              : "bg-slate-950/30 border-slate-850 hover:border-slate-700/50"
+              : "bg-slate-950/30 border-slate-800 hover:border-slate-700/50"
           }`}
         >
           <div className="flex items-center gap-4">
             <div className={`p-2.5 rounded-none border ${
-              audioEnabled ? "bg-cyan-950/30 border-cyan-800/40 text-cyan-400" : "bg-slate-950/40 border-slate-850 text-slate-400"
+              audioEnabled ? "bg-cyan-950/30 border-cyan-800/40 text-cyan-400" : "bg-slate-950/40 border-slate-800 text-slate-400"
             }`}>
               <Volume2 className="w-6 h-6 shrink-0" />
             </div>
@@ -88,12 +88,12 @@ const InteractivePreferences = () => {
           className={`flex text-left p-6 rounded-none border transition-all cursor-pointer relative items-center gap-5 justify-between ${
             trailEnabled
               ? "bg-slate-950/80 border-cyan-500/50 shadow-[0_0_20px_rgba(6,182,212,0.12)]"
-              : "bg-slate-950/30 border-slate-850 hover:border-slate-700/50"
+              : "bg-slate-950/30 border-slate-800 hover:border-slate-700/50"
           }`}
         >
           <div className="flex items-center gap-4">
             <div className={`p-2.5 rounded-none border ${
-              trailEnabled ? "bg-cyan-950/30 border-cyan-800/40 text-cyan-400" : "bg-slate-950/40 border-slate-850 text-slate-400"
+              trailEnabled ? "bg-cyan-950/30 border-cyan-800/40 text-cyan-400" : "bg-slate-950/40 border-slate-800 text-slate-400"
             }`}>
               <Sparkles className="w-6 h-6 shrink-0" />
             </div>

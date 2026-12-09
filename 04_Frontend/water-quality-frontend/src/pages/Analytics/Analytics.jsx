@@ -35,7 +35,7 @@ const Analytics = () => {
     setError(false);
     try {
       const data = await getAllHistory();
-      setHistoryData(data || []);
+      setHistoryData(Array.isArray(data) ? data : []);
     } catch (err) {
       console.error("Failed to load analytics details", err);
       setError(true);
@@ -90,7 +90,7 @@ const Analytics = () => {
     const notPotable = total - potable;
     const anomalies = historyData.filter(h => h.isAnomaly === true).length;
     const avgConfidence = total > 0 
-      ? (historyData.reduce((acc, h) => acc + (h.confidence || 0), 0) / total).toFixed(1)
+      ? (historyData.reduce((acc, h) => acc + (Number(h.confidence) || 0), 0) / total).toFixed(1)
       : 0;
 
     const headers = ["Statistical Parameter", "Evaluation Value / Score"];
@@ -101,7 +101,13 @@ const Analytics = () => {
       ["Hardware & Telemetry Anomalies", anomalies],
       ["Mean Inference Confidence", `${avgConfidence}%`]
     ];
-    exportToPDF("Aqualytica Water Quality Analytics Summary", headers, rows, `Aqualytica_Analytics_Report_${new Date().toISOString().split("T")[0]}.pdf`);
+    exportToPDF(
+      "Aqualytica Water Quality Analytics Summary",
+      "Statistical & Telemetry Overview",
+      headers,
+      rows,
+      { total, withinBis: potable, aboveBis: notPotable, anomalies, avgConfidence }
+    );
   };
 
   return (
@@ -360,7 +366,7 @@ const Analytics = () => {
           {activeTab === "model" && (
             <div className="space-y-6 animate-in fade-in duration-300">
               <ModelBenchmarkDashboard />
-              <CorrelationMatrixHUD />
+              <CorrelationMatrixHUD history={historyData} />
             </div>
           )}
         </>

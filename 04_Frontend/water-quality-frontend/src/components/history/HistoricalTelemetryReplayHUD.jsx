@@ -176,7 +176,7 @@ export default function HistoricalTelemetryReplayHUD({ history = [] }) {
               setCurrentIndex(0);
               setIsPlaying(false);
             }}
-            className="p-2 bg-slate-900 hover:bg-slate-850 border border-slate-800 text-slate-300 hover:text-white rounded-none cursor-pointer"
+            className="p-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white rounded-none cursor-pointer"
             title="Jump to Start"
           >
             <RotateCcw size={14} />
@@ -189,7 +189,7 @@ export default function HistoricalTelemetryReplayHUD({ history = [] }) {
               setIsPlaying(false);
             }}
             disabled={currentIndex === 0}
-            className="p-2 bg-slate-900 hover:bg-slate-850 border border-slate-800 text-slate-300 hover:text-white rounded-none cursor-pointer disabled:opacity-40"
+            className="p-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white rounded-none cursor-pointer disabled:opacity-40"
             title="Step Backward"
           >
             <SkipBack size={14} />
@@ -215,7 +215,7 @@ export default function HistoricalTelemetryReplayHUD({ history = [] }) {
               setIsPlaying(false);
             }}
             disabled={currentIndex === totalPoints - 1}
-            className="p-2 bg-slate-900 hover:bg-slate-850 border border-slate-800 text-slate-300 hover:text-white rounded-none cursor-pointer disabled:opacity-40"
+            className="p-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white rounded-none cursor-pointer disabled:opacity-40"
             title="Step Forward"
           >
             <SkipForward size={14} />

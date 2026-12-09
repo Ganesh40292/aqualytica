@@ -40,7 +40,7 @@ function ModelInfoCard() {
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-2 bg-slate-950/60 border border-slate-850 px-3 py-1.5 rounded-none text-xs font-mono">
+        <div className="flex items-center gap-2 bg-slate-950/60 border border-slate-800 px-3 py-1.5 rounded-none text-xs font-mono">
           <Zap className="w-3.5 h-3.5 text-yellow-400" />
           <span className="text-slate-400">Inference Latency:</span>
           <span className="text-yellow-400 font-bold">0.03 ms</span>
@@ -99,26 +99,26 @@ function ModelInfoCard() {
 
       {/* Model Metadata Footer */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-        <div className="p-3.5 rounded-none bg-slate-950/50 border border-slate-850">
+        <div className="p-3.5 rounded-none bg-slate-950/50 border border-slate-800">
           <span className="text-[9px] text-slate-500 uppercase tracking-wider block mb-1">Classifier Engine</span>
           <span className="text-xs font-bold text-slate-200">Random Forest</span>
         </div>
-        <div className="p-3.5 rounded-none bg-slate-950/50 border border-slate-850">
+        <div className="p-3.5 rounded-none bg-slate-950/50 border border-slate-800">
           <span className="text-[9px] text-slate-500 uppercase tracking-wider block mb-1">Ensemble Size</span>
           <span className="text-xs font-bold text-slate-200">100 Decision Trees</span>
         </div>
-        <div className="p-3.5 rounded-none bg-slate-950/50 border border-slate-850">
+        <div className="p-3.5 rounded-none bg-slate-950/50 border border-slate-800">
           <span className="text-[9px] text-slate-500 uppercase tracking-wider block mb-1">Feature Dimension</span>
           <span className="text-xs font-bold text-slate-200">5-Vector Standardized</span>
         </div>
-        <div className="p-3.5 rounded-none bg-slate-950/50 border border-slate-850">
+        <div className="p-3.5 rounded-none bg-slate-950/50 border border-slate-800">
           <span className="text-[9px] text-slate-500 uppercase tracking-wider block mb-1">Feature Scaler</span>
           <span className="text-xs font-bold text-slate-200">StandardScaler (Z-Score)</span>
         </div>
       </div>
 
       {/* Architectural Rationale */}
-      <div className="p-4 rounded-none bg-slate-950/40 border border-slate-850 space-y-1.5">
+      <div className="p-4 rounded-none bg-slate-950/40 border border-slate-800 space-y-1.5">
         <span className="text-[10px] text-cyan-400 font-bold uppercase tracking-wider flex items-center gap-1.5">
           <ShieldCheck className="w-4 h-4" /> Why Random Forest for IoT Water Potability?
         </span>

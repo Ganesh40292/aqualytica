@@ -307,10 +307,10 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
             exit={{ height: 0, opacity: 0 }}
             className="overflow-hidden"
           >
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 p-5 rounded-none bg-slate-950/40 border border-slate-850/60 mb-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 p-5 rounded-none bg-slate-950/60 border border-slate-800 mb-6">
               {/* Verdict Filter */}
               <div className="space-y-2">
-                <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest block">Verdict Classification</label>
+                <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block">Verdict Classification</label>
                 <select
                   value={verdictFilter}
                   onChange={(e) => {
@@ -318,7 +318,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                     setCurrentPage(1);
                     setExpandedRow(null);
                   }}
-                  className="w-full bg-slate-950/60 border border-slate-850 rounded-none px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-cyan-500/40"
+                  className="w-full bg-slate-950/80 border border-slate-800 rounded-none px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-cyan-500/40"
                 >
                   <option value="all">All Verdicts</option>
                   <option value="potable">Within BIS Limit</option>
@@ -348,7 +348,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
 
               {/* Start Date */}
               <div className="space-y-2">
-                <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest block">Start Date</label>
+                <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block">Start Date</label>
                 <input
                   type="date"
                   value={startDate}
@@ -358,13 +358,13 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                     setCurrentPage(1);
                     setExpandedRow(null);
                   }}
-                  className="w-full bg-slate-950/60 border border-slate-850 rounded-none px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-cyan-500/40"
+                  className="w-full bg-slate-950/80 border border-slate-800 rounded-none px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-cyan-500/40"
                 />
               </div>
 
               {/* End Date */}
               <div className="space-y-2">
-                <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest block">End Date</label>
+                <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block">End Date</label>
                 <input
                   type="date"
                   value={endDate}
@@ -374,7 +374,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                     setCurrentPage(1);
                     setExpandedRow(null);
                   }}
-                  className="w-full bg-slate-950/60 border border-slate-850 rounded-none px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-cyan-500/40"
+                  className="w-full bg-slate-950/80 border border-slate-800 rounded-none px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-cyan-500/40"
                 />
               </div>
 
@@ -391,7 +391,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                     setCurrentPage(1);
                     setExpandedRow(null);
                   }}
-                  className="px-4 py-2 bg-slate-950/40 border border-slate-850 hover:border-slate-750 text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-slate-200 rounded-none transition-all cursor-pointer"
+                  className="px-4 py-2 bg-slate-950/60 border border-slate-800 hover:border-slate-700 text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-slate-200 rounded-none transition-all cursor-pointer"
                 >
                   Clear Filters
                 </button>
@@ -405,33 +405,33 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
       <div className="overflow-x-auto border border-slate-800/60 rounded-none bg-slate-950/20">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-slate-800 bg-slate-900/30 text-slate-400 text-xs font-bold uppercase tracking-wider">
-              <th className="p-4">#</th>
-              <th className="p-4 cursor-pointer hover:text-slate-200" onClick={() => handleSort("ph")}>
-                pH <ArrowUpDown className="w-3 h-3 inline ml-1" />
+            <tr className="border-b border-slate-800 bg-slate-900/30 text-slate-400 text-[11px] font-bold uppercase tracking-wider">
+              <th className="px-3 py-3 whitespace-nowrap">#</th>
+              <th className="px-3 py-3 whitespace-nowrap cursor-pointer hover:text-slate-200" onClick={() => handleSort("ph")}>
+                pH <ArrowUpDown className="w-3 h-3 inline ml-0.5" />
               </th>
-              <th className="p-4 cursor-pointer hover:text-slate-200" onClick={() => handleSort("temperature")}>
-                Temp (°C) <ArrowUpDown className="w-3 h-3 inline ml-1" />
+              <th className="px-3 py-3 whitespace-nowrap cursor-pointer hover:text-slate-200" onClick={() => handleSort("temperature")}>
+                Temp (&deg;C) <ArrowUpDown className="w-3 h-3 inline ml-0.5" />
               </th>
-              <th className="p-4 cursor-pointer hover:text-slate-200" onClick={() => handleSort("turbidity")}>
-                Turbidity <ArrowUpDown className="w-3 h-3 inline ml-1" />
+              <th className="px-3 py-3 whitespace-nowrap cursor-pointer hover:text-slate-200" onClick={() => handleSort("turbidity")}>
+                Turbidity <ArrowUpDown className="w-3 h-3 inline ml-0.5" />
               </th>
-              <th className="p-4 cursor-pointer hover:text-slate-205" onClick={() => handleSort("totalDissolvedSolids")}>
-                TDS <ArrowUpDown className="w-3 h-3 inline ml-1" />
+              <th className="px-3 py-3 whitespace-nowrap cursor-pointer hover:text-slate-200" onClick={() => handleSort("totalDissolvedSolids")}>
+                TDS <ArrowUpDown className="w-3 h-3 inline ml-0.5" />
               </th>
-              <th className="p-4 cursor-pointer hover:text-slate-200" onClick={() => handleSort("conductivity")} title="Estimated Electrical Conductivity: EC = TDS × 2.0 µS/cm">
-                Est. Cond (µS/cm)* <ArrowUpDown className="w-3 h-3 inline ml-1" />
+              <th className="px-3 py-3 whitespace-nowrap cursor-pointer hover:text-slate-200" onClick={() => handleSort("conductivity")} title="Estimated Electrical Conductivity: EC = TDS × 2.0 µS/cm">
+                Est. Cond <span className="normal-case text-slate-400">(&mu;S/cm)*</span> <ArrowUpDown className="w-3 h-3 inline ml-0.5" />
               </th>
-              <th className="p-4 cursor-pointer hover:text-slate-200" onClick={() => handleSort("prediction")}>
-                Verdict <ArrowUpDown className="w-3 h-3 inline ml-1" />
+              <th className="px-3 py-3 whitespace-nowrap cursor-pointer hover:text-slate-200" onClick={() => handleSort("prediction")}>
+                Verdict <ArrowUpDown className="w-3 h-3 inline ml-0.5" />
               </th>
-              <th className="p-4 cursor-pointer hover:text-slate-200" onClick={() => handleSort("confidence")}>
-                Confidence <ArrowUpDown className="w-3 h-3 inline ml-1" />
+              <th className="px-3 py-3 whitespace-nowrap cursor-pointer hover:text-slate-200" onClick={() => handleSort("confidence")}>
+                Conf. <ArrowUpDown className="w-3 h-3 inline ml-0.5" />
               </th>
-              <th className="p-4 cursor-pointer hover:text-slate-200" onClick={() => handleSort("predictedAt")}>
-                Generated <ArrowUpDown className="w-3 h-3 inline ml-1" />
+              <th className="px-3 py-3 whitespace-nowrap cursor-pointer hover:text-slate-200" onClick={() => handleSort("predictedAt")}>
+                Generated <ArrowUpDown className="w-3 h-3 inline ml-0.5" />
               </th>
-              <th className="p-4 text-center">Actions</th>
+              <th className="px-3 py-3 text-center whitespace-nowrap">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-800/40 text-sm font-medium text-slate-300">
@@ -459,19 +459,21 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                 return (
                   <React.Fragment key={item.id}>
                     <tr 
-                      className={`hover:bg-slate-800/10 transition-colors cursor-pointer ${isExpanded ? "bg-slate-855/20" : ""}`}
+                      className={`hover:bg-slate-800/30 transition-colors cursor-pointer text-xs ${isExpanded ? "bg-slate-800/40" : ""}`}
                       onClick={() => toggleExpandRow(item.id)}
                     >
-                      <td className="p-4 text-xs font-bold text-slate-500 flex items-center gap-1.5">
-                        {isExpanded ? <ChevronUp size={12} className="text-cyan-400" /> : <ChevronDown size={12} />}
-                        {globalIndex}
+                      <td className="px-3 py-3 text-xs font-bold text-slate-400 whitespace-nowrap">
+                        <span className="inline-flex items-center gap-1.5">
+                          {isExpanded ? <ChevronUp size={12} className="text-cyan-400" /> : <ChevronDown size={12} />}
+                          {globalIndex}
+                        </span>
                       </td>
-                      <td className="p-4">{item.ph?.toFixed(2)}</td>
-                      <td className="p-4">{item.temperature?.toFixed(1)}</td>
-                      <td className="p-4">{item.turbidity?.toFixed(2)}</td>
-                      <td className="p-4">{item.totalDissolvedSolids?.toLocaleString()}</td>
-                      <td className="p-4">{item.conductivity?.toLocaleString()}</td>
-                      <td className="p-4">
+                      <td className="px-3 py-3 whitespace-nowrap">{item.ph != null ? Number(item.ph).toFixed(2) : "—"}</td>
+                      <td className="px-3 py-3 whitespace-nowrap">{item.temperature != null ? Number(item.temperature).toFixed(1) : "—"}</td>
+                      <td className="px-3 py-3 whitespace-nowrap">{item.turbidity != null ? Number(item.turbidity).toFixed(2) : "—"}</td>
+                      <td className="px-3 py-3 whitespace-nowrap">{item.totalDissolvedSolids != null ? Number(item.totalDissolvedSolids).toLocaleString() : "—"}</td>
+                      <td className="px-3 py-3 whitespace-nowrap">{item.conductivity != null ? Number(item.conductivity).toLocaleString() : "—"}</td>
+                      <td className="px-3 py-3 whitespace-nowrap">
                         <div className="flex items-center gap-1.5 flex-wrap">
                           <StatusBadge prediction={item.prediction} />
                           {item.isAnomaly && (
@@ -484,12 +486,12 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                           )}
                         </div>
                       </td>
-                      <td className="p-4 text-cyan-400 font-bold">{item.confidence}%</td>
-                      <td className="p-4 text-slate-500 text-xs">{formattedTime}</td>
-                      <td className="p-4 text-center" onClick={(e) => e.stopPropagation()}>
+                      <td className="px-3 py-3 text-cyan-400 font-bold whitespace-nowrap">{item.confidence != null ? `${item.confidence}%` : "—"}</td>
+                      <td className="px-3 py-3 text-slate-400 text-xs whitespace-nowrap">{formattedTime}</td>
+                      <td className="px-3 py-3 text-center" onClick={(e) => e.stopPropagation()}>
                         <button
                           onClick={() => handlePrintReport(item)}
-                          className="p-2 rounded-none bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-455 hover:border-cyan-500/30 transition-colors cursor-pointer"
+                          className="p-2 rounded-none bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-400 hover:border-cyan-500/30 transition-colors cursor-pointer"
                           title="Print Lab Certificate PDF"
                         >
                           <Printer size={14} />
@@ -517,14 +519,14 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                                     Detailed Transaction Analysis Ledger
                                   </h4>
                                   <div className="flex gap-4 text-xs font-bold text-slate-500">
-                                    <span>Prediction Date: <strong className="text-slate-350">{new Date(item.predictedAt).toLocaleString()}</strong></span>
-                                    <span>Classification Confidence: <strong className="text-cyan-455">{item.confidence}%</strong></span>
+                                    <span>Prediction Date: <strong className="text-slate-300">{item.predictedAt ? new Date(item.predictedAt).toLocaleString() : "N/A"}</strong></span>
+                                    <span>Classification Confidence: <strong className="text-cyan-400">{item.confidence ?? "—"}%</strong></span>
                                   </div>
                                 </div>
 
                                 {/* Hardware Anomaly Alert Card if flagged */}
                                 {item.isAnomaly && (
-                                  <div className="p-3 rounded-none bg-amber-955/40 border border-amber-850/60 text-amber-300 text-xs flex items-center gap-2.5">
+                                  <div className="p-3 rounded-none bg-amber-950/40 border border-amber-800/60 text-amber-300 text-xs flex items-center gap-2.5">
                                     <AlertTriangle size={15} className="text-amber-400 shrink-0" />
                                     <span><strong className="font-bold">Hardware Alert:</strong> {item.anomalyReason || "Sensor reading exceeded physical limits"}</span>
                                   </div>
@@ -534,20 +536,20 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                                 {/* Sensor Values Grid */}
                                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                                   {[
-                                    { label: "pH Level", val: item.ph?.toFixed(2), unit: "pH", min: 6.5, max: 8.5 },
-                                    { label: "Temperature", val: `${item.temperature?.toFixed(1)}°`, unit: "C", min: 20, max: 30 },
-                                    { label: "Turbidity", val: item.turbidity?.toFixed(2), unit: "NTU", min: 0, max: 1 },
-                                    { label: "TDS", val: item.totalDissolvedSolids?.toLocaleString(), unit: "mg/L", min: 0, max: 500 },
-                                    { label: "Conductivity", val: item.conductivity?.toLocaleString(), unit: "µS/cm", min: 200, max: 800 }
+                                    { label: "pH Level", val: item.ph != null ? Number(item.ph).toFixed(2) : "N/A", unit: "pH", min: 6.5, max: 8.5 },
+                                    { label: "Temperature", val: item.temperature != null ? `${Number(item.temperature).toFixed(1)}°` : "N/A", unit: "C", min: 20, max: 30 },
+                                    { label: "Turbidity", val: item.turbidity != null ? Number(item.turbidity).toFixed(2) : "N/A", unit: "NTU", min: 0, max: 1 },
+                                    { label: "TDS", val: item.totalDissolvedSolids != null ? Number(item.totalDissolvedSolids).toLocaleString() : "N/A", unit: "mg/L", min: 0, max: 500 },
+                                    { label: "Conductivity", val: item.conductivity != null ? Number(item.conductivity).toLocaleString() : "N/A", unit: "µS/cm", min: 200, max: 800 }
                                   ].map((s) => {
                                     // simple boundary check
-                                    const numVal = parseFloat(s.val?.replace(/[^0-9.]/g, ""));
-                                    const isOutside = numVal < s.min || numVal > s.max;
+                                    const numVal = parseFloat(String(s.val || "").replace(/[^0-9.]/g, ""));
+                                    const isOutside = !isNaN(numVal) && (numVal < s.min || numVal > s.max);
                                     return (
-                                      <div key={s.label} className="p-3.5 rounded-none bg-slate-955/20 border border-slate-900/60 flex flex-col justify-between min-h-[75px]">
-                                        <span className="text-[9px] font-bold text-slate-500 uppercase tracking-wider">{s.label}</span>
+                                      <div key={s.label} className="p-3.5 rounded-none bg-slate-950/40 border border-slate-800/60 flex flex-col justify-between min-h-[75px]">
+                                        <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">{s.label}</span>
                                         <div className="flex items-baseline justify-between mt-1">
-                                          <span className="text-xs font-bold text-slate-205">{s.val} <span className="text-[8px] text-slate-500">{s.unit}</span></span>
+                                          <span className="text-xs font-bold text-slate-200">{s.val} <span className="text-[8px] text-slate-500">{s.unit}</span></span>
                                           <span className={`text-[8px] font-black uppercase px-1 rounded-none ${isOutside ? "text-red-400 bg-red-950/20" : "text-green-400 bg-green-950/20"}`}>
                                             {isOutside ? "Out" : "Safe"}
                                           </span>
@@ -560,8 +562,8 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                                 {/* Explanation Panel */}
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                   <div className="p-5 rounded-none border border-slate-900 bg-slate-950/30 space-y-3">
-                                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                                      <Lightbulb size={11} className="text-cyan-405" /> Scientific Context & Explanation
+                                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                                      <Lightbulb size={11} className="text-cyan-400" /> Scientific Context & Explanation
                                     </span>
                                     <ul className="space-y-2 text-xs text-slate-400 leading-relaxed font-semibold">
                                       {reasons.map((r, i) => (
@@ -585,7 +587,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                                     <div className="flex justify-end mt-4 pt-3 border-t border-slate-900">
                                       <button
                                         onClick={() => handlePrintReport(item)}
-                                        className="flex items-center gap-2 px-4 py-2 rounded-none bg-slate-900 hover:bg-slate-855 border border-slate-800 text-xs font-bold text-slate-300 hover:text-cyan-455 transition-colors cursor-pointer"
+                                        className="flex items-center gap-2 px-4 py-2 rounded-none bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-bold text-slate-300 hover:text-cyan-400 transition-colors cursor-pointer"
                                       >
                                         <Printer size={12} />
                                         Print PDF Report
@@ -626,7 +628,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                 setExpandedRow(null);
               }}
               disabled={currentPage === 1}
-              className="p-2 rounded-none border border-slate-850 hover:border-slate-800 hover:bg-slate-855 disabled:opacity-30 disabled:pointer-events-none text-slate-400 transition-colors"
+              className="p-2 rounded-none border border-slate-800 hover:border-slate-700 hover:bg-slate-800 disabled:opacity-30 disabled:pointer-events-none text-slate-400 transition-colors cursor-pointer"
             >
               <ChevronLeft size={16} />
             </button>
@@ -637,7 +639,7 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
                 setExpandedRow(null);
               }}
               disabled={currentPage === totalPages}
-              className="p-2 rounded-none border border-slate-850 hover:border-slate-800 hover:bg-slate-855 disabled:opacity-30 disabled:pointer-events-none text-slate-400 transition-colors"
+              className="p-2 rounded-none border border-slate-800 hover:border-slate-700 hover:bg-slate-800 disabled:opacity-30 disabled:pointer-events-none text-slate-400 transition-colors cursor-pointer"
             >
               <ChevronRight size={16} />
             </button>

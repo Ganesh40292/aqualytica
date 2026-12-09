@@ -40,11 +40,11 @@ const AboutModel = () => {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="border-t border-slate-850 bg-slate-950/30 px-6 py-6"
+            className="border-t border-slate-800 bg-slate-950/30 px-6 py-6"
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm font-semibold">
               <div className="space-y-4">
-                <div className="flex gap-4 items-start p-4 rounded-none bg-slate-900/50 border border-slate-850">
+                <div className="flex gap-4 items-start p-4 rounded-none bg-slate-900/50 border border-slate-800">
                   <Award className="w-5 h-5 text-yellow-500 shrink-0 mt-0.5" />
                   <div>
                     <h4 className="text-slate-200 text-sm">Algorithm Model</h4>
@@ -54,7 +54,7 @@ const AboutModel = () => {
                   </div>
                 </div>
 
-                <div className="flex gap-4 items-start p-4 rounded-none bg-slate-900/50 border border-slate-850">
+                <div className="flex gap-4 items-start p-4 rounded-none bg-slate-900/50 border border-slate-800">
                   <Database className="w-5 h-5 text-purple-400 shrink-0 mt-0.5" />
                   <div>
                     <h4 className="text-slate-200 text-sm">Dataset Scope</h4>
@@ -66,7 +66,7 @@ const AboutModel = () => {
               </div>
 
               {/* Feature Importance Recharts Horizontal Bar Chart - Enlarged */}
-              <div className="p-4 rounded-none bg-slate-900/50 border border-slate-850 flex flex-col h-[220px]">
+              <div className="p-4 rounded-none bg-slate-900/50 border border-slate-800 flex flex-col h-[220px]">
                 <h4 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">
                   Relative Parameter Decision Weight (%)
                 </h4>

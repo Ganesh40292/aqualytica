@@ -70,7 +70,7 @@ function PredictionTimeline({ history = [] }) {
                 </div>
 
                 {/* Timeline Card */}
-                <div className="p-4 rounded-none bg-slate-955/35 border border-slate-900/60 hover:border-slate-800/80 transition-all duration-300 relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="p-4 rounded-none bg-slate-950/35 border border-slate-900/60 hover:border-slate-800/80 transition-all duration-300 relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div className="space-y-1">
                     <div className="flex items-center gap-3">
                       <span className="text-slate-500 text-[10px] font-bold uppercase tracking-wider">
@@ -85,7 +85,7 @@ function PredictionTimeline({ history = [] }) {
                       <span className={`text-xs font-black uppercase tracking-tight ${isPotable ? "text-green-400" : "text-red-400"}`}>
                         {item.prediction}
                       </span>
-                      <ArrowRight className="w-3.5 h-3.5 text-slate-650" />
+                      <ArrowRight className="w-3.5 h-3.5 text-slate-500" />
                       <span className="text-[10px] text-slate-400 font-semibold truncate max-w-md">
                         pH: {item.ph?.toFixed(1)} | Temp: {item.temperature?.toFixed(1)}°C | Turbidity: {item.turbidity?.toFixed(1)} NTU
                       </span>

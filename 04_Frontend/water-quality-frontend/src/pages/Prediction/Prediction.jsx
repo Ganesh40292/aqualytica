@@ -5,19 +5,14 @@ import FeatureImportanceHUD from "../../components/prediction/FeatureImportanceH
 import WaterTreatmentRemediationMatrix from "../../components/prediction/WaterTreatmentRemediationMatrix";
 import EvaluatorScenarioBar from "../../components/common/EvaluatorScenarioBar";
 import StatutoryComplianceMatrixHUD from "../../components/common/StatutoryComplianceMatrixHUD";
-import OfflineTelemetrySyncManager from "../../components/common/OfflineTelemetrySyncManager";
 import LabCertificateButton from "../../components/common/LabCertificateButton";
 import ExportButton from "../../components/common/ExportButton";
 import { exportExactPageToPDF } from "../../utils/exportUtils";
 import { Sparkles, Brain, Layers, SlidersHorizontal, ShieldCheck } from "lucide-react";
 
 /**
- * Water Quality Prediction & Machine Learning Analysis Node
- * Upgraded with:
- *  1. One-Click Lab Quality Certificate (PDF)
- *  2. Evaluator Quick-Demo Scenario Bar
- *  3. Statutory BIS IS 10500:2012 Compliance Matrix
- *  4. Offline Telemetry Cache & Resilience Buffer
+ * Water Quality Prediction & Analysis Page
+ * Route: /prediction
  */
 const Prediction = () => {
   const [activeAnalysisView, setActiveAnalysisView] = useState("analysis"); // "analysis" | "compliance" | "explainability" | "remediation"
@@ -29,6 +24,7 @@ const Prediction = () => {
     conductivity: 360
   });
   const [activeScenarioId, setActiveScenarioId] = useState(null);
+  const [formKey, setFormKey] = useState(0);
 
   const handleExportPDF = () => {
     exportExactPageToPDF();
@@ -37,36 +33,26 @@ const Prediction = () => {
   const handleSelectScenario = (data, scenario) => {
     setCurrentSample(data);
     setActiveScenarioId(scenario.id);
+    setFormKey((k) => k + 1);
   };
 
   return (
-    <PageWrapper className="space-y-6 sm:space-y-8 max-w-7xl mx-auto pb-20">
+    <PageWrapper className="space-y-6 sm:space-y-7 max-w-7xl mx-auto pb-20">
       {/* Console Header */}
-      <header className="bg-slate-900/50 backdrop-blur-2xl border border-slate-800/60 rounded-none p-6 sm:p-8 shadow-2xl relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-6 no-print">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-cyan-500/10 rounded-none blur-3xl pointer-events-none -mr-20 -mt-20" />
-        <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent" />
-
+      <header className="bg-slate-900/50 backdrop-blur-2xl border border-slate-800/60 rounded-none p-6 sm:p-7 shadow-xl relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-5 no-print">
         <div className="space-y-2 relative z-10">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="px-3 py-1 rounded-none bg-cyan-950/60 border border-cyan-800/60 text-cyan-400 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-[0_0_12px_rgba(6,182,212,0.15)]">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="px-3 py-1 rounded-none bg-cyan-950/60 border border-cyan-800/60 text-cyan-400 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
               <Sparkles size={13} className="text-cyan-400" />
-              Potability Classifier
-            </span>
-            <span className="px-3 py-1 rounded-none bg-emerald-950/50 border border-emerald-800/60 text-emerald-400 text-xs font-bold flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-none bg-emerald-400 shadow-[0_0_8px_#10b981] animate-pulse" />
-              <Brain size={13} />
-              Random Forest Model (100 Trees)
-            </span>
-            <span className="px-3 py-1 rounded-none bg-slate-800/60 border border-slate-700/60 text-slate-300 text-xs font-mono">
-              Accuracy: 82.60%
+              BIS IS 10500:2012 Screening
             </span>
           </div>
 
-          <h1 className="text-xl sm:text-2xl lg:text-3xl font-black text-white tracking-tight pt-1 uppercase">
+          <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight uppercase">
             Water Quality Prediction & Analysis
           </h1>
-          <p className="text-xs sm:text-sm text-slate-300 font-medium max-w-3xl leading-relaxed">
-            Perform instant laboratory potability inference using 5 standardized physicochemical parameters, or run live sensor acquisition directly from the ESP32 hardware cluster.
+          <p className="text-xs sm:text-sm text-slate-300 font-medium max-w-2xl leading-relaxed">
+            Evaluate drinking water potability using 5 physicochemical parameters, or run live sensor acquisition from the ESP32 hardware unit.
           </p>
         </div>
 
@@ -76,10 +62,7 @@ const Prediction = () => {
         </div>
       </header>
 
-      {/* ─── UPGRADE 3: OFFLINE TELEMETRY SYNC BUFFER ─── */}
-      <OfflineTelemetrySyncManager />
-
-      {/* ─── UPGRADE 4: QUICK-DEMO EVALUATOR SCENARIO BAR ─── */}
+      {/* Quick-Demo Scenario Bar */}
       <EvaluatorScenarioBar
         onSelectScenario={handleSelectScenario}
         activeScenarioId={activeScenarioId}
@@ -146,6 +129,8 @@ const Prediction = () => {
       {activeAnalysisView === "analysis" && (
         <section className="w-full animate-in fade-in duration-300">
           <PredictionForm
+            key={formKey}
+            initialValues={activeScenarioId ? currentSample : null}
             onPredictionSuccess={(result) => {
               if (result?.parameters) setCurrentSample(result.parameters);
             }}

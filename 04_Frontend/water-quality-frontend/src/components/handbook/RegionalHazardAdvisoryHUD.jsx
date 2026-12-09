@@ -448,7 +448,7 @@ const RegionalHazardAdvisoryHUD = () => {
 
       {/* ═══ BILINGUAL PARAMETER THRESHOLD MATRIX TABLE (POINTY) ═══ */}
       <div className="bg-slate-950/80 border border-slate-800 rounded-none p-5 space-y-3">
-        <div className="flex items-center justify-between border-b border-slate-850 pb-2">
+        <div className="flex items-center justify-between border-b border-slate-800 pb-2">
           <span className="text-xs font-black uppercase tracking-wider text-slate-300 flex items-center gap-2">
             <Layers size={14} className="text-cyan-400" />
             {currentT.paramTableTitle}
@@ -469,7 +469,7 @@ const RegionalHazardAdvisoryHUD = () => {
                 <th className="py-2.5 px-3">{currentT.colHealthRisk}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-850 text-slate-300">
+            <tbody className="divide-y divide-slate-800 text-slate-300">
               <tr className="hover:bg-slate-900/40">
                 <td className="py-2 px-3 font-bold text-white">{lang === "hi" ? "पीएच मान (pH)" : "pH Level"}</td>
                 <td className="py-2 px-3 text-cyan-400">Analog Glass Electrode (GPIO 34)</td>

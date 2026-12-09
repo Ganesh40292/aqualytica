@@ -42,11 +42,7 @@ const ConfidenceBarChart = ({ history = [] }) => {
                 }}
                 formatter={(value, name, props) => [`${value}%`, `Confidence (Result: ${props.payload.prediction})`]}
               />
-              <Bar dataKey="confidence" fill="#06b6d4" radius={[4, 4, 0, 0]}>
-                {chartData.map((entry, index) => (
-                  <option key={`cell-${index}`} />
-                ))}
-              </Bar>
+              <Bar dataKey="confidence" fill="#06b6d4" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         )}

@@ -106,7 +106,7 @@ const Errors = () => {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      addLog("info", "Anomaly intelligence diagnostics initialized. Running endpoint probes...");
+      addLog("info", "System health and sensor diagnostics initialized. Probing endpoints...");
       runHealthChecks();
       fetchHistoryData();
     }, 0);
@@ -162,10 +162,10 @@ const Errors = () => {
         <div>
           <h1 className="text-xl font-bold text-slate-100 flex items-center gap-2.5">
             <AlertTriangle className="w-5 h-5 text-amber-400" />
-            Anomaly Intelligence & System Health Console
+            System Health & Anomaly Console
           </h1>
           <p className="text-slate-400 text-xs font-semibold uppercase tracking-wider mt-0.5">
-            Real-time sensor bound violation auditing, outlier detection and subsystem integrity
+            Sensor bound auditing, outlier logs, and microservice connectivity
           </p>
         </div>
         <button

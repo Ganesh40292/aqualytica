@@ -104,7 +104,7 @@ export default function WhatIfSimulator({ initialTelemetry = null }) {
           <button
             type="button"
             onClick={() => applyPreset({ ph: 7.20, turbidity: 0.35, tds: 160, temperature: 21.0 })}
-            className="px-3 py-1.5 bg-slate-800/80 hover:bg-slate-750 border border-slate-700 text-slate-200 text-xs font-bold transition-all cursor-pointer"
+            className="px-3 py-1.5 bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition-all cursor-pointer"
           >
             Safe Tap
           </button>
@@ -133,7 +133,7 @@ export default function WhatIfSimulator({ initialTelemetry = null }) {
           <button
             type="button"
             onClick={handleReset}
-            className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-650 text-cyan-300 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
+            className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-500 text-cyan-300 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
             title="Reset sliders to baseline telemetry"
           >
             <RotateCcw size={12} />
@@ -195,7 +195,7 @@ export default function WhatIfSimulator({ initialTelemetry = null }) {
             </span>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
               {overallEval.violations.map((v, i) => (
-                <div key={i} className="text-xs flex items-center gap-2 p-2 bg-slate-950/60 border border-slate-850">
+                <div key={i} className="text-xs flex items-center gap-2 p-2 bg-slate-950/60 border border-slate-800">
                   <span className={`w-2 h-2 shrink-0 ${v.severity === "danger" ? "bg-red-400" : "bg-amber-400"}`} />
                   <span className="font-bold text-slate-200">{v.parameter}:</span>
                   <span className="text-slate-300 text-[11px] truncate">{v.message}</span>
@@ -210,7 +210,7 @@ export default function WhatIfSimulator({ initialTelemetry = null }) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         
         {/* Slider 1: pH Level */}
-        <div className="p-4 sm:p-5 bg-slate-950/60 border border-slate-850/80 space-y-3">
+        <div className="p-4 sm:p-5 bg-slate-950/60 border border-slate-800/80 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Droplet size={15} className="text-cyan-400" />
@@ -240,7 +240,7 @@ export default function WhatIfSimulator({ initialTelemetry = null }) {
           </div>
 
           {/* Parameter Status Pill */}
-          <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-850">
+          <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-800">
             <span className="text-slate-400 text-[11px]">BIS Status:</span>
             <span className={`px-2 py-0.5 border text-[10px] font-mono font-bold uppercase ${
               phEval.level === "success" 
@@ -253,7 +253,7 @@ export default function WhatIfSimulator({ initialTelemetry = null }) {
         </div>
 
         {/* Slider 2: Turbidity */}
-        <div className="p-4 sm:p-5 bg-slate-950/60 border border-slate-850/80 space-y-3">
+        <div className="p-4 sm:p-5 bg-slate-950/60 border border-slate-800/80 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Activity size={15} className="text-teal-400" />
@@ -284,7 +284,7 @@ export default function WhatIfSimulator({ initialTelemetry = null }) {
           </div>
 
           {/* Parameter Status Pill */}
-          <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-850">
+          <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-800">
             <span className="text-slate-400 text-[11px]">BIS Status:</span>
             <span className={`px-2 py-0.5 border text-[10px] font-mono font-bold uppercase ${
               turbEval.level === "success" 
@@ -299,7 +299,7 @@ export default function WhatIfSimulator({ initialTelemetry = null }) {
         </div>
 
         {/* Slider 3: Total Dissolved Solids (TDS) */}
-        <div className="p-4 sm:p-5 bg-slate-950/60 border border-slate-850/80 space-y-3">
+        <div className="p-4 sm:p-5 bg-slate-950/60 border border-slate-800/80 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Layers size={15} className="text-emerald-400" />
@@ -330,7 +330,7 @@ export default function WhatIfSimulator({ initialTelemetry = null }) {
           </div>
 
           {/* Parameter Status Pill */}
-          <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-850">
+          <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-800">
             <span className="text-slate-400 text-[11px]">BIS Status:</span>
             <span className={`px-2 py-0.5 border text-[10px] font-mono font-bold uppercase ${
               tdsEval.level === "success" 
@@ -345,7 +345,7 @@ export default function WhatIfSimulator({ initialTelemetry = null }) {
         </div>
 
         {/* Slider 4: Water Temperature */}
-        <div className="p-4 sm:p-5 bg-slate-950/60 border border-slate-850/80 space-y-3">
+        <div className="p-4 sm:p-5 bg-slate-950/60 border border-slate-800/80 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Thermometer size={15} className="text-orange-400" />
@@ -375,7 +375,7 @@ export default function WhatIfSimulator({ initialTelemetry = null }) {
           </div>
 
           {/* Parameter Status Pill & Derived EC */}
-          <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-850">
+          <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-800">
             <span className="text-slate-400 text-[11px]">Derived Conductivity:</span>
             <span className="px-2 py-0.5 border bg-indigo-950/60 border-indigo-700 text-indigo-300 text-[10px] font-mono font-bold">
               {conductivity} µS/cm (EC = TDS × 2.0)
@@ -393,7 +393,7 @@ export default function WhatIfSimulator({ initialTelemetry = null }) {
             The What-If scenario sandbox is completely isolated in client memory. Slider interactions do not write to the database or send telemetry to MQTT.
           </span>
         </div>
-        <span className="text-[10px] font-mono px-2 py-0.5 bg-slate-850 border border-slate-700 text-slate-300 shrink-0">
+        <span className="text-[10px] font-mono px-2 py-0.5 bg-slate-800 border border-slate-700 text-slate-300 shrink-0">
           ZERO HARDWARE OVERWRITE
         </span>
       </div>

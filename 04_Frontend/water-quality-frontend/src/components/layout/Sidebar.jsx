@@ -134,15 +134,45 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
       {/* Floating Border Toggle Button */}
       <button
         onClick={toggleCollapse}
-        className="absolute -right-4 top-24 z-50 p-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-cyan-500/50 hover:bg-slate-855 text-slate-400 hover:text-cyan-400 transition-all shadow-md cursor-pointer"
+        className="absolute -right-4 top-24 z-50 p-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-cyan-500/50 hover:bg-slate-800 text-slate-400 hover:text-cyan-400 transition-all shadow-md cursor-pointer"
       >
         {collapsed ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
       </button>
 
-      {/* Header Logo - Enlarged font */}
-      <div className="p-6 flex items-center gap-4.5 border-b border-slate-855 min-h-[96px] justify-start relative z-10">
-        <div className="relative w-11 h-11 flex items-center justify-center shrink-0 rounded-none overflow-hidden bg-slate-950 border border-slate-850 shadow-[0_0_15px_-3px_rgba(6,182,212,0.15)]">
-          <img src="/logo.png" alt="Aqualytica Logo" className="w-full h-full object-cover" />
+      {/* Header Logo */}
+      <div className="px-5 py-5 flex items-center gap-3.5 border-b border-slate-800/80 min-h-[88px] justify-start relative z-10">
+        <div
+          className="relative w-11 h-11 flex items-center justify-center shrink-0 rounded-none bg-gradient-to-br from-cyan-950 to-slate-950 border border-cyan-500/40 shadow-[0_0_16px_rgba(6,182,212,0.28)]"
+          aria-label="Aqualytica Logo"
+        >
+          <svg
+            viewBox="0 0 40 40"
+            className="w-7 h-7"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <linearGradient id="aqDropGrad" x1="8" y1="4" x2="32" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#22d3ee" />
+                <stop offset="100%" stopColor="#0d9488" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M20 4C20 4 9 16.5 9 24.5C9 30.575 13.925 35.5 20 35.5C26.075 35.5 31 30.575 31 24.5C31 16.5 20 4 20 4Z"
+              fill="url(#aqDropGrad)"
+              fillOpacity="0.22"
+              stroke="url(#aqDropGrad)"
+              strokeWidth="2.2"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M12.5 25.5C14.5 23.5 16.5 23.5 18.5 25.5C20.5 27.5 22.5 27.5 24.5 25.5C25.8 24.2 26.8 24 27.8 24.5"
+              stroke="#67e8f9"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+            <circle cx="16.5" cy="17.5" r="1.6" fill="#a5f3fc" />
+          </svg>
         </div>
 
         <AnimatePresence>
@@ -152,35 +182,35 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -10 }}
               transition={{ duration: 0.2 }}
-              className="flex flex-col"
+              className="flex flex-col min-w-0"
             >
-              <span className="font-black text-2xl tracking-tight text-slate-100 flex items-center gap-2 leading-none">
+              <span className="font-black text-2xl tracking-tight text-slate-100 leading-none">
                 Aqualytica
               </span>
-              <span className="text-[9px] font-black text-slate-500 uppercase tracking-wider mt-2 leading-normal">
-                AI-Powered Water Quality Intelligence Platform
+              <span className="text-[10px] font-bold text-cyan-400/80 uppercase tracking-wider mt-1.5 leading-snug">
+                Water Quality Monitoring
               </span>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
 
-      {/* Middle Part: Live clock time and date - Enlarged font */}
+      {/* Middle Part: Live clock time and date */}
       {!collapsed && (
-        <div className="mx-5 mt-6 p-5 rounded-none bg-slate-950/40 border border-slate-850 flex flex-col items-center justify-center text-center shadow-inner relative overflow-hidden z-10">
-          <div className="absolute top-0 left-0 w-full h-[1.5px] bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent" />
-          <span className="text-xl font-black text-slate-100 tracking-tight leading-none">
+        <div className="mx-5 mt-5 p-4 rounded-none bg-slate-950/60 border border-slate-800/80 flex flex-col items-center justify-center text-center shadow-inner relative overflow-hidden z-10">
+          <div className="absolute top-0 left-0 w-full h-[1.5px] bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent" />
+          <span className="text-xl font-black text-slate-100 tracking-tight leading-none font-mono">
             {time || "00:00:00 AM"}
           </span>
-          <span className="text-[11px] font-bold text-slate-500 uppercase tracking-widest mt-2">
+          <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mt-1.5">
             {date || "Loading Date..."}
           </span>
         </div>
       )}
 
-      {/* Navigation List - Enlarged text sizes */}
+      {/* Navigation List */}
       <nav 
-        className="flex-1 px-4 py-8 overflow-y-auto scrollbar-none relative z-10"
+        className="flex-1 px-4 py-3 overflow-y-auto scrollbar-none relative z-10"
         onMouseLeave={() => setHoveredPath(null)}
       >
         {navLinks.map((link) => {
@@ -197,9 +227,9 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
               to={link.path}
               onMouseEnter={() => setHoveredPath(link.path)}
               className={({ isActive }) =>
-                `flex items-center justify-between px-5 py-4 rounded-none transition-all duration-200 relative group font-black text-base mb-4 border cursor-pointer ${
+                `flex items-center justify-between px-3.5 py-2.5 rounded-none transition-all duration-200 relative group font-bold text-sm mb-1.5 border cursor-pointer ${
                   isActive
-                    ? "text-cyan-400 bg-slate-955/80 border-cyan-800/30 shadow-[inset_0_0_12px_rgba(6,182,212,0.05)] shadow-[0_4px_15px_rgba(0,0,0,0.2)]"
+                    ? "text-cyan-400 bg-slate-900/80 border-cyan-800/40 shadow-[inset_0_0_12px_rgba(6,182,212,0.06)]"
                     : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/40 border-transparent bg-slate-950/10"
                 }`
               }
@@ -209,7 +239,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
                 {hoveredPath === link.path && !isActive && (
                   <motion.div
                     layoutId="hoverHighlight"
-                    className="absolute inset-0 bg-slate-855/40 border border-slate-800/30 rounded-none z-0"
+                    className="absolute inset-0 bg-slate-800/40 border border-slate-800/30 rounded-none z-0"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
@@ -218,9 +248,9 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
                 )}
               </AnimatePresence>
 
-              {/* Content items - Larger icons */}
-              <div className="flex items-center gap-4 min-w-0 z-10 relative">
-                <Icon className={`w-6 h-6 shrink-0 transition-transform duration-300 group-hover:scale-110 ${
+              {/* Content items */}
+              <div className="flex items-center gap-3 min-w-0 z-10 relative">
+                <Icon className={`w-4 h-4 shrink-0 transition-transform duration-300 group-hover:scale-110 ${
                   isActive ? "text-cyan-400 drop-shadow-[0_0_6px_rgba(6,182,212,0.3)]" : "text-slate-400 group-hover:text-slate-200"
                 }`} />
                 
@@ -259,7 +289,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
               {collapsed && (
                 <div className="absolute left-26 scale-0 group-hover:scale-100 opacity-0 group-hover:opacity-100 transition-all duration-200 bg-slate-900 border border-slate-800 text-slate-200 text-sm font-semibold rounded-none px-3.5 py-2.5 shadow-2xl pointer-events-none whitespace-nowrap z-50">
                   {link.label}
-                  {badge && <span className="ml-2.5 text-[9px] bg-cyan-955 px-1.5 py-0.5 border border-cyan-800/40 text-cyan-400 rounded-none">{badge}</span>}
+                  {badge && <span className="ml-2.5 text-[9px] bg-cyan-950 px-1.5 py-0.5 border border-cyan-800/40 text-cyan-400 rounded-none">{badge}</span>}
                 </div>
               )}
             </NavLink>
@@ -267,15 +297,15 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
         })}
       </nav>
 
-      {/* Bottom Part: Real-time System Integration statuses panel - Larger text */}
+      {/* Bottom Part: Real-time System Integration statuses panel */}
       {!collapsed && (
-        <div className="mx-5 mb-5 p-4.5 rounded-none bg-slate-955/20 border border-slate-850 space-y-3.5 relative overflow-hidden z-10">
-          <div className="flex items-center gap-2 border-b border-slate-850 pb-2.5">
+        <div className="mx-5 mb-5 p-4 rounded-none bg-slate-950/50 border border-slate-800/80 space-y-3 relative overflow-hidden z-10">
+          <div className="flex items-center gap-2 border-b border-slate-800/80 pb-2.5">
             <Server className="w-4 h-4 text-cyan-400" />
             <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">System Integration</span>
           </div>
 
-          <div className="space-y-3 text-xs font-semibold text-slate-355">
+          <div className="space-y-3 text-xs font-semibold text-slate-300">
             <div className="flex justify-between items-center">
               <span className="flex items-center gap-2"><Server size={13} className="text-slate-500" /> REST API Port: 8080</span>
               <span className={`w-2.5 h-2.5 rounded-full ${getStatusDot(status.backend)}`} />
@@ -299,12 +329,12 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
         </div>
       )}
 
-      {/* User profile section - Larger text */}
-      <div className="p-5 border-t border-slate-850 bg-slate-950/20 relative z-10">
-        <div className={`flex items-center gap-3.5 p-3 rounded-none border border-transparent ${collapsed ? "justify-center" : "bg-slate-950/30 border-slate-850"}`}>
+      {/* User profile section */}
+      <div className="p-5 border-t border-slate-800/80 bg-slate-950/30 relative z-10">
+        <div className={`flex items-center gap-3.5 p-3 rounded-none border border-transparent ${collapsed ? "justify-center" : "bg-slate-950/50 border-slate-800"}`}>
           {/* Avatar core */}
           <Link to="/profile" className="relative w-10 h-10 rounded-full p-[2px] bg-gradient-to-tr from-cyan-500 to-teal-400 shrink-0 shadow-[0_0_8px_rgba(6,182,212,0.15)] block">
-            <div className="w-full h-full rounded-full bg-slate-900 flex items-center justify-center border border-slate-955">
+            <div className="w-full h-full rounded-full bg-slate-900 flex items-center justify-center border border-slate-950">
               <User className="w-5 h-5 text-slate-400" />
             </div>
             <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-green-500 border-2 border-slate-900" />

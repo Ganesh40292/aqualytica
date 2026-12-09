@@ -2,7 +2,7 @@ import { BookOpen, GitMerge, FileCheck, ShieldAlert } from "lucide-react";
 
 const SystemInfoFooter = () => {
   return (
-    <footer className="mt-12 bg-slate-900/40 backdrop-blur-xl border border-slate-850 rounded-none p-5 shadow-xl relative overflow-hidden">
+    <footer className="mt-12 bg-slate-900/40 backdrop-blur-xl border border-slate-800 rounded-none p-5 shadow-xl relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent" />
       
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs font-semibold">
@@ -39,7 +39,7 @@ const SystemInfoFooter = () => {
         </div>
       </div>
 
-      <div className="flex items-center justify-between mt-5 pt-4 border-t border-slate-850/60 text-[9px] font-bold text-slate-600 uppercase tracking-widest">
+      <div className="flex items-center justify-between mt-5 pt-4 border-t border-slate-800/60 text-[9px] font-bold text-slate-600 uppercase tracking-widest">
         <span>WQMS Systems</span>
         <span>v1.0.0</span>
       </div>

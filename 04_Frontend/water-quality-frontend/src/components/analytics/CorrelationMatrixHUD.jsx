@@ -195,7 +195,7 @@ export default function CorrelationMatrixHUD({ history = [] }) {
             </thead>
             <tbody>
               {paramKeys.map(p1 => (
-                <tr key={p1.key} className="border-t border-slate-850">
+                <tr key={p1.key} className="border-t border-slate-800">
                   <td className="p-2 text-left font-bold text-slate-300 text-[11px] flex items-center gap-1.5">
                     <p1.icon size={12} className="text-cyan-400 shrink-0" />
                     <span>{p1.label}</span>
@@ -228,7 +228,7 @@ export default function CorrelationMatrixHUD({ history = [] }) {
           </table>
 
           {/* Color Scale Legend */}
-          <div className="flex items-center justify-between pt-2 border-t border-slate-850 text-[10px] text-slate-400">
+          <div className="flex items-center justify-between pt-2 border-t border-slate-800 text-[10px] text-slate-400">
             <span className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 bg-rose-600 inline-block" /> Strong Negative (-1.0)
             </span>
@@ -243,7 +243,7 @@ export default function CorrelationMatrixHUD({ history = [] }) {
 
         {/* Selected Pair Interaction Deep Dive Panel */}
         <div className="lg:col-span-5 bg-slate-950/90 border border-slate-800 p-5 rounded-none space-y-4 text-xs">
-          <div className="flex justify-between items-center border-b border-slate-850 pb-2">
+          <div className="flex justify-between items-center border-b border-slate-800 pb-2">
             <span className="text-[10px] text-slate-500 uppercase font-bold">Selected Interaction:</span>
             <span className="text-xs font-bold text-white uppercase">
               {paramKeys.find(p => p.key === selectedPair.p1)?.label} &harr; {paramKeys.find(p => p.key === selectedPair.p2)?.label}
@@ -265,7 +265,7 @@ export default function CorrelationMatrixHUD({ history = [] }) {
             </div>
           </div>
 
-          <div className="p-3 bg-slate-900/60 border border-slate-850 rounded-none space-y-1">
+          <div className="p-3 bg-slate-900/60 border border-slate-800 rounded-none space-y-1">
             <span className="text-cyan-300 font-bold block text-[11px] uppercase">
               {activeDetails.nature}
             </span>
@@ -274,7 +274,7 @@ export default function CorrelationMatrixHUD({ history = [] }) {
             </p>
           </div>
 
-          <div className="p-2.5 bg-slate-900/40 border-l-2 border-cyan-500 border-t border-r border-b border-slate-850 rounded-none text-[10px] text-slate-400">
+          <div className="p-2.5 bg-slate-900/40 border-l-2 border-cyan-500 border-t border-r border-b border-slate-800 rounded-none text-[10px] text-slate-400">
             <span className="font-bold text-slate-300 block uppercase text-[9px] mb-0.5">Statistical Interpretability:</span>
             {activeDetails.significance}
           </div>

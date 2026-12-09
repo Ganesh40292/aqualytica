@@ -120,7 +120,7 @@ function WorkflowDiagram() {
               {!isLast && (
                 <motion.div
                   variants={itemVariants}
-                  className="flex flex-col items-center justify-center my-3 text-slate-650 shrink-0"
+                  className="flex flex-col items-center justify-center my-3 text-slate-500 shrink-0"
                 >
                   <div className="h-6 w-[2px] bg-gradient-to-b from-cyan-500/30 to-purple-500/20" />
                   <ChevronDown className="w-4 h-4 text-purple-400/40 -mt-1 animate-bounce" />

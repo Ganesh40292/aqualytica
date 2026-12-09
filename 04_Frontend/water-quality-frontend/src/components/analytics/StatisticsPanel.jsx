@@ -10,7 +10,7 @@ const StatisticsPanel = ({ history = [] }) => {
   const notPotableCount = total - potableCount;
 
   // Confidence aggregates
-  const confidences = history.map((h) => h.confidence);
+  const confidences = history.map((h) => Number(h.confidence) || 0);
   const averageConfidence = total > 0
     ? Math.round(confidences.reduce((acc, c) => acc + c, 0) / total)
     : 0;

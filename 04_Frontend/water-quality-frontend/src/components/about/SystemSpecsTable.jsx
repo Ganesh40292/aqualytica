@@ -83,7 +83,7 @@ const SystemSpecsTable = () => {
             {specs.map((item) => {
               const Icon = item.icon;
               return (
-                <tr key={item.tier} className="hover:bg-slate-850/20 transition-colors">
+                <tr key={item.tier} className="hover:bg-slate-800/20 transition-colors">
                   <td className="p-3.5 whitespace-nowrap">
                     <div className="flex items-center gap-2.5">
                       <div className="p-2 rounded-none bg-slate-900 border border-slate-800 text-cyan-400">

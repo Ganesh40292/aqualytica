@@ -125,7 +125,7 @@ export default function SensorCalibrationHUD() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 font-mono text-xs">
         {/* Left Column: Mathematical Spec & Sampling */}
         <div className="lg:col-span-7 bg-slate-950/80 border border-slate-800 p-4 rounded-none space-y-4">
-          <div className="flex justify-between items-center border-b border-slate-850 pb-2">
+          <div className="flex justify-between items-center border-b border-slate-800 pb-2">
             <span className="font-bold text-white text-sm">{current.name}</span>
             <span className="px-2 py-0.5 bg-cyan-950/60 border border-cyan-500/40 text-cyan-400 text-[10px] font-bold">
               {current.pin}
@@ -140,19 +140,19 @@ export default function SensorCalibrationHUD() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div className="p-3 bg-slate-900/50 border border-slate-850 rounded-none space-y-1">
+            <div className="p-3 bg-slate-900/50 border border-slate-800 rounded-none space-y-1">
               <span className="text-slate-500 text-[10px] uppercase font-bold block">Zero-Point Voltage Baseline</span>
               <span className="text-slate-200 font-semibold">{current.zeroPoint}</span>
             </div>
 
-            <div className="p-3 bg-slate-900/50 border border-slate-850 rounded-none space-y-1">
+            <div className="p-3 bg-slate-900/50 border border-slate-800 rounded-none space-y-1">
               <span className="text-slate-500 text-[10px] uppercase font-bold block">Digital Filter / Sampling</span>
               <span className="text-slate-200 font-semibold">{current.sampling}</span>
             </div>
           </div>
 
           {/* Technical Laboratory Explanatory Note */}
-          <div className="p-3 bg-slate-900/40 border-l-2 border-cyan-500 border-t border-r border-b border-slate-850 rounded-none text-slate-300 text-[11px] leading-relaxed">
+          <div className="p-3 bg-slate-900/40 border-l-2 border-cyan-500 border-t border-r border-b border-slate-800 rounded-none text-slate-300 text-[11px] leading-relaxed">
             <span className="font-bold text-white uppercase block text-[10px] mb-1">Hardware Engineering Note:</span>
             {current.notes}
           </div>
@@ -166,7 +166,7 @@ export default function SensorCalibrationHUD() {
 
           <div className="space-y-2">
             {current.bufferSolutions.map((b, i) => (
-              <div key={i} className="p-2.5 bg-slate-900/60 border border-slate-850 rounded-none space-y-1">
+              <div key={i} className="p-2.5 bg-slate-900/60 border border-slate-800 rounded-none space-y-1">
                 <div className="flex justify-between items-center">
                   <span className="font-bold text-slate-200 text-xs">{b.standard}</span>
                   <span className="text-[10px] text-emerald-400 font-bold">{b.tolerance}</span>
@@ -179,7 +179,7 @@ export default function SensorCalibrationHUD() {
             ))}
           </div>
 
-          <div className="pt-2 border-t border-slate-850 text-[10px] text-slate-500">
+          <div className="pt-2 border-t border-slate-800 text-[10px] text-slate-500">
             Rule 8 Adherence: Sensor coefficients are derived strictly from genuine firmware calibrations and must not be altered arbitrarily.
           </div>
         </div>

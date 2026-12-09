@@ -273,7 +273,7 @@ const Profile = () => {
         </h4>
 
         <div className="grid grid-cols-1 gap-6 text-base font-semibold">
-          <div className="flex items-center gap-4 p-5 rounded-none bg-slate-955/20 border border-slate-850">
+          <div className="flex items-center gap-4 p-5 rounded-none bg-slate-950/20 border border-slate-800">
             <Mail className="w-6 h-6 text-cyan-400 shrink-0" />
             <div className="text-left">
               <p className="text-xs text-slate-500 uppercase tracking-widest font-black">Email Address</p>
@@ -300,7 +300,7 @@ const Profile = () => {
               value={editUsername}
               onChange={(e) => setEditUsername(e.target.value)}
               placeholder="Enter username"
-              className="w-full bg-slate-955/60 border border-slate-855 rounded-none px-4 py-3.5 text-base text-slate-200 placeholder-slate-800 focus:outline-none focus:border-cyan-500/45 transition-colors"
+              className="w-full bg-slate-950/60 border border-slate-800 rounded-none px-4 py-3.5 text-base text-slate-200 placeholder-slate-800 focus:outline-none focus:border-cyan-500/45 transition-colors"
             />
           </div>
 
@@ -335,7 +335,7 @@ const Profile = () => {
                   value={passwords.current}
                   onChange={handleChange}
                   placeholder="••••••••"
-                  className="w-full bg-slate-955/60 border border-slate-855 rounded-none px-4 py-3.5 text-base text-slate-200 placeholder-slate-800 focus:outline-none focus:border-cyan-500/45 transition-colors"
+                  className="w-full bg-slate-950/60 border border-slate-800 rounded-none px-4 py-3.5 text-base text-slate-200 placeholder-slate-800 focus:outline-none focus:border-cyan-500/45 transition-colors"
                 />
                 <button
                   type="button"
@@ -357,7 +357,7 @@ const Profile = () => {
                   value={passwords.new}
                   onChange={handleChange}
                   placeholder="Min 6 chars"
-                  className="w-full bg-slate-955/60 border border-slate-855 rounded-none px-4 py-3.5 text-base text-slate-200 placeholder-slate-800 focus:outline-none focus:border-cyan-500/45 transition-colors"
+                  className="w-full bg-slate-950/60 border border-slate-800 rounded-none px-4 py-3.5 text-base text-slate-200 placeholder-slate-800 focus:outline-none focus:border-cyan-500/45 transition-colors"
                 />
                 <button
                   type="button"
@@ -379,7 +379,7 @@ const Profile = () => {
                   value={passwords.confirm}
                   onChange={handleChange}
                   placeholder="••••••••"
-                  className="w-full bg-slate-955/60 border border-slate-855 rounded-none px-4 py-3.5 text-base text-slate-200 placeholder-slate-800 focus:outline-none focus:border-cyan-500/45 transition-colors"
+                  className="w-full bg-slate-950/60 border border-slate-800 rounded-none px-4 py-3.5 text-base text-slate-200 placeholder-slate-800 focus:outline-none focus:border-cyan-500/45 transition-colors"
                 />
                 <button
                   type="button"

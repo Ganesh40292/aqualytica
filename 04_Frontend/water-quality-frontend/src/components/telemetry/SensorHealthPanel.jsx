@@ -124,7 +124,7 @@ function SensorHealthPanel({
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className={`p-1.5 rounded-none bg-slate-950 border border-slate-850 shrink-0 ${sensor.color}`}>
+                  <div className={`p-1.5 rounded-none bg-slate-950 border border-slate-800 shrink-0 ${sensor.color}`}>
                     <Icon size={12} />
                   </div>
                   <div>

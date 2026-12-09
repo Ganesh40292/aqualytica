@@ -192,19 +192,19 @@ export default function ModelBenchmarkDashboard() {
               Derivations from Test Split
             </span>
             <div className="bg-slate-950/80 border border-slate-800 p-4 rounded-none space-y-3 text-xs">
-              <div className="flex justify-between items-center pb-2 border-b border-slate-850">
+              <div className="flex justify-between items-center pb-2 border-b border-slate-800">
                 <span className="text-slate-400">Precision: TP / (TP + FP)</span>
                 <span className="text-emerald-400 font-bold">289 / 325 = 89.06%</span>
               </div>
-              <div className="flex justify-between items-center pb-2 border-b border-slate-850">
+              <div className="flex justify-between items-center pb-2 border-b border-slate-800">
                 <span className="text-slate-400">Recall (Sensitivity): TP / (TP + FN)</span>
                 <span className="text-blue-400 font-bold">289 / 327 = 88.36%</span>
               </div>
-              <div className="flex justify-between items-center pb-2 border-b border-slate-850">
+              <div className="flex justify-between items-center pb-2 border-b border-slate-800">
                 <span className="text-slate-400">Specificity: TN / (TN + FP)</span>
                 <span className="text-cyan-400 font-bold">292 / 328 = 89.02%</span>
               </div>
-              <div className="flex justify-between items-center pb-2 border-b border-slate-850">
+              <div className="flex justify-between items-center pb-2 border-b border-slate-800">
                 <span className="text-slate-400">Total Test Accuracy: (TP + TN) / Total</span>
                 <span className="text-purple-400 font-bold">581 / 655 = 82.60%</span>
               </div>
@@ -226,7 +226,7 @@ export default function ModelBenchmarkDashboard() {
             </div>
 
             {/* SVG ROC Plot */}
-            <div className="relative w-full aspect-4/3 max-h-64 bg-slate-900/40 border border-slate-850 p-2">
+            <div className="relative w-full aspect-4/3 max-h-64 bg-slate-900/40 border border-slate-800 p-2">
               <svg viewBox="0 0 400 300" className="w-full h-full">
                 {/* Grid Lines */}
                 <line x1="50" y1="20" x2="380" y2="20" stroke="#1e293b" strokeDasharray="3,3" />
@@ -280,7 +280,7 @@ export default function ModelBenchmarkDashboard() {
               <p className="text-[11px] text-slate-300 leading-relaxed">
                 An AUC score of 76.46% confirms that the Random Forest model possesses good discriminative power between potable and non-potable samples across varying probability thresholds, well superior to random baseline chance (0.50).
               </p>
-              <div className="pt-2 border-t border-slate-850 text-[10px] text-slate-400">
+              <div className="pt-2 border-t border-slate-800 text-[10px] text-slate-400">
                 Operating threshold tuned at 0.50 yields an empirical True Positive Rate of 88.36% while keeping False Alarm Rate limited to 10.9%.
               </div>
             </div>
@@ -310,7 +310,7 @@ export default function ModelBenchmarkDashboard() {
                   <th className="p-3">Stability Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-850">
+              <tbody className="divide-y divide-slate-800">
                 {folds.map((f, i) => (
                   <tr key={i} className="hover:bg-slate-900/40">
                     <td className="p-3 font-bold text-cyan-400">{f.fold}</td>

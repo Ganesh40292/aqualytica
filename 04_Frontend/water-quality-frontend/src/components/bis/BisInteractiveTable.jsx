@@ -17,8 +17,8 @@ import {
  * Optimized with bold, comfortable font sizes for high visibility.
  */
 const BisInteractiveTable = ({ latestRecord = null }) => {
-  // Store expanded row IDs in state
-  const [expandedRows, setExpandedRows] = useState({ ph: true }); // pH expanded by default for discoverability
+  // All rows collapsed by default for a clean table overview
+  const [expandedRows, setExpandedRows] = useState({});
 
   const toggleRow = (id) => {
     setExpandedRows((prev) => ({
@@ -180,25 +180,20 @@ const BisInteractiveTable = ({ latestRecord = null }) => {
               {/* Row Header (Clickable) */}
               <div
                 onClick={() => toggleRow(param.id)}
-                className="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5 cursor-pointer select-none"
+                className="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 cursor-pointer select-none"
               >
-                {/* Column 1: Parameter Name and Hardware Pin */}
-                <div className="flex items-center gap-3.5 min-w-[240px]">
+                {/* Column 1: Parameter Name */}
+                <div className="flex items-center gap-3 min-w-[220px]">
                   <div className="p-2.5 rounded-none bg-slate-900 border border-slate-800 text-cyan-400 shrink-0">
-                    <Cpu className="w-5 h-5" />
+                    <Activity className="w-4 h-4" />
                   </div>
                   <div>
                     <h3 className="text-sm sm:text-base font-bold text-white">
                       {param.name}
                     </h3>
-                    <div className="flex items-center gap-2 mt-0.5">
-                      <span className="font-mono text-[11px] font-bold bg-cyan-950/60 text-cyan-300 px-2 py-0.5 rounded-none border border-cyan-900/60">
-                        {param.pin}
-                      </span>
-                      <span className="text-xs font-mono text-slate-400">
-                        Unit: {param.unit}
-                      </span>
-                    </div>
+                    <span className="text-xs font-mono text-slate-400">
+                      Unit: {param.unit}
+                    </span>
                   </div>
                 </div>
 
@@ -295,26 +290,16 @@ const BisInteractiveTable = ({ latestRecord = null }) => {
                     </div>
                   </div>
 
-                  {/* Hardware details and Live Status */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-none bg-slate-950/90 border border-slate-800 text-xs sm:text-sm">
-                    <div className="flex items-center gap-2.5 text-slate-200">
-                      <Cpu className="w-5 h-5 text-cyan-400 shrink-0" />
-                      <span>
-                        <strong className="text-white">Sensor Configuration:</strong> {param.sensorDetails}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">
-                      <Activity className="w-4 h-4 text-cyan-400" />
-                      <span className="text-slate-400">Current Status:</span>
-                      <span className={`font-black px-3 py-1 rounded-none text-xs ${
-                        param.isBreached
-                          ? "bg-red-950/70 text-red-300 border border-red-800"
-                          : "bg-emerald-950/70 text-emerald-300 border border-emerald-800"
-                      }`}>
-                        {param.status}
-                      </span>
-                    </div>
+                  {/* Current Compliance Status */}
+                  <div className="flex items-center justify-between p-3.5 rounded-none bg-slate-950/90 border border-slate-800 text-xs sm:text-sm">
+                    <span className="text-slate-400 font-semibold">Live Compliance Status</span>
+                    <span className={`font-bold px-3 py-1 rounded-none text-xs ${
+                      param.isBreached
+                        ? "bg-red-950/70 text-red-300 border border-red-800"
+                        : "bg-emerald-950/70 text-emerald-300 border border-emerald-800"
+                    }`}>
+                      {param.status}
+                    </span>
                   </div>
                 </div>
               )}

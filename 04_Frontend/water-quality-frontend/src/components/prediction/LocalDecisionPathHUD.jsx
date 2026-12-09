@@ -273,7 +273,7 @@ const LocalDecisionPathHUD = () => {
       </div>
 
       {/* ═══ INTERACTIVE PARAMETER SLIDERS (POINTY) ═══ */}
-      <div className="bg-slate-950/70 border border-slate-850 p-4 rounded-none space-y-3">
+      <div className="bg-slate-950/70 border border-slate-800 p-4 rounded-none space-y-3">
         <div className="flex items-center justify-between text-xs font-mono text-slate-400">
           <span className="uppercase font-bold text-slate-300 flex items-center gap-1.5">
             <Sliders size={13} className="text-cyan-400" />

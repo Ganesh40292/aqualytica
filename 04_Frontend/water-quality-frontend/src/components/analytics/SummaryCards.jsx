@@ -12,7 +12,7 @@ const SummaryCards = ({ history = [] }) => {
   const potablePercentage = total > 0 ? Math.round((potableCount / total) * 100) : 0;
   
   const averageConfidence = total > 0
-    ? Math.round(history.reduce((acc, h) => acc + h.confidence, 0) / total)
+    ? Math.round(history.reduce((acc, h) => acc + (Number(h.confidence) || 0), 0) / total)
     : 0;
 
   const latest = history[0] ? history[0].prediction : "None";

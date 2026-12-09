@@ -10,19 +10,19 @@ import HardwareTestResult from "./HardwareTestResult";
 import LoadingSpinner from "../common/LoadingSpinner";
 import { playSplashChime, playWarningChime } from "../../utils/audioHelper";
 
-function PredictionForm({ onPredictionSuccess }) {
+function PredictionForm({ onPredictionSuccess, initialValues = null }) {
   const toast = useToast();
 
   // ==========================================
   // METHOD 1: MANUAL SAMPLE ANALYSIS STATE
   // ==========================================
-  const [formData, setFormData] = useState({
-    ph: "",
-    temperature: "",
-    turbidity: "",
-    totalDissolvedSolids: "",
-    conductivity: ""
-  });
+  const [formData, setFormData] = useState(() => ({
+    ph: initialValues?.ph ?? "",
+    temperature: initialValues?.temperature ?? "",
+    turbidity: initialValues?.turbidity ?? "",
+    totalDissolvedSolids: initialValues?.totalDissolvedSolids ?? "",
+    conductivity: initialValues?.conductivity ?? ""
+  }));
 
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -247,31 +247,31 @@ function PredictionForm({ onPredictionSuccess }) {
         <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent" />
 
         {/* Header Section with Presets & Quick Hardware Trigger */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-10">
-          <div className="flex items-center gap-4">
-            <div className="p-3.5 sm:p-4 rounded-none bg-cyan-950/60 border border-cyan-800/60 text-cyan-400 shadow-lg">
-              <SlidersHorizontal className="w-7 h-7 sm:w-8 sm:h-8 animate-pulse" />
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
+          <div className="flex items-center gap-3.5">
+            <div className="p-3 rounded-none bg-cyan-950/60 border border-cyan-800/60 text-cyan-400 shadow-lg">
+              <SlidersHorizontal className="w-6 h-6" />
             </div>
             <div>
-              <h2 className="text-lg sm:text-xl lg:text-2xl font-black text-white tracking-tight">
+              <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">
                 Water Sample Analysis
               </h2>
-              <p className="text-[11px] sm:text-xs lg:text-sm font-bold text-slate-400 uppercase tracking-wider mt-1">
-                Manual Laboratory Simulation & Live ESP32 Hardware Acquisition
+              <p className="text-xs font-medium text-slate-400 mt-0.5">
+                Manual Laboratory Parameter Input & Live ESP32 Hardware Acquisition
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             {/* Quick Hardware Action Header Pill */}
             <button
               type="button"
               onClick={handleHardwareTest}
               disabled={hardwareLoading || loading}
-              className="px-4 sm:px-5 py-2.5 sm:py-3 rounded-none bg-emerald-950/60 hover:bg-emerald-900/70 border border-emerald-700/60 text-emerald-400 text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 disabled:opacity-50 shadow-md"
+              className="px-3.5 py-2 rounded-none bg-emerald-950/60 hover:bg-emerald-900/70 border border-emerald-700/60 text-emerald-400 text-xs font-bold transition-all cursor-pointer flex items-center gap-2 disabled:opacity-50"
               title="Trigger real-time measurement from ESP32 node"
             >
-              <Cpu className={`w-4 h-4 sm:w-5 sm:h-5 ${hardwareLoading ? "animate-spin text-emerald-300" : ""}`} />
+              <Cpu className={`w-4 h-4 ${hardwareLoading ? "animate-spin text-emerald-300" : ""}`} />
               <span>{hardwareLoading ? "Acquiring..." : "Trigger Hardware"}</span>
             </button>
 
@@ -288,9 +288,9 @@ function PredictionForm({ onPredictionSuccess }) {
                 setErrors({});
                 toast.showSuccess("Loaded Safe Drinking Water Preset");
               }}
-              className="px-4 sm:px-5 py-2.5 sm:py-3 rounded-none bg-cyan-950/60 hover:bg-cyan-900/70 border border-cyan-700/60 text-cyan-400 text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 shadow-md"
+              className="px-3.5 py-2 rounded-none bg-cyan-950/60 hover:bg-cyan-900/70 border border-cyan-700/60 text-cyan-400 text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5"
             >
-              <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" /> Safe Preset
+              <Sparkles className="w-3.5 h-3.5" /> Safe Preset
             </button>
 
             <button
@@ -306,23 +306,23 @@ function PredictionForm({ onPredictionSuccess }) {
                 setErrors({});
                 toast.showWarning("Loaded Contaminated Water Preset");
               }}
-              className="px-4 sm:px-5 py-2.5 sm:py-3 rounded-none bg-rose-950/60 hover:bg-rose-900/70 border border-rose-700/60 text-rose-400 text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 shadow-md"
+              className="px-3.5 py-2 rounded-none bg-rose-950/60 hover:bg-rose-900/70 border border-rose-700/60 text-rose-400 text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5"
             >
-              <Info className="w-4 h-4 sm:w-5 sm:h-5" /> Unsafe Preset
+              <Info className="w-3.5 h-3.5" /> Unsafe Preset
             </button>
           </div>
         </div>
 
         {/* Manual Parameter Input Form (METHOD 1) */}
-        <form onSubmit={handleSubmit} className="space-y-8 sm:space-y-10">
+        <form onSubmit={handleSubmit} className="space-y-6">
           {/* Model Guidance Notice */}
-          <div className="p-4 sm:p-5 rounded-none bg-slate-950/70 border border-slate-800 text-slate-300 text-xs sm:text-sm flex items-start gap-3.5">
-            <Info className="w-5 h-5 text-cyan-400 shrink-0 mt-0.5" />
+          <div className="p-4 rounded-none bg-slate-950/70 border border-slate-800 text-slate-300 text-xs sm:text-sm flex items-start gap-3">
+            <Info className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
             <div>
-              <span className="font-bold text-cyan-300 text-sm sm:text-base">Dual Analysis Modalities:</span>
-              <p className="text-slate-300 mt-1 leading-relaxed text-xs sm:text-sm font-normal">
-                Enter physical-chemical parameters manually to test potability classification, or click <b className="text-emerald-400 font-bold">Start Hardware Test</b> to acquire live readings directly from the ESP32 sensor cluster.
-              </p>
+              <span className="font-bold text-cyan-300 text-xs sm:text-sm">Analysis Modes: </span>
+              <span className="text-slate-300 text-xs sm:text-sm font-normal">
+                Enter values manually to evaluate water potability, or click <b className="text-emerald-400 font-semibold">Start Hardware Test</b> to read live sensor data from the ESP32 unit.
+              </span>
             </div>
           </div>
 
@@ -330,7 +330,7 @@ function PredictionForm({ onPredictionSuccess }) {
             variants={containerVariants}
             initial="hidden"
             animate="show"
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
           >
             {sensorFields.map((field, idx) => {
               const Icon = field.icon;
@@ -341,16 +341,16 @@ function PredictionForm({ onPredictionSuccess }) {
                 <motion.div
                   key={field.name}
                   variants={itemVariants}
-                  className={`flex flex-col justify-between gap-4 p-6 sm:p-7 rounded-none bg-slate-950/70 border border-slate-800 hover:border-cyan-500/50 focus-within:border-cyan-500/80 transition-all duration-300 shadow-xl ${
+                  className={`flex flex-col justify-between gap-3.5 p-5 rounded-none bg-slate-950/70 border border-slate-800 hover:border-cyan-500/50 focus-within:border-cyan-500/80 transition-all duration-300 shadow-lg ${
                     isSpanFull ? "md:col-span-2 lg:col-span-2" : ""
                   }`}
                 >
-                  <label className="text-xs sm:text-sm font-bold text-white flex items-center justify-between">
+                  <label className="text-sm font-bold text-white flex items-center justify-between">
                     <span className="flex items-center gap-2">
                       <Icon className="w-4 h-4 text-cyan-400" />
                       {field.label}
                     </span>
-                    <span className="text-[11px] sm:text-xs text-cyan-300 font-mono bg-slate-900 border border-slate-700/80 rounded-none px-2.5 py-0.5 font-bold">
+                    <span className="text-xs text-cyan-300 font-mono bg-slate-900 border border-slate-700/80 rounded-none px-2 py-0.5 font-semibold">
                       {field.unit}
                     </span>
                   </label>
@@ -364,7 +364,7 @@ function PredictionForm({ onPredictionSuccess }) {
                       value={formData[field.name]}
                       onChange={handleChange}
                       required
-                      className={`w-full bg-slate-900/90 border rounded-none px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 transition-all text-sm sm:text-base font-bold font-mono tracking-wider ${
+                      className={`w-full bg-slate-900/90 border rounded-none px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:ring-2 transition-all text-base font-semibold font-mono tracking-wide ${
                         hasError
                           ? "border-red-500/60 focus:ring-red-500/30"
                           : "border-slate-700/80 focus:border-cyan-500 focus:ring-cyan-500/30"
@@ -372,13 +372,13 @@ function PredictionForm({ onPredictionSuccess }) {
                     />
                   </div>
 
-                  <div className="flex flex-col gap-1.5 text-xs sm:text-sm font-semibold pt-2 border-t border-slate-800/80">
-                    <span className="text-slate-300 flex items-center gap-2">
-                      <Info size={16} className="text-slate-400 shrink-0" />
+                  <div className="flex flex-col gap-1 text-xs font-medium pt-2 border-t border-slate-800/80">
+                    <span className="text-slate-400 flex items-center gap-1.5">
+                      <Info size={14} className="text-slate-500 shrink-0" />
                       {rangeInfo[field.name]}
                     </span>
                     {hasError && (
-                      <span className="font-bold text-red-400 mt-1">
+                      <span className="font-semibold text-red-400 mt-0.5">
                         {errors[field.name]}
                       </span>
                     )}

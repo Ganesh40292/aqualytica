@@ -24,7 +24,7 @@ const RecentActivity = ({ history = [] }) => {
         {items.length === 0 ? (
           <div className="flex flex-col items-center justify-center text-center py-16">
             <span className="text-4xl mb-3">📁</span>
-            <h4 className="text-sm font-bold text-slate-350">Ledger Empty</h4>
+            <h4 className="text-sm font-bold text-slate-300">Ledger Empty</h4>
             <p className="text-xs text-slate-500 max-w-[220px] mt-1 leading-relaxed">No telemetry records registered yet in database.</p>
           </div>
         ) : (
@@ -42,7 +42,7 @@ const RecentActivity = ({ history = [] }) => {
               return (
                 <div
                   key={item.id}
-                  className="flex items-center justify-between p-3.5 sm:p-4 rounded-none bg-slate-950/40 border border-slate-850 hover:border-slate-800 transition-all duration-200"
+                  className="flex items-center justify-between p-3.5 sm:p-4 rounded-none bg-slate-950/40 border border-slate-800 hover:border-slate-800 transition-all duration-200"
                 >
                   <div className="flex items-center gap-3.5">
                     <span className={`w-2.5 h-2.5 rounded-none shrink-0 ${isPotable ? "bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.5)]" : "bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.5)]"}`} />

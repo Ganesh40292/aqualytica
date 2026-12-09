@@ -514,7 +514,7 @@ export default function WaterTankDigitalTwin3D({
       </div>
 
       {/* Main 3D Canvas Container */}
-      <div className="relative w-full rounded-none bg-slate-950/60 border border-slate-850/80 overflow-hidden flex items-center justify-center">
+      <div className="relative w-full rounded-none bg-slate-950/60 border border-slate-800/80 overflow-hidden flex items-center justify-center">
         {/* Three.js Canvas mount */}
         <div 
           ref={containerRef} 

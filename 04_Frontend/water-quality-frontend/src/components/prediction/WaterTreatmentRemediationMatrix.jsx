@@ -169,7 +169,7 @@ export default function WaterTreatmentRemediationMatrix({ sampleData }) {
               }`}
             >
               {/* Card Header */}
-              <div className="flex items-start justify-between gap-2 border-b border-slate-850 pb-2">
+              <div className="flex items-start justify-between gap-2 border-b border-slate-800 pb-2">
                 <div className="flex items-center gap-2.5">
                   <span className="text-xs font-black text-cyan-400 font-mono">
                     STAGE {stage.stepNumber}
@@ -195,16 +195,16 @@ export default function WaterTreatmentRemediationMatrix({ sampleData }) {
               </div>
 
               {/* Engineering Operating Specifications */}
-              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-850 text-[10px]">
-                <div className="p-1.5 bg-slate-900/60 border border-slate-850 rounded-none">
+              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-800 text-[10px]">
+                <div className="p-1.5 bg-slate-900/60 border border-slate-800 rounded-none">
                   <span className="text-slate-500 block uppercase">Recovery</span>
                   <span className="text-cyan-300 font-bold">{stage.specs.recoveryRate}</span>
                 </div>
-                <div className="p-1.5 bg-slate-900/60 border border-slate-850 rounded-none">
+                <div className="p-1.5 bg-slate-900/60 border border-slate-800 rounded-none">
                   <span className="text-slate-500 block uppercase">Power Draw</span>
                   <span className="text-amber-300 font-bold">{stage.specs.powerDraw}</span>
                 </div>
-                <div className="p-1.5 bg-slate-900/60 border border-slate-850 rounded-none">
+                <div className="p-1.5 bg-slate-900/60 border border-slate-800 rounded-none">
                   <span className="text-slate-500 block uppercase">Throughput</span>
                   <span className="text-emerald-300 font-bold">{stage.specs.flowRate}</span>
                 </div>

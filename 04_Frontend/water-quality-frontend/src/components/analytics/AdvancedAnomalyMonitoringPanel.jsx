@@ -188,7 +188,7 @@ export default function AdvancedAnomalyMonitoringPanel({ history = [] }) {
                   key={event.id || idx}
                   className="p-4 bg-slate-950/80 border-l-4 border-amber-500 border-t border-r border-b border-slate-800 rounded-none space-y-2.5 hover:border-amber-400/80 transition-all"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-850 pb-2">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2">
                     <div className="flex items-center gap-2">
                       <span className="px-2 py-0.5 bg-amber-950/60 border border-amber-500/60 text-amber-400 text-[10px] font-bold uppercase rounded-none">
                         Anomaly ID #{event.id}

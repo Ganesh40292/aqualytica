@@ -215,14 +215,14 @@ export default function BrownsWqiCalculatorPanel({ latestTelemetry }) {
 
         {/* 5 Sub-Index Ratings Breakdown */}
         <div className="lg:col-span-7 bg-slate-950/80 border border-slate-800 p-4 rounded-none space-y-3 text-xs">
-          <div className="flex justify-between items-center text-[11px] text-slate-400 border-b border-slate-850 pb-2">
+          <div className="flex justify-between items-center text-[11px] text-slate-400 border-b border-slate-800 pb-2">
             <span className="font-bold text-white uppercase">Weighted Sub-Index Ratings (q_i &times; W_i)</span>
             <span>Formula: WQI = &Sigma;(q_i &times; W_i) / &Sigma;W_i</span>
           </div>
 
           <div className="space-y-2">
             {wqiResult.subIndices.map((sub, i) => (
-              <div key={i} className="p-2 bg-slate-900/60 border border-slate-850 rounded-none flex items-center justify-between text-[11px]">
+              <div key={i} className="p-2 bg-slate-900/60 border border-slate-800 rounded-none flex items-center justify-between text-[11px]">
                 <div>
                   <span className="font-bold text-slate-200 block">{sub.name}</span>
                   <span className="text-[10px] text-slate-500">{sub.target} &bull; Unit Weight W_i = {sub.weight}</span>
@@ -240,7 +240,7 @@ export default function BrownsWqiCalculatorPanel({ latestTelemetry }) {
       {/* Manual Sensitivity Sliders (Shown only in manual mode) */}
       {!useLiveTelemetry && (
         <div className="p-4 bg-slate-950/90 border border-slate-800 rounded-none space-y-4">
-          <div className="flex justify-between items-center text-xs text-slate-300 border-b border-slate-850 pb-2">
+          <div className="flex justify-between items-center text-xs text-slate-300 border-b border-slate-800 pb-2">
             <span className="font-bold uppercase text-cyan-400 flex items-center gap-1.5">
               <Sliders size={13} /> Interactive Parameter Sensitivity Controls
             </span>

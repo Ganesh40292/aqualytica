@@ -20,7 +20,7 @@ const History = () => {
     setError(false);
     try {
       const data = await getAllHistory();
-      setHistoryData(data || []);
+      setHistoryData(Array.isArray(data) ? data : []);
     } catch (err) {
       console.error("Failed to load prediction history", err);
       setError(true);
@@ -95,6 +95,20 @@ const History = () => {
       </div>
 
       {/* Dynamic Viewport */}
+      {activeDeckTab === "table" && (
+        <div className="animate-in fade-in duration-300">
+          {loading ? (
+            <SkeletonTable rows={8} cols={10} />
+          ) : (
+            <HistoryTable
+              history={historyData}
+              onRefresh={fetchHistory}
+              loading={loading}
+            />
+          )}
+        </div>
+      )}
+
       {activeDeckTab === "replay" && (
         <div className="animate-in fade-in duration-300">
           <HistoricalTelemetryReplayHUD history={historyData} />
@@ -106,19 +120,6 @@ const History = () => {
           <DatasetExportStudioHUD history={historyData} />
         </div>
       )}
-
-      {/* Table grid (Visible in table mode or default) */}
-      <div className="animate-in fade-in duration-300">
-        {loading ? (
-          <SkeletonTable rows={8} cols={10} />
-        ) : (
-          <HistoryTable
-            history={historyData}
-            onRefresh={fetchHistory}
-            loading={loading}
-          />
-        )}
-      </div>
     </PageWrapper>
   );
 };

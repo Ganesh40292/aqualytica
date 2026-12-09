@@ -263,24 +263,24 @@ export default function DatasetExportStudioHUD({ history = [] }) {
 
         {/* Right: Pre-Export Numerical Summary & Export Button */}
         <div className="lg:col-span-5 bg-slate-950/80 border border-slate-800 p-4 rounded-none space-y-3 font-mono text-xs">
-          <span className="text-slate-400 font-bold uppercase text-[11px] block border-b border-slate-850 pb-2">
+          <span className="text-slate-400 font-bold uppercase text-[11px] block border-b border-slate-800 pb-2">
             Selection Summary ({stats.total} Records)
           </span>
 
           <div className="grid grid-cols-2 gap-2 text-[11px]">
-            <div className="p-2 bg-slate-900/60 border border-slate-850 rounded-none">
+            <div className="p-2 bg-slate-900/60 border border-slate-800 rounded-none">
               <span className="text-slate-500 uppercase block text-[9px]">Potable Samples</span>
               <span className="text-emerald-400 font-bold">{stats.potable}</span>
             </div>
-            <div className="p-2 bg-slate-900/60 border border-slate-850 rounded-none">
+            <div className="p-2 bg-slate-900/60 border border-slate-800 rounded-none">
               <span className="text-slate-500 uppercase block text-[9px]">Above BIS Limit</span>
               <span className="text-red-400 font-bold">{stats.notPotable}</span>
             </div>
-            <div className="p-2 bg-slate-900/60 border border-slate-850 rounded-none">
+            <div className="p-2 bg-slate-900/60 border border-slate-800 rounded-none">
               <span className="text-slate-500 uppercase block text-[9px]">Flagged Anomalies</span>
               <span className="text-amber-400 font-bold">{stats.anomalies}</span>
             </div>
-            <div className="p-2 bg-slate-900/60 border border-slate-850 rounded-none">
+            <div className="p-2 bg-slate-900/60 border border-slate-800 rounded-none">
               <span className="text-slate-500 uppercase block text-[9px]">Averages (pH | TDS)</span>
               <span className="text-cyan-300 font-bold">{stats.avgPh} | {stats.avgTds}</span>
             </div>

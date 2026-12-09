@@ -58,7 +58,7 @@ const LatestPredictionCard = ({ latest }) => {
         {/* Parameter values check panel inside the card */}
         <div className="grid grid-cols-2 gap-4 mb-6">
           {params.map((p, i) => (
-            <div key={i} className="p-3 rounded-none bg-slate-950/40 border border-slate-850 flex items-center justify-between">
+            <div key={i} className="p-3 rounded-none bg-slate-950/40 border border-slate-800 flex items-center justify-between">
               <div>
                 <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">{p.label}</span>
                 <p className="text-sm font-black text-slate-200 mt-0.5">{p.val} <span className="text-[9px] font-bold text-slate-500">{p.unit}</span></p>
@@ -80,7 +80,7 @@ const LatestPredictionCard = ({ latest }) => {
             <span className="text-slate-400 uppercase tracking-wider">Prediction Confidence</span>
             <span className="text-cyan-400 font-black">{latest.confidence}%</span>
           </div>
-          <div className="h-2 w-full bg-slate-950 border border-slate-850 rounded-none overflow-hidden">
+          <div className="h-2 w-full bg-slate-950 border border-slate-800 rounded-none overflow-hidden">
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: `${latest.confidence}%` }}

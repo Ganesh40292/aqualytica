@@ -215,7 +215,7 @@ export default function SystemAlertAnnunciator({ activeRecord, esp32Connected })
             transition={{ duration: 0.15 }}
             className="border-x border-b border-slate-800 bg-slate-950/95 p-4 space-y-3 rounded-none overflow-hidden"
           >
-            <div className="flex justify-between items-center pb-2 border-b border-slate-850">
+            <div className="flex justify-between items-center pb-2 border-b border-slate-800">
               <span className="text-xs font-bold text-white uppercase tracking-wider">
                 Active System Event Log
               </span>

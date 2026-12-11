@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import PageWrapper from "../../components/common/PageWrapper";
-import { User, ShieldCheck, Mail, KeyRound, Eye, EyeOff, UserCheck } from "lucide-react";
+import { User, ShieldCheck, Mail, KeyRound, Eye, EyeOff, UserCheck, RotateCcw } from "lucide-react";
 import { useToast } from "../../context/ToastContext";
 import api from "../../services/api";
 
@@ -27,16 +27,27 @@ const Profile = () => {
   const [savingProfile, setSavingProfile] = useState(false);
   const [savingPassword, setSavingPassword] = useState(false);
 
+  const isGoogleAccount = localStorage.getItem("wqms-auth-provider") === "GOOGLE";
+  const [passwordMode, setPasswordMode] = useState(isGoogleAccount ? "reset" : "change"); // "change" | "reset"
+
   // Change Password Form State
   const [passwords, setPasswords] = useState({
     current: "",
     new: "",
     confirm: ""
   });
+  // Reset Password Form State
+  const [resetForm, setResetForm] = useState({
+    verificationValue: "",
+    newPassword: "",
+    confirmPassword: ""
+  });
   const [showPass, setShowPass] = useState({
     current: false,
     new: false,
-    confirm: false
+    confirm: false,
+    resetNew: false,
+    resetConfirm: false
   });
 
   // 3D Parallax Tilt Card setup
@@ -221,6 +232,46 @@ const Profile = () => {
     }
   };
 
+  const handleResetChange = (e) => {
+    const { name, value } = e.target;
+    setResetForm((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleResetPasswordSubmit = async (e) => {
+    e.preventDefault();
+    if (!storedEmail) {
+      toast.showError("No registered email linked to this session.");
+      return;
+    }
+    if (!resetForm.verificationValue.trim() || !resetForm.newPassword || !resetForm.confirmPassword) {
+      toast.showWarning("Please fill in verification and password fields.");
+      return;
+    }
+    if (resetForm.newPassword.length < 6) {
+      toast.showWarning("New password must be at least 6 characters long.");
+      return;
+    }
+    if (resetForm.newPassword !== resetForm.confirmPassword) {
+      toast.showError("New passwords do not match.");
+      return;
+    }
+
+    setSavingPassword(true);
+    try {
+      await api.post("/auth/reset-password", {
+        email: storedEmail,
+        verificationValue: resetForm.verificationValue.trim(),
+        newPassword: resetForm.newPassword
+      });
+      toast.showSuccess("Password reset successfully.");
+      setResetForm({ verificationValue: "", newPassword: "", confirmPassword: "" });
+    } catch (err) {
+      toast.showError(err.response?.data?.message || "Failed to reset password.");
+    } finally {
+      setSavingPassword(false);
+    }
+  };
+
   const handleUsernameSubmit = async (e) => {
     e.preventDefault();
     const nextName = editUsername.trim();
@@ -354,95 +405,221 @@ const Profile = () => {
             </form>
           </div>
 
-          {/* Change Password Block */}
+          {/* Change / Reset Password Block */}
           <div className="w-full bg-slate-950/75 backdrop-blur-2xl border border-slate-800/70 rounded-none p-6 sm:p-7 shadow-2xl space-y-5">
-            <div className="flex items-center gap-3 border-b border-slate-800 pb-3">
-              <KeyRound className="w-5 h-5 text-cyan-400 shrink-0" />
-              <h4 className="text-sm font-bold text-slate-100 uppercase tracking-wider">
-                Update Security Credentials
-              </h4>
-            </div>
-
-            <form onSubmit={handlePasswordSubmit} className="space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {/* Current Password */}
-                <div className="sm:col-span-2 flex flex-col gap-1.5">
-                  <label className="text-xs text-slate-400 font-bold uppercase tracking-wider">Current Password</label>
-                  <div className="relative flex items-center">
-                    <input
-                      type={showPass.current ? "text" : "password"}
-                      name="current"
-                      autoComplete="current-password"
-                      value={passwords.current}
-                      onChange={handleChange}
-                      placeholder="••••••••"
-                      className="w-full bg-slate-900/80 border border-slate-800 rounded-none px-4 py-3 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-cyan-500/60 transition-colors"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => toggleShowPass("current")}
-                      className="absolute right-3 text-slate-500 hover:text-slate-300 cursor-pointer border-none bg-transparent"
-                    >
-                      {showPass.current ? <EyeOff size={17} /> : <Eye size={17} />}
-                    </button>
-                  </div>
-                </div>
-
-                {/* New Password */}
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-xs text-slate-400 font-bold uppercase tracking-wider">New Password</label>
-                  <div className="relative flex items-center">
-                    <input
-                      type={showPass.new ? "text" : "password"}
-                      name="new"
-                      autoComplete="new-password"
-                      value={passwords.new}
-                      onChange={handleChange}
-                      placeholder="Min 6 chars"
-                      className="w-full bg-slate-900/80 border border-slate-800 rounded-none px-4 py-3 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-cyan-500/60 transition-colors"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => toggleShowPass("new")}
-                      className="absolute right-3 text-slate-500 hover:text-slate-300 cursor-pointer border-none bg-transparent"
-                    >
-                      {showPass.new ? <EyeOff size={17} /> : <Eye size={17} />}
-                    </button>
-                  </div>
-                </div>
-
-                {/* Confirm Password */}
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-xs text-slate-400 font-bold uppercase tracking-wider">Confirm Password</label>
-                  <div className="relative flex items-center">
-                    <input
-                      type={showPass.confirm ? "text" : "password"}
-                      name="confirm"
-                      autoComplete="new-password"
-                      value={passwords.confirm}
-                      onChange={handleChange}
-                      placeholder="••••••••"
-                      className="w-full bg-slate-900/80 border border-slate-800 rounded-none px-4 py-3 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-cyan-500/60 transition-colors"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => toggleShowPass("confirm")}
-                      className="absolute right-3 text-slate-500 hover:text-slate-300 cursor-pointer border-none bg-transparent"
-                    >
-                      {showPass.confirm ? <EyeOff size={17} /> : <Eye size={17} />}
-                    </button>
-                  </div>
-                </div>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+              <div className="flex items-center gap-3">
+                {passwordMode === "reset" ? (
+                  <RotateCcw className="w-5 h-5 text-cyan-400 shrink-0" />
+                ) : (
+                  <KeyRound className="w-5 h-5 text-cyan-400 shrink-0" />
+                )}
+                <h4 className="text-sm font-bold text-slate-100 uppercase tracking-wider">
+                  {passwordMode === "reset" ? "Reset Account Password" : "Update Security Credentials"}
+                </h4>
               </div>
 
-              <button
-                type="submit"
-                disabled={savingPassword}
-                className="w-full bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 text-white font-bold text-xs uppercase tracking-wider rounded-none py-3.5 transition-colors cursor-pointer"
-              >
-                {savingPassword ? "Updating..." : "Update Password Key"}
-              </button>
-            </form>
+              <div className="flex items-center bg-slate-900/80 border border-slate-800 p-0.5 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setPasswordMode("change")}
+                  className={`px-3 py-1.5 font-bold uppercase tracking-wider cursor-pointer transition-colors ${
+                    passwordMode === "change"
+                      ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
+                      : "text-slate-400 hover:text-slate-200"
+                  }`}
+                >
+                  Change Password
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPasswordMode("reset")}
+                  className={`px-3 py-1.5 font-bold uppercase tracking-wider cursor-pointer transition-colors ${
+                    passwordMode === "reset"
+                      ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
+                      : "text-slate-400 hover:text-slate-200"
+                  }`}
+                >
+                  Reset Password
+                </button>
+              </div>
+            </div>
+
+            {passwordMode === "change" ? (
+              <form onSubmit={handlePasswordSubmit} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* Current Password */}
+                  <div className="sm:col-span-2 flex flex-col gap-1.5">
+                    <label className="text-xs text-slate-400 font-bold uppercase tracking-wider">Current Password</label>
+                    <div className="relative flex items-center">
+                      <input
+                        type={showPass.current ? "text" : "password"}
+                        name="current"
+                        autoComplete="current-password"
+                        value={passwords.current}
+                        onChange={handleChange}
+                        placeholder="••••••••"
+                        className="w-full bg-slate-900/80 border border-slate-800 rounded-none px-4 py-3 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-cyan-500/60 transition-colors"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => toggleShowPass("current")}
+                        className="absolute right-3 text-slate-500 hover:text-slate-300 cursor-pointer border-none bg-transparent"
+                      >
+                        {showPass.current ? <EyeOff size={17} /> : <Eye size={17} />}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* New Password */}
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-xs text-slate-400 font-bold uppercase tracking-wider">New Password</label>
+                    <div className="relative flex items-center">
+                      <input
+                        type={showPass.new ? "text" : "password"}
+                        name="new"
+                        autoComplete="new-password"
+                        value={passwords.new}
+                        onChange={handleChange}
+                        placeholder="Min 6 chars"
+                        className="w-full bg-slate-900/80 border border-slate-800 rounded-none px-4 py-3 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-cyan-500/60 transition-colors"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => toggleShowPass("new")}
+                        className="absolute right-3 text-slate-500 hover:text-slate-300 cursor-pointer border-none bg-transparent"
+                      >
+                        {showPass.new ? <EyeOff size={17} /> : <Eye size={17} />}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Confirm Password */}
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-xs text-slate-400 font-bold uppercase tracking-wider">Confirm Password</label>
+                    <div className="relative flex items-center">
+                      <input
+                        type={showPass.confirm ? "text" : "password"}
+                        name="confirm"
+                        autoComplete="new-password"
+                        value={passwords.confirm}
+                        onChange={handleChange}
+                        placeholder="••••••••"
+                        className="w-full bg-slate-900/80 border border-slate-800 rounded-none px-4 py-3 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-cyan-500/60 transition-colors"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => toggleShowPass("confirm")}
+                        className="absolute right-3 text-slate-500 hover:text-slate-300 cursor-pointer border-none bg-transparent"
+                      >
+                        {showPass.confirm ? <EyeOff size={17} /> : <Eye size={17} />}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+                  <span>Forgot your current password or signed in with Google?</span>
+                  <button
+                    type="button"
+                    onClick={() => setPasswordMode("reset")}
+                    className="text-cyan-400 hover:text-cyan-300 font-bold uppercase tracking-wider cursor-pointer bg-transparent border-none p-0"
+                  >
+                    Switch to Reset Password
+                  </button>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={savingPassword}
+                  className="w-full bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 text-white font-bold text-xs uppercase tracking-wider rounded-none py-3.5 transition-colors cursor-pointer"
+                >
+                  {savingPassword ? "Updating..." : "Update Password Key"}
+                </button>
+              </form>
+            ) : (
+              <form onSubmit={handleResetPasswordSubmit} className="space-y-4">
+                <div className="p-3 bg-slate-900/70 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                  Verify your registered account email or username to reset the password for{" "}
+                  <strong className="text-cyan-300 font-mono">
+                    {storedEmail || "active account"}
+                  </strong>
+                  .
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* Identity Verification */}
+                  <div className="sm:col-span-2 flex flex-col gap-1.5">
+                    <label className="text-xs text-slate-400 font-bold uppercase tracking-wider">
+                      Confirm Account Email or Username
+                    </label>
+                    <input
+                      type="text"
+                      name="verificationValue"
+                      autoComplete="username"
+                      value={resetForm.verificationValue}
+                      onChange={handleResetChange}
+                      placeholder={storedEmail || username}
+                      className="w-full bg-slate-900/80 border border-slate-800 rounded-none px-4 py-3 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-cyan-500/60 transition-colors"
+                    />
+                  </div>
+
+                  {/* New Password */}
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-xs text-slate-400 font-bold uppercase tracking-wider">New Password</label>
+                    <div className="relative flex items-center">
+                      <input
+                        type={showPass.resetNew ? "text" : "password"}
+                        name="newPassword"
+                        autoComplete="new-password"
+                        value={resetForm.newPassword}
+                        onChange={handleResetChange}
+                        placeholder="Min 6 chars"
+                        className="w-full bg-slate-900/80 border border-slate-800 rounded-none px-4 py-3 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-cyan-500/60 transition-colors"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => toggleShowPass("resetNew")}
+                        className="absolute right-3 text-slate-500 hover:text-slate-300 cursor-pointer border-none bg-transparent"
+                      >
+                        {showPass.resetNew ? <EyeOff size={17} /> : <Eye size={17} />}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Confirm New Password */}
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-xs text-slate-400 font-bold uppercase tracking-wider">Confirm New Password</label>
+                    <div className="relative flex items-center">
+                      <input
+                        type={showPass.resetConfirm ? "text" : "password"}
+                        name="confirmPassword"
+                        autoComplete="new-password"
+                        value={resetForm.confirmPassword}
+                        onChange={handleResetChange}
+                        placeholder="••••••••"
+                        className="w-full bg-slate-900/80 border border-slate-800 rounded-none px-4 py-3 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-cyan-500/60 transition-colors"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => toggleShowPass("resetConfirm")}
+                        className="absolute right-3 text-slate-500 hover:text-slate-300 cursor-pointer border-none bg-transparent"
+                      >
+                        {showPass.resetConfirm ? <EyeOff size={17} /> : <Eye size={17} />}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={savingPassword}
+                  className="w-full bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 text-white font-bold text-xs uppercase tracking-wider rounded-none py-3.5 transition-colors cursor-pointer"
+                >
+                  {savingPassword ? "Resetting..." : "Reset Password"}
+                </button>
+              </form>
+            )}
           </div>
         </div>
       </div>

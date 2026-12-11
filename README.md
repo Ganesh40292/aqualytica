@@ -464,7 +464,7 @@ Aqualytica has recently received major structural, regulatory, and performance i
 2. **SI Units Typographic Precision & Calibration**:
    - Standardized scientific SI unit formatting across all dashboard wave cards, badges, and analytical tooltips (`pH`, `NTU`, `mg/L`, `°C`, `µS/cm`), eliminating CSS case distortion that previously displayed units in awkward all-caps.
 3. **MQTT Hardware Bridge & Live Testing Pipeline**:
-   - Integrated Eclipse Mosquitto broker configuration (`05_ESP32/mosquitto.conf`) and created `MqttHardwareService` in Spring Boot for bidirectional pub/sub communication with the ESP32 node on LAN IP (`10.46.212.112:1883`).
+   - Integrated Eclipse Mosquitto broker configuration (`05_ESP32/mosquitto.conf`) and created `MqttHardwareService` in Spring Boot for bidirectional pub/sub communication with the ESP32 node on LAN IP (`10.43.221.112:1883`).
    - Built the `POST /api/telemetry/trigger-test` endpoint and `HardwareTestResult` React interface for instant on-demand hardware testing with automatic retry, timeout protection, and hardware fault isolation.
 4. **Interactive 3D WebGL Hydrodynamic Entry Animation**:
    - Built a Three.js WebGL canvas featuring fluid particle displacement, dual orbiting telemetry rings, centered Aqualytica logo badge, and direct Sign-In / Workspace entry routing.

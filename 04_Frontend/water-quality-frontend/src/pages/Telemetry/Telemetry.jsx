@@ -141,7 +141,7 @@ const Telemetry = () => {
     samplingInterval: "10 seconds",
     signalStrength: secondsAgo < 35 ? -52 : -92,
     firmwareVersion: "Aqualytica v3.2.1",
-    ipAddress: "10.46.212.112",
+    ipAddress: "10.43.221.112",
     macAddress: "AQUALYTICA_ESP32",
   } : null);
 

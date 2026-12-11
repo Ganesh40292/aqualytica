@@ -886,3 +886,352 @@ export const exportWaterQualityMonitoringReport = (record, _history = [], isSimu
   `);
   printWindow.document.close();
 };
+
+/**
+ * Generates a formal Multi-Sample Compliance Audit Report (BIS IS 10500:2012)
+ * with executive KPIs, min/mean/max parameter distribution, breach counts, and sample log.
+ */
+export const exportComplianceAuditReport = (records = [], options = {}) => {
+  if (!Array.isArray(records) || records.length === 0) return;
+
+  const printWindow = window.open("", "_blank");
+  if (!printWindow) {
+    alert("Please allow popups to generate the Compliance Audit Report.");
+    return;
+  }
+
+  const title = options.title || "Multi-Sample Water Compliance Audit Report";
+  const scopeLabel = options.scopeLabel || `${records.length} Audited Samples`;
+  const dateStr = new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+
+  const total = records.length;
+  const safeCount = records.filter((r) => {
+    const p = String(r.prediction || "").toLowerCase();
+    return p === "potable" || p === "within bis limit";
+  }).length;
+  const unsafeCount = total - safeCount;
+  const passRate = ((safeCount / total) * 100).toFixed(1);
+  const anomalyCount = records.filter((r) => Boolean(r.isAnomaly)).length;
+  const confValues = records.map((r) => Number(r.confidence)).filter((n) => !Number.isNaN(n) && n > 0);
+  const meanConfidence =
+    confValues.length > 0
+      ? (confValues.reduce((sum, v) => sum + v, 0) / confValues.length).toFixed(1)
+      : "—";
+
+  const computeStats = (values, decimals, breachFn) => {
+    const clean = values.map(Number).filter((v) => !Number.isNaN(v));
+    if (clean.length === 0) return { min: "—", mean: "—", max: "—", breaches: 0 };
+    const min = Math.min(...clean).toFixed(decimals);
+    const max = Math.max(...clean).toFixed(decimals);
+    const mean = (clean.reduce((s, v) => s + v, 0) / clean.length).toFixed(decimals);
+    const breaches = breachFn ? clean.filter(breachFn).length : 0;
+    return { min, mean, max, breaches };
+  };
+
+  const phStats = computeStats(records.map((r) => r.ph), 2, (v) => v < 6.5 || v > 8.5);
+  const turbStats = computeStats(records.map((r) => r.turbidity), 2, (v) => v > 5.0);
+  const tdsStats = computeStats(
+    records.map((r) => r.totalDissolvedSolids ?? r.tds ?? r.total_dissolved_solids),
+    0,
+    (v) => v > 2000
+  );
+  const ecStats = computeStats(
+    records.map((r) => {
+      const ec = r.conductivity ?? r.ec;
+      if (ec !== undefined && ec !== null) return ec;
+      const tds = r.totalDissolvedSolids ?? r.tds ?? r.total_dissolved_solids;
+      return tds !== undefined && tds !== null ? Number(tds) * 2.0 : NaN;
+    }),
+    0,
+    (v) => v > 1500
+  );
+  const tempStats = computeStats(
+    records.map((r) => r.temperature ?? r.temp),
+    1,
+    (v) => v < 0 || v > 50
+  );
+
+  const paramDistribution = [
+    { name: "pH Value (at 25 °C)", unit: "—", limit: "6.5 – 8.5 (Acceptable)", ...phStats },
+    { name: "Turbidity", unit: "NTU", limit: "1.0 Acc / 5.0 Perm max", ...turbStats },
+    { name: "Total Dissolved Solids (TDS)", unit: "mg/L", limit: "500 Acc / 2000 Perm max", ...tdsStats },
+    { name: "Electrical Conductivity (EC)", unit: "µS/cm", limit: "≤ 1500 Guardrail Ref.", ...ecStats },
+    { name: "Water Temperature", unit: "°C", limit: "Ambient (0 – 50 °C Ref.)", ...tempStats }
+  ];
+
+  const maxRows = 120;
+  const displayedRecords = records.slice(0, maxRows);
+
+  printWindow.document.write(`
+    <!DOCTYPE html>
+    <html lang="en">
+      <head>
+        <title>${escapeHtml(title)} - AQUALYTICA</title>
+        <meta charset="utf-8" />
+        <style>
+          @page {
+            size: A4 landscape;
+            margin: 12mm 14mm;
+          }
+          * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+          }
+          body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            color: #0f172a;
+            background: #ffffff;
+            margin: 0;
+            padding: 16px;
+            font-size: 10px;
+            line-height: 1.4;
+          }
+          .header {
+            border-bottom: 2px solid #0f172a;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 16px;
+          }
+          .header h1 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+          }
+          .header h2 {
+            margin: 2px 0 0 0;
+            font-size: 11px;
+            font-weight: 600;
+            color: #334155;
+          }
+          .header p {
+            margin: 3px 0 0 0;
+            font-size: 9.5px;
+            color: #64748b;
+          }
+          .stamp-box {
+            border: 1px solid #94a3b8;
+            background: #f8fafc;
+            padding: 6px 12px;
+            text-align: right;
+            font-size: 9px;
+            font-weight: 700;
+            white-space: nowrap;
+          }
+          .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+          }
+          .kpi-card {
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            padding: 8px 10px;
+          }
+          .kpi-label {
+            font-size: 8.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #64748b;
+          }
+          .kpi-val {
+            font-size: 15px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-top: 2px;
+            font-variant-numeric: tabular-nums;
+          }
+          .section-title {
+            font-size: 10.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #0f172a;
+            margin: 12px 0 6px 0;
+          }
+          table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 12px;
+            font-size: 9.5px;
+            font-variant-numeric: tabular-nums;
+          }
+          thead { display: table-header-group; }
+          tr { break-inside: avoid; }
+          th, td {
+            border: 1px solid #cbd5e1;
+            padding: 5px 7px;
+            text-align: left;
+          }
+          th {
+            background: #1e293b;
+            color: #ffffff;
+            font-size: 8.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+          }
+          tr:nth-child(even) td { background: #f8fafc; }
+          .num { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+          .center { text-align: center; }
+          .badge-safe { color: #15803d; font-weight: 700; }
+          .badge-fail { color: #b91c1c; font-weight: 700; }
+          .sign-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 18px;
+          }
+          .sign-col { border-top: 1px solid #475569; padding-top: 5px; font-size: 9px; color: #334155; }
+          .footer {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #cbd5e1;
+            padding-top: 7px;
+            margin-top: 14px;
+            font-size: 8.5px;
+            color: #64748b;
+          }
+          @media print {
+            body { padding: 0; }
+          }
+        </style>
+      </head>
+      <body>
+        <div class="header">
+          <div>
+            <h1>AQUALYTICA WATER TESTING LABORATORY</h1>
+            <h2>${escapeHtml(title)}</h2>
+            <p>Scope: ${escapeHtml(scopeLabel)} &bull; Generated: ${escapeHtml(dateStr)}</p>
+          </div>
+          <div class="stamp-box">
+            COMPLIANCE AUDIT DIGEST<br />
+            <span style="color:#475569;font-weight:600;">Reference: BIS IS 10500:2012</span>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Audited Samples</div>
+            <div class="kpi-val">${total}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">BIS Pass Rate</div>
+            <div class="kpi-val" style="color:#15803d;">${passRate}%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Within / Above Limit</div>
+            <div class="kpi-val">${safeCount} / <span style="color:#b91c1c;">${unsafeCount}</span></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Sensor Outliers</div>
+            <div class="kpi-val" style="color:${anomalyCount > 0 ? "#b45309" : "#0f172a"};">${anomalyCount}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Mean Confidence</div>
+            <div class="kpi-val">${meanConfidence}${meanConfidence !== "—" ? "%" : ""}</div>
+          </div>
+        </div>
+
+        <div class="section-title">1. Parameter Statistical Distribution &amp; Breach Summary</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th class="center">Unit</th>
+              <th class="num">Min</th>
+              <th class="num">Mean</th>
+              <th class="num">Max</th>
+              <th>BIS IS 10500 Reference</th>
+              <th class="center">Ceiling Breaches</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${paramDistribution
+              .map(
+                (p) => `
+              <tr>
+                <td><strong>${escapeHtml(p.name)}</strong></td>
+                <td class="center">${escapeHtml(p.unit)}</td>
+                <td class="num">${escapeHtml(p.min)}</td>
+                <td class="num"><strong>${escapeHtml(p.mean)}</strong></td>
+                <td class="num">${escapeHtml(p.max)}</td>
+                <td>${escapeHtml(p.limit)}</td>
+                <td class="center ${p.breaches > 0 ? "badge-fail" : "badge-safe"}">${p.breaches} / ${total}</td>
+              </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+
+        <div class="section-title">2. Audited Sample Log ${records.length > maxRows ? `(Showing first ${maxRows} of ${records.length})` : ""}</div>
+        <table>
+          <thead>
+            <tr>
+              <th>ID / Sample</th>
+              <th>Timestamp</th>
+              <th class="num">pH</th>
+              <th class="num">Turbidity (NTU)</th>
+              <th class="num">TDS (mg/L)</th>
+              <th class="num">EC (µS/cm)</th>
+              <th class="num">Temp (°C)</th>
+              <th>Classification</th>
+              <th class="num">Conf.</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${displayedRecords
+              .map((r, idx) => {
+                const tds = Number(r.totalDissolvedSolids ?? r.tds ?? r.total_dissolved_solids ?? 0);
+                const ec = Number(r.conductivity ?? r.ec ?? tds * 2.0);
+                const ts = r.predictedAt || r.timestamp || r.createdAt;
+                const tsLabel = ts ? new Date(ts).toLocaleString("en-IN", { dateStyle: "short", timeStyle: "short" }) : "—";
+                const pred = String(r.prediction || "Evaluated");
+                const isSafe = pred.toLowerCase().includes("within") || pred.toLowerCase() === "potable";
+                const idLabel = r.sampleName || (r.id ? `#${r.id}` : `Row ${idx + 1}`);
+                return `
+              <tr>
+                <td><strong>${escapeHtml(idLabel)}</strong></td>
+                <td>${escapeHtml(tsLabel)}</td>
+                <td class="num">${Number(r.ph ?? 0).toFixed(2)}</td>
+                <td class="num">${Number(r.turbidity ?? 0).toFixed(2)}</td>
+                <td class="num">${Math.round(tds)}</td>
+                <td class="num">${Math.round(ec)}</td>
+                <td class="num">${Number(r.temperature ?? r.temp ?? 0).toFixed(1)}</td>
+                <td class="${isSafe ? "badge-safe" : "badge-fail"}">${escapeHtml(pred)}</td>
+                <td class="num">${r.confidence !== undefined && r.confidence !== null ? `${Number(r.confidence).toFixed(1)}%` : "—"}</td>
+              </tr>`;
+              })
+              .join("")}
+          </tbody>
+        </table>
+
+        <div class="sign-row">
+          <div class="sign-col"><strong>Testing Analyst</strong> &bull; Aqualytica Monitoring Division &bull; Signature: ______________________</div>
+          <div class="sign-col"><strong>Compliance QA Reviewer</strong> &bull; BIS IS 10500 Audit &bull; Signature: ______________________</div>
+        </div>
+
+        <div class="footer">
+          <span>Aqualytica Water Quality Intelligence Platform &bull; Automated Compliance Audit Digest</span>
+          <span>Standard: BIS IS 10500:2012 &bull; Printed ${escapeHtml(dateStr)}</span>
+        </div>
+
+        <script>
+          window.onload = function() {
+            window.print();
+            window.onafterprint = function() {
+              window.close();
+            }
+          }
+        </script>
+      </body>
+    </html>
+  `);
+  printWindow.document.close();
+};

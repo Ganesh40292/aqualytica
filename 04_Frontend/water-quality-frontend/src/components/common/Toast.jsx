@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import { CheckCircle2, AlertTriangle, XCircle, X } from "lucide-react";
+import { CheckCircle2, AlertTriangle, XCircle, Info, X } from "lucide-react";
 
 const Toast = ({ message, type = "success", onClose }) => {
   useEffect(() => {
@@ -26,6 +26,11 @@ const Toast = ({ message, type = "success", onClose }) => {
       bg: "bg-slate-900/90 border-yellow-500/30 text-yellow-400",
       icon: <AlertTriangle className="w-5 h-5 text-yellow-400 shrink-0" />,
       glow: "shadow-[0_0_15px_-3px_rgba(250,204,21,0.2)]"
+    },
+    info: {
+      bg: "bg-slate-900/90 border-cyan-500/30 text-cyan-400",
+      icon: <Info className="w-5 h-5 text-cyan-400 shrink-0" />,
+      glow: "shadow-[0_0_15px_-3px_rgba(6,182,212,0.2)]"
     }
   };
 

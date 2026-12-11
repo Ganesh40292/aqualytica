@@ -16,7 +16,7 @@ This directory houses the microcontroller firmware and hardware integration spec
    - Implements analog-to-digital conversions with 20-sample rolling digital averaging filters.
    - Temperature compensation applied to electrical conductivity and TDS.
    - Establishes a local WiFi connection.
-   - Pushes sensor telemetry packets to the Mosquitto MQTT broker (`mqtt://10.46.212.112:1883`, topic `aqualytica/sensors`) and fallback REST endpoint (`http://10.46.212.112:8080/api/telemetry`).
+   - Pushes sensor telemetry packets to the Mosquitto MQTT broker (`mqtt://10.43.221.112:1883`, topic `aqualytica/sensors`) and fallback REST endpoint (`http://10.43.221.112:8080/api/telemetry`).
 
 ---
 

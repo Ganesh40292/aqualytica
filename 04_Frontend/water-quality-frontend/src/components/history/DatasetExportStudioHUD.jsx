@@ -15,7 +15,7 @@ import {
   Database,
   ArrowRight
 } from "lucide-react";
-import { exportToCSV, exportToJSON, exportToPDF } from "../../utils/exportUtils";
+import { exportToCSV, exportToJSON, exportComplianceAuditReport } from "../../utils/exportUtils";
 
 export default function DatasetExportStudioHUD({ history = [] }) {
   const [dateFilter, setDateFilter] = useState("all"); // 'all', '24h', '7d', '30d'
@@ -141,35 +141,10 @@ export default function DatasetExportStudioHUD({ history = [] }) {
 
         exportToJSON(cleanPayload, `Aqualytica_Dataset_${dateFilter}_${dateStr}.json`);
       } else if (format === "pdf") {
-        const headers = ["ID", "Logged At", "pH", "Turb (NTU)", "TDS (ppm)", "Temp (°C)", "Est. EC", "ML Prediction", "Anomaly"];
-        const rows = filteredRecords.slice(0, 40).map(r => {
-          const tdsVal = Number(r.totalDissolvedSolids ?? r.tds ?? 0);
-          return [
-            `#${r.id || "-"}`,
-            r.timestamp || r.predictedAt ? new Date(r.timestamp || r.predictedAt).toLocaleTimeString() : "-",
-            Number(r.ph ?? 7.0).toFixed(2),
-            Number(r.turbidity ?? 0).toFixed(2),
-            tdsVal.toFixed(0),
-            Number(r.temperature ?? 25.0).toFixed(1),
-            Number(r.conductivity ?? (tdsVal * 2.0)).toFixed(0),
-            r.prediction || "Evaluated",
-            r.isAnomaly ? "FLAGGED" : "OK"
-          ];
+        exportComplianceAuditReport(filteredRecords, {
+          title: `Water Quality Ledger Compliance Audit (${dateFilter.toUpperCase()})`,
+          scopeLabel: `${stats.total} records (${dateFilter === "all" ? "Full Archive" : `Last ${dateFilter}`})`
         });
-
-        exportToPDF(
-          `Water Quality Ledger Export (${dateFilter.toUpperCase()})`,
-          `Selected Archive: ${stats.total} instances from Supabase PostgreSQL`,
-          headers,
-          rows,
-          {
-            total: stats.total,
-            withinBis: stats.potable,
-            aboveBis: stats.notPotable,
-            anomalies: stats.anomalies,
-            avgConfidence: 89.1
-          }
-        );
       }
     } catch (e) {
       console.error("Export generation error:", e);

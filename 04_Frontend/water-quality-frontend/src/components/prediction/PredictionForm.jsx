@@ -131,7 +131,7 @@ function PredictionForm({ onPredictionSuccess, initialValues = null }) {
       toast.showSuccess("Water sample analysis completed.");
 
       if (onPredictionSuccess) {
-        await onPredictionSuccess();
+        await onPredictionSuccess({ parameters: formData, result: prediction });
       }
     } catch (error) {
       console.error(error);
@@ -180,7 +180,16 @@ function PredictionForm({ onPredictionSuccess, initialValues = null }) {
         }
 
         if (onPredictionSuccess) {
-          await onPredictionSuccess();
+          await onPredictionSuccess({
+            parameters: {
+              ph: response.data.ph,
+              temperature: response.data.temperature,
+              turbidity: response.data.turbidity,
+              totalDissolvedSolids: response.data.totalDissolvedSolids,
+              conductivity: response.data.conductivity
+            },
+            result: response.data
+          });
         }
       } else {
         throw new Error(response?.message || "Failed to acquire hardware telemetry.");

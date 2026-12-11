@@ -138,6 +138,35 @@ public class AuthController {
         return ResponseEntity.ok(Map.of("message", "Password updated successfully."));
     }
 
+    @PostMapping("/reset-password")
+    public ResponseEntity<?> resetPassword(@RequestBody Map<String, String> body) {
+        String email = body.getOrDefault("email", "").trim().toLowerCase();
+        String verificationValue = body.getOrDefault("verificationValue", "").trim();
+        String newPassword = body.getOrDefault("newPassword", "");
+
+        if (email.isEmpty() || verificationValue.isEmpty() || newPassword.length() < 6) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "message", "Account email verification and a new password (min 6 chars) are required."));
+        }
+
+        User user = userRepository.findByEmail(email).orElse(null);
+        if (user == null) {
+            return ResponseEntity.status(404).body(Map.of("message", "Account not found for email: " + email));
+        }
+
+        boolean matchesEmail = user.getEmail() != null && user.getEmail().equalsIgnoreCase(verificationValue);
+        boolean matchesUsername = user.getUsername() != null && user.getUsername().equalsIgnoreCase(verificationValue);
+        if (!matchesEmail && !matchesUsername) {
+            return ResponseEntity.status(401).body(Map.of(
+                    "message", "Identity verification failed. Enter your registered email or username."));
+        }
+
+        user.setPassword(passwordEncoder.encode(newPassword));
+        userRepository.save(user);
+
+        return ResponseEntity.ok(Map.of("message", "Password reset successfully."));
+    }
+
     @PostMapping("/google")
     public ResponseEntity<?> googleAuth(@RequestBody GoogleAuthDto googleAuthDto) {
         try {

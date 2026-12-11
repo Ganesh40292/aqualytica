@@ -13,7 +13,7 @@ function ESP32StatusPanel({ dataSource = null }) {
     samplingInterval: "10 seconds",
     signalStrength: -52,
     firmwareVersion: "Aqualytica v3.2.1",
-    ipAddress: "10.46.212.112",
+    ipAddress: "10.43.221.112",
     macAddress: "AQUALYTICA_ESP32",
   };
 

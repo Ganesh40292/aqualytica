@@ -5,7 +5,12 @@ import StatusBadge from "../common/StatusBadge";
 import SampleComparisonModal from "./SampleComparisonModal";
 
 import ExportButton from "../common/ExportButton";
-import { exportToCSV, exportExactPageToPDF, exportWaterQualityMonitoringReport } from "../../utils/exportUtils";
+import {
+  exportToCSV,
+  exportExactPageToPDF,
+  exportWaterQualityMonitoringReport,
+  exportComplianceAuditReport
+} from "../../utils/exportUtils";
 
 // Helper to generate explanatory reasons matching the ones in PredictionResult.jsx
 function getRowExplanation(item) {
@@ -221,6 +226,25 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
     exportWaterQualityMonitoringReport(item);
   };
 
+  // Print multi-sample compliance audit digest across active filtered rows
+  const handlePrintAuditSummary = () => {
+    if (sortedHistory.length === 0) return;
+    const scopeParts = [];
+    if (datePreset !== "all") scopeParts.push(`Window: ${datePreset.toUpperCase()}`);
+    if (verdictFilter !== "all") scopeParts.push(`Verdict: ${verdictFilter}`);
+    if (anomaliesOnly) scopeParts.push("Anomalies Only");
+    if (minConfidence > 0) scopeParts.push(`Conf ≥ ${minConfidence}%`);
+    if (searchTerm.trim()) scopeParts.push(`Search: "${searchTerm.trim()}"`);
+
+    exportComplianceAuditReport(sortedHistory, {
+      title: "Record Ledger Compliance Audit Summary",
+      scopeLabel:
+        scopeParts.length > 0
+          ? `${sortedHistory.length} filtered samples (${scopeParts.join(" • ")})`
+          : `All Ledger Records (${sortedHistory.length} samples)`
+    });
+  };
+
   return (
     <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-none p-6 shadow-2xl relative overflow-hidden">
       {/* Top Controls Toolbar */}
@@ -304,6 +328,17 @@ const HistoryTable = ({ history = [], onRefresh, loading }) => {
               <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin text-cyan-400" : ""}`} />
             </button>
             
+            <button
+              type="button"
+              onClick={handlePrintAuditSummary}
+              disabled={sortedHistory.length === 0}
+              className="h-10 px-3 rounded-none border border-cyan-500/40 bg-cyan-950/30 hover:bg-cyan-500/20 text-cyan-300 text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
+              title="Print multi-sample BIS compliance audit summary for filtered records"
+            >
+              <Printer className="w-3.5 h-3.5" />
+              <span>Print Audit</span>
+            </button>
+
             <ExportButton
               onExportCSV={handleExportCSV}
               onExportPDF={handleExportPDF}

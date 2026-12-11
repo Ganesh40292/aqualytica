@@ -20,7 +20,7 @@ public class Esp32StatusService {
 
     private final SensorDataRepository sensorDataRepository;
     private volatile LocalDateTime lastHeartbeatTime;
-    private volatile String lastIpAddress = "10.46.212.112";
+    private volatile String lastIpAddress = "10.43.221.112";
     private volatile String deviceId = "ESP32-NODE-01";
     private volatile Integer lastRssi = -52;
 

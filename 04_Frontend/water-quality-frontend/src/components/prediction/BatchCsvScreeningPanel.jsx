@@ -13,7 +13,11 @@ import {
 } from "lucide-react";
 import { screenSingleSample, saveBatchTelemetry } from "../../services/predictionService";
 import { evaluateWaterSuitability } from "../../utils/waterSuitabilityUtils";
-import { exportToCSV, exportToPDF, exportWaterQualityMonitoringReport } from "../../utils/exportUtils";
+import {
+  exportToCSV,
+  exportComplianceAuditReport,
+  exportWaterQualityMonitoringReport
+} from "../../utils/exportUtils";
 import { useToast } from "../../context/ToastContext";
 import StatusBadge from "../common/StatusBadge";
 
@@ -114,6 +118,20 @@ export default function BatchCsvScreeningPanel() {
     toast.showInfo("Downloaded sample batch CSV template");
   };
 
+  const handleLoadBuiltInSample = () => {
+    try {
+      const { rows, errors } = parseCsvSamples(SAMPLE_CSV_CONTENT);
+      setFileName("Aqualytica_Sample_Batch.csv");
+      setParsedRows(rows);
+      setParseErrors(errors);
+      setScreenedResults([]);
+      setSavedToLedger(false);
+      toast.showSuccess(`Loaded ${rows.length} built-in sample rows ready to screen`);
+    } catch (err) {
+      toast.showError(err.message || "Failed to load built-in CSV sample");
+    }
+  };
+
   const processFile = (file) => {
     if (!file) return;
     if (!file.name.toLowerCase().endsWith(".csv")) {
@@ -124,7 +142,8 @@ export default function BatchCsvScreeningPanel() {
     const reader = new FileReader();
     reader.onload = (e) => {
       try {
-        const { rows, errors } = parseCsvSamples(String(e.target?.result || ""));
+        const cleanText = String(e.target?.result || "").replace(/^\uFEFF/, "");
+        const { rows, errors } = parseCsvSamples(cleanText);
         if (rows.length === 0) {
           toast.showError("No valid water sample rows found in CSV");
           setParseErrors(errors);
@@ -149,18 +168,24 @@ export default function BatchCsvScreeningPanel() {
     setSavedToLedger(false);
 
     try {
-      const evaluated = await Promise.all(
-        parsedRows.map(async (row) => {
-          const mlRes = await screenSingleSample(row);
-          const suitability = evaluateWaterSuitability(row);
-          return {
-            ...row,
-            prediction: mlRes.prediction,
-            confidence: mlRes.confidence,
-            bestSuitability: suitability.bestSuitability
-          };
-        })
-      );
+      const evaluated = [];
+      const chunkSize = 5;
+      for (let i = 0; i < parsedRows.length; i += chunkSize) {
+        const chunk = parsedRows.slice(i, i + chunkSize);
+        const chunkResults = await Promise.all(
+          chunk.map(async (row) => {
+            const mlRes = await screenSingleSample(row);
+            const suitability = evaluateWaterSuitability(row);
+            return {
+              ...row,
+              prediction: mlRes.prediction,
+              confidence: mlRes.confidence,
+              bestSuitability: suitability.bestSuitability
+            };
+          })
+        );
+        evaluated.push(...chunkResults);
+      }
       setScreenedResults(evaluated);
       toast.showSuccess(`Screened ${evaluated.length} water samples successfully`);
     } catch (err) {
@@ -216,31 +241,10 @@ export default function BatchCsvScreeningPanel() {
 
   const handleExportResultsPDF = () => {
     if (screenedResults.length === 0) return;
-    const total = screenedResults.length;
-    const withinBis = screenedResults.filter((r) => {
-      const p = String(r.prediction || "").toLowerCase();
-      return p === "potable" || p === "within bis limit";
-    }).length;
-    const avgConf = (screenedResults.reduce((acc, r) => acc + (Number(r.confidence) || 0), 0) / total).toFixed(1);
-
-    const headers = ["Sample", "pH", "Temp", "Turbidity", "TDS", "EC", "BIS Verdict", "Best Usage"];
-    const rows = screenedResults.map((r) => [
-      r.sampleName,
-      r.ph.toFixed(2),
-      `${r.temperature.toFixed(1)}°C`,
-      `${r.turbidity.toFixed(2)} NTU`,
-      `${r.totalDissolvedSolids} mg/L`,
-      `${r.conductivity} µS/cm`,
-      r.prediction,
-      r.bestSuitability
-    ]);
-    exportToPDF(
-      "Batch Water Quality Screening Report",
-      fileName ? `Source File: ${fileName}` : "CSV Batch Screening",
-      headers,
-      rows,
-      { total, withinBis, aboveBis: total - withinBis, avgConfidence: avgConf }
-    );
+    exportComplianceAuditReport(screenedResults, {
+      title: "Batch CSV Screening Compliance Audit",
+      scopeLabel: fileName ? `Source CSV: ${fileName} (${screenedResults.length} samples)` : `CSV Batch (${screenedResults.length} samples)`
+    });
   };
 
   const handleReset = () => {
@@ -319,6 +323,13 @@ export default function BatchCsvScreeningPanel() {
           >
             Choose CSV File
           </label>
+          <button
+            type="button"
+            onClick={handleLoadBuiltInSample}
+            className="px-4 py-2 rounded-none bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 text-cyan-300 text-xs font-bold uppercase tracking-wider cursor-pointer"
+          >
+            Load Demo Samples
+          </button>
           {parsedRows.length > 0 && (
             <>
               <button
@@ -441,11 +452,11 @@ export default function BatchCsvScreeningPanel() {
                 {screenedResults.map((row) => (
                   <tr key={row.rowNumber} className="hover:bg-slate-800/30">
                     <td className="px-3 py-3 font-bold text-white whitespace-nowrap">{row.sampleName}</td>
-                    <td className="px-3 py-3 font-mono whitespace-nowrap">{row.ph.toFixed(2)}</td>
+                    <td className={`px-3 py-3 font-mono whitespace-nowrap ${row.ph < 6.5 || row.ph > 8.5 ? "text-rose-400 font-bold" : ""}`}>{row.ph.toFixed(2)}</td>
                     <td className="px-3 py-3 font-mono whitespace-nowrap">{row.temperature.toFixed(1)} °C</td>
-                    <td className="px-3 py-3 font-mono whitespace-nowrap">{row.turbidity.toFixed(2)} NTU</td>
-                    <td className="px-3 py-3 font-mono whitespace-nowrap">{row.totalDissolvedSolids} mg/L</td>
-                    <td className="px-3 py-3 font-mono whitespace-nowrap">{row.conductivity} µS/cm</td>
+                    <td className={`px-3 py-3 font-mono whitespace-nowrap ${row.turbidity > 5.0 ? "text-rose-400 font-bold" : row.turbidity > 1.0 ? "text-amber-300" : ""}`}>{row.turbidity.toFixed(2)} NTU</td>
+                    <td className={`px-3 py-3 font-mono whitespace-nowrap ${row.totalDissolvedSolids > 2000 ? "text-rose-400 font-bold" : row.totalDissolvedSolids > 500 ? "text-amber-300" : ""}`}>{row.totalDissolvedSolids} mg/L</td>
+                    <td className={`px-3 py-3 font-mono whitespace-nowrap ${row.conductivity > 1500 ? "text-rose-400 font-bold" : row.conductivity > 1000 ? "text-amber-300" : ""}`}>{row.conductivity} µS/cm</td>
                     <td className="px-3 py-3 whitespace-nowrap">
                       <StatusBadge prediction={row.prediction} />
                     </td>
